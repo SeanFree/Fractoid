@@ -1,0 +1,35 @@
+@utility state-layer-* {
+  --state-layer-color: --value(
+    --color-*,
+    [color],
+    --default(var(--theme-color-neutral-softest))
+  );
+  --state-layer-hover-opacity: 20%;
+  --state-layer-active-opacity: 40%;
+
+  @apply relative isolate;
+
+  @apply before:bg-(--state-layer-color)
+    before:rounded-[inherit]
+    before:content-[""]
+    before:block
+    before:inset-0
+    before:opacity-0
+    before:pointer-events-none
+    before:absolute
+    before:transition-opacity
+    before:duration-150
+    before:z-[-1];
+
+  @apply hover:before:opacity-(--state-layer-hover-opacity);
+
+  @apply data-highlighted:before:opacity-(--state-layer-hover-opacity);
+
+  @apply active:before:opacity-(--state-layer-active-opacity);
+}
+
+@utility focus-ring {
+  @apply outline-info-stronger
+    focus-visible:outline-2
+    focus-visible:outline-offset-2;
+}

@@ -1,0 +1,41 @@
+[data-theme='sienna'] {
+  --theme-color-app-bg: var(--color-amber-50);
+  --theme-color-neutral-softest: var(--color-stone-100);
+  --theme-color-neutral-softer: var(--color-stone-200);
+  --theme-color-neutral-soft: var(--color-stone-400);
+  --theme-color-neutral: var(--color-stone-600);
+  --theme-color-neutral-strong: var(--color-stone-800);
+  --theme-color-neutral-stronger: var(--color-stone-900);
+  --theme-color-neutral-strongest: var(--color-stone-950);
+  --theme-color-primary-softer: var(--color-amber-100);
+  --theme-color-primary-soft: var(--color-amber-200);
+  --theme-color-primary: var(--color-amber-400);
+  --theme-color-primary-strong: var(--color-amber-500);
+  --theme-color-primary-stronger: var(--color-amber-700);
+  --theme-color-secondary-softer: var(--color-sky-100);
+  --theme-color-secondary-soft: var(--color-sky-200);
+  --theme-color-secondary: var(--color-sky-400);
+  --theme-color-secondary-strong: var(--color-sky-500);
+  --theme-color-secondary-stronger: var(--color-sky-700);
+}
+
+[data-theme='sienna-dark'] {
+  --theme-color-app-bg: var(--color-stone-900);
+  --theme-color-neutral-softest: var(--color-stone-800);
+  --theme-color-neutral-softer: var(--color-stone-700);
+  --theme-color-neutral-soft: var(--color-stone-500);
+  --theme-color-neutral: var(--color-stone-400);
+  --theme-color-neutral-strong: var(--color-stone-300);
+  --theme-color-neutral-stronger: var(--color-stone-200);
+  --theme-color-neutral-strongest: var(--color-stone-50);
+  --theme-color-primary-softer: var(--color-amber-950);
+  --theme-color-primary-soft: var(--color-amber-900);
+  --theme-color-primary: var(--color-amber-700);
+  --theme-color-primary-strong: var(--color-amber-500);
+  --theme-color-primary-stronger: var(--color-amber-300);
+  --theme-color-secondary-softer: var(--color-sky-900);
+  --theme-color-secondary-soft: var(--color-sky-800);
+  --theme-color-secondary: var(--color-sky-600);
+  --theme-color-secondary-strong: var(--color-sky-400);
+  --theme-color-secondary-stronger: var(--color-sky-200);
+}
