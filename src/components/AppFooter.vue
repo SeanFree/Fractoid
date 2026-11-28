@@ -1,73 +1,74 @@
 <script lang="ts" setup>
-import { computed, ref, onMounted } from 'vue'
-import {
-  QBtn,
-  QFooter,
-  QItem,
-  QItemSection,
-  QToolbar,
-  QTooltip,
-  QSlider,
-} from 'quasar'
-import { VOLUME_TYPES } from '@/consts'
-import { useAudioStore } from '@/stores/audio'
-import { CEIL, hhmmss } from '@/utils'
-import { useModalsStore } from '@/stores/modals'
-import { useDrawersStore } from '@/stores/drawers'
+// import { computed, ref, onMounted } from 'vue'
+// import {
+//   QBtn,
+//   QFooter,
+//   QItem,
+//   QItemSection,
+//   QToolbar,
+//   QTooltip,
+//   QSlider,
+// } from 'quasar'
+// import { VOLUME_TYPES } from '@/consts'
+// import { useAudioStore } from '@/stores/audio'
+// import { CEIL, hhmmss } from '@/utils'
+// import { useModalsStore } from '@/stores/modals'
+// import { useDrawersStore } from '@/stores/drawers'
 
-const modals = useModalsStore()
-const drawers = useDrawersStore()
+// const modals = useModalsStore()
+// const drawers = useDrawersStore()
 
-const previousVolume = ref(0)
+// const previousVolume = ref(0)
 
-const toggleMute = () => {
-  if (audio.volume === 0) {
-    audio.setVolume(previousVolume.value)
-    previousVolume.value = 0
-  } else {
-    previousVolume.value = audio.volume
-    audio.setVolume(0)
-  }
-}
+// const toggleMute = () => {
+//   if (audio.volume === 0) {
+//     audio.setVolume(previousVolume.value)
+//     previousVolume.value = 0
+//   } else {
+//     previousVolume.value = audio.volume
+//     audio.setVolume(0)
+//   }
+// }
 
-const setVolume = (value: number | null) => {
-  previousVolume.value = 0
+// const setVolume = (value: number | null) => {
+//   previousVolume.value = 0
 
-  audio.setVolume(value as number)
-}
+//   audio.setVolume(value as number)
+// }
 
-const showPlaylist = computed(() => drawers.getVisibility('playlist'))
-const showShaderMenu = computed(() => drawers.getVisibility('shaders'))
-const showEqModal = computed(() => modals.getVisibility('eq'))
-const showAppInfoModal = computed(() => modals.getVisibility('appInfo'))
+// const showPlaylist = computed(() => drawers.getVisibility('playlist'))
+// const showShaderMenu = computed(() => drawers.getVisibility('shaders'))
+// const showEqModal = computed(() => modals.getVisibility('eq'))
+// const showAppInfoModal = computed(() => modals.getVisibility('appInfo'))
 
-const audio = useAudioStore()
+// const audio = useAudioStore()
 
-const onTimeSelect = (value: number | null) =>
-  audio.setCurrentTime(value as number | undefined)
+// const onTimeSelect = (value: number | null) =>
+//   audio.setCurrentTime(value as number | undefined)
 
-const volumeIcon = computed(
-  () => VOLUME_TYPES[CEIL(audio.volume * (VOLUME_TYPES.length - 1)) | 0]
-)
+// const volumeIcon = computed(
+//   () => VOLUME_TYPES[CEIL(audio.volume * (VOLUME_TYPES.length - 1)) | 0]
+// )
 
-onMounted(() => {
-  navigator.mediaSession.setActionHandler('play', () => {
-    audio.play()
-  })
-  navigator.mediaSession.setActionHandler('pause', () => {
-    audio.pause()
-  })
-  navigator.mediaSession.setActionHandler('nexttrack', () => {
-    audio.skipNext()
-  })
-  navigator.mediaSession.setActionHandler('previoustrack', () => {
-    audio.skipPrevious()
-  })
-})
+// onMounted(() => {
+//   navigator.mediaSession.setActionHandler('play', () => {
+//     audio.play()
+//   })
+//   navigator.mediaSession.setActionHandler('pause', () => {
+//     audio.pause()
+//   })
+//   navigator.mediaSession.setActionHandler('nexttrack', () => {
+//     audio.skipNext()
+//   })
+//   navigator.mediaSession.setActionHandler('previoustrack', () => {
+//     audio.skipPrevious()
+//   })
+// })
 </script>
 
 <template>
-  <QFooter>
+  <div />
+  <!-- <QFooter>
     <QToolbar class="AppFooter__toolbar glass-dark shadow-2">
       <div class="flex no-wrap">
         <QBtn
@@ -237,29 +238,29 @@ onMounted(() => {
         />
       </div>
     </QToolbar>
-  </QFooter>
+  </QFooter> -->
 </template>
 
-<style lang="scss" scoped>
-.AppFooter {
-  &__toolbar {
-    display: grid;
-    grid-template-columns: 1fr 2fr 1fr;
-    grid-template-rows: 1fr;
-    width: 100%;
-  }
+<style scoped>
+// .AppFooter {
+//   &__toolbar {
+//     display: grid;
+//     grid-template-columns: 1fr 2fr 1fr;
+//     grid-template-rows: 1fr;
+//     width: 100%;
+//   }
 
-  &__volume {
-    align-items: center;
-  }
+//   &__volume {
+//     align-items: center;
+//   }
 
-  &__volumeSlider,
-  &__volumeToggle {
-    justify-self: flex-end;
-  }
+//   &__volumeSlider,
+//   &__volumeToggle {
+//     justify-self: flex-end;
+//   }
 
-  &__volumeSlider {
-    width: 128px;
-  }
-}
+//   &__volumeSlider {
+//     width: 128px;
+//   }
+// }
 </style>

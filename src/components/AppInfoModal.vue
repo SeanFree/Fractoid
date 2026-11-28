@@ -1,36 +1,38 @@
 <script lang="ts" setup>
-import { computed, onBeforeMount } from 'vue'
-import {
-  QBtn,
-  QCard,
-  QCardSection,
-  QCardActions,
-  QDialog,
-  QSeparator,
-  QIcon,
-  QImg,
-  QItemLabel,
-} from 'quasar'
-import { mdiGithub } from '@quasar/extras/mdi-v6'
-import { useModalsStore } from '@/stores/modals'
+// import { computed, onBeforeMount } from 'vue'
+// import {
+//   QBtn,
+//   QCard,
+//   QCardSection,
+//   QCardActions,
+//   QDialog,
+//   QSeparator,
+//   QIcon,
+//   QImg,
+//   QItemLabel,
+// } from 'quasar'
+// import UiButton from './ui/button/UiButton.vue'
+// import { mdiGithub } from '@quasar/extras/mdi-v6'
+// import { useModalsStore } from '@/stores/modals'
 
-const name = 'appInfo'
+// const name = 'appInfo'
 
-const modals = useModalsStore()
+// const modals = useModalsStore()
 
-const visible = computed(() => modals.getVisibility(name))
+// const visible = computed(() => modals.getVisibility(name))
 
-defineProps({
-  userAcknowledged: Boolean,
-})
+// defineProps({
+//   userAcknowledged: Boolean,
+// })
 
-onBeforeMount(() => {
-  modals.add(name, true)
-})
+// onBeforeMount(() => {
+//   modals.add(name, true)
+// })
 </script>
 
 <template>
-  <QDialog
+  <div />
+  <!-- <QDialog
     class="AppInfoModal"
     :persistent="!userAcknowledged"
     :modelValue="visible"
@@ -120,13 +122,14 @@ onBeforeMount(() => {
           v-close-popup
         >
         </QBtn>
+        <UiButton size="lg">Ui Button</UiButton>
       </QCardActions>
     </QCard>
-  </QDialog>
+  </QDialog> -->
 </template>
 
-<style lang="scss" scoped>
-.AppInfoModal {
+<style scoped>
+/* .AppInfoModal {
   &__content {
     width: 572px;
     max-width: 80vw;
@@ -147,5 +150,5 @@ onBeforeMount(() => {
   &__close {
     padding: 4px 8px 4px 18px !important;
   }
-}
+} */
 </style>

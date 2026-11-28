@@ -1,39 +1,40 @@
 <script lang="ts" setup>
-import type { AudioTrack } from '@/audio'
+// import type { AudioTrack } from '@/audio'
 
-import { computed, onBeforeMount } from 'vue'
-import { QBtn, QCard, QCardSection, QDialog, QImg, QItemLabel } from 'quasar'
-import { useAudioStore } from '@/stores/audio'
-import { useModalsStore } from '@/stores/modals'
-import { hhmmss } from '@/utils'
+// import { computed, onBeforeMount } from 'vue'
+// import { QBtn, QCard, QCardSection, QDialog, QImg, QItemLabel } from 'quasar'
+// import { useAudioStore } from '@/stores/audio'
+// import { useModalsStore } from '@/stores/modals'
+// import { hhmmss } from '@/utils'
 
-const name = 'trackInfo'
+// const name = 'trackInfo'
 
-const audio = useAudioStore()
-const modals = useModalsStore()
+// const audio = useAudioStore()
+// const modals = useModalsStore()
 
-const visible = computed(() => modals.getVisibility(name))
-const data = computed<{ trackId: string }>(
-  () => modals.getData(name) as { trackId: string }
-)
-const track = computed(() =>
-  data.value ? audio.controller?.getTrack(data.value.trackId) : null
-)
-const isCurrentTrack = computed(
-  () => data.value.trackId === audio.currentTrack?.id
-)
+// const visible = computed(() => modals.getVisibility(name))
+// const data = computed<{ trackId: string }>(
+//   () => modals.getData(name) as { trackId: string }
+// )
+// const track = computed(() =>
+//   data.value ? audio.controller?.getTrack(data.value.trackId) : null
+// )
+// const isCurrentTrack = computed(
+//   () => data.value.trackId === audio.currentTrack?.id
+// )
 
-const onClose = () => {
-  modals.hide(name, true)
-}
+// const onClose = () => {
+//   modals.hide(name, true)
+// }
 
-onBeforeMount(() => {
-  modals.add(name)
-})
+// onBeforeMount(() => {
+//   modals.add(name)
+// })
 </script>
 
 <template>
-  <QDialog
+  <div />
+  <!-- <QDialog
     class="TrackInfoModal"
     :modelValue="visible"
     @update:modelValue="onClose"
@@ -82,11 +83,11 @@ onBeforeMount(() => {
         :src="track?.metadata?.artwork"
       />
     </QCard>
-  </QDialog>
+  </QDialog> -->
 </template>
 
-<style lang="scss" scoped>
-.TrackInfoModal {
+<style scoped>
+/* .TrackInfoModal {
   &__content {
     height: 400px;
     max-width: 90vw;
@@ -117,5 +118,5 @@ onBeforeMount(() => {
     left: 84px;
     text-align: center;
   }
-}
+} */
 </style>

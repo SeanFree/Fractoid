@@ -1,56 +1,57 @@
 <script lang="ts" setup>
-import { computed } from 'vue'
-import {
-  QAvatar,
-  QBtn,
-  QIcon,
-  QImg,
-  QItem,
-  QItemLabel,
-  QItemSection,
-  QList,
-  QMenu,
-  QSeparator,
-} from 'quasar'
-import { useAudioStore } from '@/stores/audio'
-import { useModalsStore } from '@/stores/modals'
-import { hhmmss } from '@/utils'
+// import { computed } from 'vue'
+// import {
+//   QAvatar,
+//   QBtn,
+//   QIcon,
+//   QImg,
+//   QItem,
+//   QItemLabel,
+//   QItemSection,
+//   QList,
+//   QMenu,
+//   QSeparator,
+// } from 'quasar'
+// import { useAudioStore } from '@/stores/audio'
+// import { useModalsStore } from '@/stores/modals'
+// import { hhmmss } from '@/utils'
 
-import type { PropType } from 'vue'
-import type { AudioTrack } from '@/audio'
+// import type { PropType } from 'vue'
+// import type { AudioTrack } from '@/audio'
 
-const props = defineProps({
-  track: {
-    type: Object as PropType<AudioTrack>,
-    required: true,
-  },
-})
+// const props = defineProps({
+//   track: {
+//     type: Object as PropType<AudioTrack>,
+//     required: true,
+//   },
+// })
 
-const audio = useAudioStore()
-const modals = useModalsStore()
+// const audio = useAudioStore()
+// const modals = useModalsStore()
 
-const isCurrentTrack = computed(() => audio.currentTrack?.id === props.track.id)
-const isPlaying = computed(() => isCurrentTrack.value && audio.playing)
+// const isCurrentTrack = computed(() => audio.currentTrack?.id === props.track.id)
+// const isPlaying = computed(() => isCurrentTrack.value && audio.playing)
 
-const togglePlayback = () => {
-  if (isCurrentTrack.value) {
-    audio.togglePlayback()
-  } else {
-    audio.setCurrentTrack(props.track)
-  }
-}
+// const togglePlayback = () => {
+//   if (isCurrentTrack.value) {
+//     audio.togglePlayback()
+//   } else {
+//     audio.setCurrentTrack(props.track)
+//   }
+// }
 
-const handleClick = () => {
-  audio.setCurrentTrack(props.track)
-}
+// const handleClick = () => {
+//   audio.setCurrentTrack(props.track)
+// }
 
-const onEditClick = () => {
-  modals.show('trackInfo', { trackId: props.track.id })
-}
+// const onEditClick = () => {
+//   modals.show('trackInfo', { trackId: props.track.id })
+// }
 </script>
 
 <template>
-  <QItem class="PlaylistItem q-pa-sm row" @click="handleClick">
+  <div />
+  <!-- <QItem class="PlaylistItem q-pa-sm row" @click="handleClick">
     <QItemSection side>
       <QBtn
         size="14px"
@@ -137,11 +138,11 @@ const onEditClick = () => {
         </QMenu>
       </QBtn>
     </QItemSection>
-  </QItem>
+  </QItem> -->
 </template>
 
-<style lang="scss" scoped>
-.PlaylistItem {
+<style scoped>
+/* .PlaylistItem {
   border-bottom: 1px solid transparentize($secondary, 0.85);
 
   &__missingCover {
@@ -153,5 +154,5 @@ const onEditClick = () => {
   &__controls {
     min-width: 100px;
   }
-}
+} */
 </style>

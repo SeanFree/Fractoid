@@ -1,51 +1,52 @@
 <script lang="ts" setup>
-import { computed } from 'vue'
-import {
-  QExpansionItem,
-  QIcon,
-  QItem,
-  QItemSection,
-  QList,
-  QOptionGroup,
-} from 'quasar'
-import { useShadersStore } from '@/stores/shaders'
-import { AUDIO_CHANNELS } from '@/consts'
-import ShaderInput from './ShaderInput.vue'
+// import { computed } from 'vue'
+// import {
+//   QExpansionItem,
+//   QIcon,
+//   QItem,
+//   QItemSection,
+//   QList,
+//   QOptionGroup,
+// } from 'quasar'
+// import { useShadersStore } from '@/stores/shaders'
+// import { AUDIO_CHANNELS } from '@/consts'
+// import ShaderInput from './ShaderInput.vue'
 
-const shaders = useShadersStore()
+// const shaders = useShadersStore()
 
-const sceneModel = computed(() => {
-  const selected = []
+// const sceneModel = computed(() => {
+//   const selected = []
 
-  const uRotateScene = !!shaders.getUniform('uRotateScene') || false
-  const uSmoothShading = !!shaders.getUniform('uSmoothShading') || false
+//   const uRotateScene = !!shaders.getUniform('uRotateScene') || false
+//   const uSmoothShading = !!shaders.getUniform('uSmoothShading') || false
 
-  if (uRotateScene) selected.push('uRotateScene')
-  if (uSmoothShading) selected.push('uSmoothShading')
+//   if (uRotateScene) selected.push('uRotateScene')
+//   if (uSmoothShading) selected.push('uSmoothShading')
 
-  return selected
-})
+//   return selected
+// })
 
-const sceneOptions = [
-  {
-    label: 'Rotate Scene',
-    value: 'uRotateScene',
-  },
-  {
-    label: 'Smooth Shading',
-    value: 'uSmoothShading',
-  },
-]
+// const sceneOptions = [
+//   {
+//     label: 'Rotate Scene',
+//     value: 'uRotateScene',
+//   },
+//   {
+//     label: 'Smooth Shading',
+//     value: 'uSmoothShading',
+//   },
+// ]
 
-const onSceneOptionsChange = (selected: string[]) => {
-  for (const option of sceneOptions) {
-    shaders.setUniform(option.value, +selected.includes(option.value))
-  }
-}
+// const onSceneOptionsChange = (selected: string[]) => {
+//   for (const option of sceneOptions) {
+//     shaders.setUniform(option.value, +selected.includes(option.value))
+//   }
+// }
 </script>
 
 <template>
-  <QExpansionItem tag="section">
+  <div />
+  <!-- <QExpansionItem tag="section">
     <template #header>
       <QItemSection avatar>
         <QIcon color="secondary" name="movie_edit" />
@@ -92,5 +93,5 @@ const onSceneOptionsChange = (selected: string[]) => {
         />
       </QItem>
     </QList>
-  </QExpansionItem>
+  </QExpansionItem> -->
 </template>
