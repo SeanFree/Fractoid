@@ -5,10 +5,16 @@
 
 @custom-variant dark (&:where([data-theme$='dark'], [data-theme$='dark'] *));
 
-body {
-  font-size: 16px;
+@layer base {
+  * {
+    outline-color: var(--theme-color-info-strong);
+  }
 
-  @apply font-sans
-    bg-(--theme-color-app-bg)
-    text-neutral-strongest;
+  body {
+    font-size: 16px;
+
+    @apply font-sans
+      bg-(--theme-color-app-bg)
+      text-neutral-strongest;
+  }
 }
