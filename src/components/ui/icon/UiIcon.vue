@@ -1,15 +1,16 @@
 <script setup lang="ts">
+import { computed } from 'vue'
 import { icons } from './icons'
 import { icon } from './icon.styles'
 
-import type { IconName } from '@/components/ui/icon/icons'
+import type { IconName } from '../icon/icons'
 
 const { size, name } = defineProps<{
   size?: 'sm' | 'md' | 'lg'
   name: IconName
 }>()
 
-const styles = icon({ size })
+const styles = computed(() => icon({ size }))
 </script>
 
 <template>
