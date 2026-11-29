@@ -10,7 +10,7 @@ import {
   DialogTitle,
   DialogTrigger,
 } from 'reka-ui'
-import { dialog } from './dialog.styles'
+import { dialogStyles } from './dialog.styles'
 
 import type { Slot } from 'vue'
 import UiButton from '../button/UiButton.vue'
@@ -29,7 +29,7 @@ defineSlots<{
 
 const open = defineModel<boolean>('open', { default: false })
 
-const styles = computed(() => dialog({ glass }))
+const styles = computed(() => dialogStyles({ glass }))
 </script>
 
 <template>

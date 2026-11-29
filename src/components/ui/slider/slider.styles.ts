@@ -1,7 +1,7 @@
 import { tv } from 'tailwind-variants'
 import type { VariantProps } from 'tailwind-variants'
 
-export const slider = tv({
+export const sliderStyles = tv({
   slots: {
     root: 'inline-flex gap-1',
     base: [
@@ -89,4 +89,4 @@ export const slider = tv({
   },
 })
 
-export type SliderVariantProps = VariantProps<typeof slider>
+export type SliderVariantProps = VariantProps<typeof sliderStyles>

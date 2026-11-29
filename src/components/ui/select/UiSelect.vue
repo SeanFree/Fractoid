@@ -12,7 +12,7 @@ import {
   SelectViewport,
 } from 'reka-ui'
 import UiIcon from '../icon/UiIcon.vue'
-import { select } from './select.styles'
+import { selectStyles } from './select.styles'
 
 import type { IconName } from '../icon/icons.ts'
 import type { SelectVariantProps } from './select.styles'
@@ -34,7 +34,7 @@ defineOptions({ inheritAttrs: false })
 
 const model = defineModel<T>()
 
-const styles = computed(() => select({ color }))
+const styles = computed(() => selectStyles({ color }))
 
 const items = computed(() =>
   options.map((option) =>

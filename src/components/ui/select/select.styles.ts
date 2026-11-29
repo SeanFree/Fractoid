@@ -1,7 +1,7 @@
 import { tv } from 'tailwind-variants'
 import type { VariantProps } from 'tailwind-variants'
 
-export const select = tv({
+export const selectStyles = tv({
   slots: {
     base: 'rounded-md text-base/5 text-neutral-strongest',
     trigger: [
@@ -46,4 +46,4 @@ export const select = tv({
   },
 })
 
-export type SelectVariantProps = VariantProps<typeof select>
+export type SelectVariantProps = VariantProps<typeof selectStyles>

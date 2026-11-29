@@ -2,7 +2,7 @@ import { tv } from 'tailwind-variants'
 
 import type { VariantProps } from 'tailwind-variants'
 
-export const button = tv({
+export const buttonStyles = tv({
   base: [
     'inline-flex items-center justify-center',
     'px-(--button-px) py-(--button-py)',
@@ -83,4 +83,4 @@ export const button = tv({
   },
 })
 
-export type ButtonVariantProps = VariantProps<typeof button>
+export type ButtonVariantProps = VariantProps<typeof buttonStyles>

@@ -1,6 +1,6 @@
 import { tv } from 'tailwind-variants'
 
-export const dialog = tv({
+export const dialogStyles = tv({
   slots: {
     overlay: 'fixed inset-0 z-50 bg-neutral-softest/80',
     content: [

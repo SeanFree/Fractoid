@@ -1,6 +1,6 @@
 <script lang="ts" setup>
 import { computed } from 'vue'
-import { button } from './button.styles'
+import { buttonStyles } from './button.styles'
 import UiIcon from '../icon/UiIcon.vue'
 
 import type { Slot } from 'vue'
@@ -25,7 +25,7 @@ const slots = defineSlots<{
 const iconOnly = computed(() => !slots.default)
 
 const styles = computed(() =>
-  button({
+  buttonStyles({
     color,
     endIcon: !!endIcon || iconOnly.value,
     glass,

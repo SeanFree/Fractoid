@@ -1,6 +1,7 @@
 import { tv } from 'tailwind-variants'
+import type { VariantProps } from 'tailwind-variants'
 
-export const icon = tv({
+export const iconStyles = tv({
   base: 'shrink-0',
   variants: {
     size: {
@@ -13,3 +14,5 @@ export const icon = tv({
     size: 'md',
   },
 })
+
+export type IconVariantProps = VariantProps<typeof iconStyles>

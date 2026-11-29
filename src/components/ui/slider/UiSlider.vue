@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { computed, ref } from 'vue'
 import { SliderRange, SliderRoot, SliderThumb, SliderTrack } from 'reka-ui'
-import { slider } from './slider.styles'
+import { sliderStyles } from './slider.styles'
 
 import type { UiColor } from '@/types'
 import type { SliderVariantProps } from './slider.styles'
@@ -29,7 +29,9 @@ const {
   labelPosition?: SliderVariantProps['labelPosition']
 }>()
 
-const styles = computed(() => slider({ color, labelPosition, orientation }))
+const styles = computed(() =>
+  sliderStyles({ color, labelPosition, orientation })
+)
 
 const isDragging = ref(false)
 
