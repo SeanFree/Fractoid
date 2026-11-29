@@ -242,25 +242,22 @@
 </template>
 
 <style scoped>
-// .AppFooter {
-//   &__toolbar {
-//     display: grid;
-//     grid-template-columns: 1fr 2fr 1fr;
-//     grid-template-rows: 1fr;
-//     width: 100%;
-//   }
+/* .AppFooter {
+  &__toolbar {
+    display: grid;
+    grid-template-columns: 1fr 2fr 1fr;
+    grid-template-rows: 1fr;
+    width: 100%;
 
-//   &__volume {
-//     align-items: center;
-//   }
+  &__volume {
+    align-items: center;
 
-//   &__volumeSlider,
-//   &__volumeToggle {
-//     justify-self: flex-end;
-//   }
+  &__volumeSlider,
+  &__volumeToggle {
+    justify-self: flex-end;
 
-//   &__volumeSlider {
-//     width: 128px;
-//   }
-// }
+  &__volumeSlider {
+    width: 128px;
+  }
+} */
 </style>
