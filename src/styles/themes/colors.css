@@ -1,6 +1,9 @@
 @theme {
   --color-*: initial;
 
+  --color-white: oklch(1 0 0);
+  --color-black: oklch(0 0 0);
+
   /* Red */
   --color-red-50: oklch(0.975 0.012 20);
   --color-red-100: oklch(0.945 0.027 20);
