@@ -3,7 +3,7 @@ import type { VariantProps } from 'tailwind-variants'
 
 export const sliderStyles = tv({
   slots: {
-    root: 'inline-flex gap-1',
+    root: 'inline-flex gap-2',
     base: [
       'group flex items-center relative',
       'cursor-pointer touch-none select-none',
@@ -20,7 +20,7 @@ export const sliderStyles = tv({
       'transition-[inset] duration-300 ease-out',
       'group-data-dragging:transition-none motion-reduce:transition-none',
     ],
-    labels: 'justify-between text-xs',
+    labels: 'justify-between text-sm',
     labelMin: '',
     labelMax: '',
   },

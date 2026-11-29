@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import { computed, ref } from 'vue'
+import type { Slot } from 'vue'
 import { SliderRange, SliderRoot, SliderThumb, SliderTrack } from 'reka-ui'
 import { sliderStyles } from './slider.styles'
 
@@ -27,6 +28,11 @@ const {
   orientation?: SliderVariantProps['orientation']
   showLabels?: boolean
   labelPosition?: SliderVariantProps['labelPosition']
+}>()
+
+defineSlots<{
+  minLabel?: Slot<{ value: number }>
+  maxLabel?: Slot<{ value: number }>
 }>()
 
 const styles = computed(() =>
@@ -63,8 +69,12 @@ const model = defineModel<number>()
       />
     </SliderRoot>
     <div v-if="showLabels" aria-hidden="true" :class="styles.labels()">
-      <span :class="styles.labelMin()">{{ min }}</span>
-      <span :class="styles.labelMax()">{{ max }}</span>
+      <span :class="styles.labelMin()">
+        <slot name="minLabel" :value="min">{{ min }}</slot>
+      </span>
+      <span :class="styles.labelMax()">
+        <slot name="maxLabel" :value="max">{{ max }}</slot>
+      </span>
     </div>
   </div>
 </template>
