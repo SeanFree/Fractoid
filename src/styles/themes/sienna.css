@@ -26,7 +26,7 @@
 }
 
 [data-theme='sienna-dark'] {
-  --theme-color-app-bg: var(--color-stone-900);
+  --theme-color-app-bg: var(--color-stone-950);
 
   /* Neutral */
   --theme-color-neutral-softest: var(--color-stone-950);
