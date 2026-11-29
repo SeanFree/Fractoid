@@ -83,4 +83,4 @@ export const button = tv({
   },
 })
 
-export type ButtonVariants = VariantProps<typeof button>
+export type ButtonVariantProps = VariantProps<typeof button>

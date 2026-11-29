@@ -2,16 +2,16 @@
 import { computed } from 'vue'
 import { button } from './button.styles'
 
-import type { ButtonVariants } from './button.styles'
+import type { ButtonVariantProps } from './button.styles'
 import type { IconName } from '@/components/ui/icon/icons.ts'
 import UiIcon from '../icon/UiIcon.vue'
 
 const { color, endIcon, glass, rounded, size, startIcon, variant } =
   defineProps<{
-    color?: ButtonVariants['color']
+    color?: ButtonVariantProps['color']
     endIcon?: IconName
-    variant?: ButtonVariants['variant']
-    size?: ButtonVariants['size']
+    variant?: ButtonVariantProps['variant']
+    size?: ButtonVariantProps['size']
     startIcon?: IconName
     glass?: boolean
     rounded?: boolean
