@@ -7,20 +7,33 @@ import type { Slot } from 'vue'
 import type { ButtonVariantProps } from './button.styles'
 import type { IconName } from '../icon/icons.ts'
 
-const { color, endIcon, glass, rounded, size, startIcon, variant } =
-  defineProps<{
-    color?: ButtonVariantProps['color']
-    endIcon?: IconName
-    variant?: ButtonVariantProps['variant']
-    size?: ButtonVariantProps['size']
-    startIcon?: IconName
-    glass?: boolean
-    rounded?: boolean
-  }>()
+const {
+  color,
+  endIcon,
+  href,
+  glass,
+  rounded,
+  size,
+  startIcon,
+  type = 'button',
+  variant,
+} = defineProps<{
+  color?: ButtonVariantProps['color']
+  href?: string
+  endIcon?: IconName
+  glass?: boolean
+  rounded?: boolean
+  size?: ButtonVariantProps['size']
+  startIcon?: IconName
+  type?: HTMLButtonElement['type']
+  variant?: ButtonVariantProps['variant']
+}>()
 
 const slots = defineSlots<{
   default?: Slot
 }>()
+
+const tag = computed(() => (!href ? 'button' : 'a'))
 
 const iconOnly = computed(() => !slots.default)
 
@@ -38,9 +51,9 @@ const styles = computed(() =>
 </script>
 
 <template>
-  <button type="button" :class="styles">
+  <component :is="tag" :type="!href ? undefined : type" :class="styles" :href>
     <UiIcon v-if="startIcon" :name="startIcon" :size="size" />
     <slot />
     <UiIcon v-if="endIcon" :name="endIcon" :size="size" />
-  </button>
+  </component>
 </template>
