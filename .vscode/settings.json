@@ -9,6 +9,7 @@
     "source.fixAll": "explicit"
   },
   "editor.formatOnSave": true,
+  "editor.rulers": [80],
   "editor.defaultFormatter": "esbenp.prettier-vscode",
   "vue.editor.reactivityVisualization": false
 }
