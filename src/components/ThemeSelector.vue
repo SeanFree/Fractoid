@@ -62,7 +62,7 @@ watch(
     <div class="inline-flex items-center gap-3">
       <UiButton
         :aria-label="`Switch to ${isDark ? 'light' : 'dark'} mode`"
-        class="transition-all! delay-75! duration-100!"
+        class="transition-[translate,opacity] delay-75 duration-100"
         :class="{
           'pointer-events-none translate-x-4 opacity-0': !isOpen,
           'translate-x-0 opacity-100': isOpen,
@@ -103,7 +103,7 @@ watch(
 
           <div
             :class="themePreviewClasses[name]"
-            class="flex size-full cursor-pointer justify-center overflow-hidden rounded-full p-1 outline-2 outline-transparent transition-all peer-checked:*:opacity-100 peer-focus:outline-2 peer-focus:outline-primary-strong"
+            class="flex size-full cursor-pointer justify-center overflow-hidden rounded-full p-1 transition-[translate,opacity] peer-checked:*:opacity-100 peer-focus-visible:focus-ring"
           >
             <UiIcon
               class="text-neutral-stronger opacity-0"
