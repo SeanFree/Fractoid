@@ -1,0 +1,68 @@
+<script setup lang="ts">
+import { computed, ref } from 'vue'
+import { SliderRange, SliderRoot, SliderThumb, SliderTrack } from 'reka-ui'
+import { slider } from './slider.styles'
+
+import type { UiColor } from '@/types'
+import type { SliderVariantProps } from './slider.styles'
+
+const {
+  ariaLabel,
+  ariaLabelledby,
+  color = 'primary',
+  disabled = false,
+  min = 0,
+  max = 10,
+  step = 1,
+  orientation = 'horizontal',
+  labelPosition = 'inline',
+} = defineProps<{
+  ariaLabel?: string
+  ariaLabelledby?: string
+  color?: UiColor
+  disabled?: boolean
+  min?: number
+  max?: number
+  step?: number
+  orientation?: SliderVariantProps['orientation']
+  showLabels?: boolean
+  labelPosition?: SliderVariantProps['labelPosition']
+}>()
+
+const styles = computed(() => slider({ color, labelPosition, orientation }))
+
+const isDragging = ref(false)
+
+const model = defineModel<number>()
+</script>
+
+<template>
+  <div :class="styles.root()">
+    <SliderRoot
+      :class="styles.base()"
+      :data-dragging="isDragging || undefined"
+      :disabled
+      :max
+      :min
+      :orientation
+      :step
+      :model-value="[model ?? min]"
+      @pointerdown="isDragging = true"
+      @lostpointercapture="isDragging = false"
+      @update:model-value="model = $event?.[0]"
+    >
+      <SliderTrack :class="styles.track()">
+        <SliderRange :class="styles.range()" />
+      </SliderTrack>
+      <SliderThumb
+        :aria-label="ariaLabel"
+        :aria-labelledby="ariaLabelledby"
+        :class="styles.thumb()"
+      />
+    </SliderRoot>
+    <div v-if="showLabels" aria-hidden="true" :class="styles.labels()">
+      <span :class="styles.labelMin()">{{ min }}</span>
+      <span :class="styles.labelMax()">{{ max }}</span>
+    </div>
+  </div>
+</template>
