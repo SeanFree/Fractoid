@@ -1,10 +1,11 @@
 <script lang="ts" setup>
 import { computed } from 'vue'
 import { button } from './button.styles'
-
-import type { ButtonVariantProps } from './button.styles'
-import type { IconName } from '@/components/ui/icon/icons.ts'
 import UiIcon from '../icon/UiIcon.vue'
+
+import type { Slot } from 'vue'
+import type { ButtonVariantProps } from './button.styles'
+import type { IconName } from '../icon/icons.ts'
 
 const { color, endIcon, glass, rounded, size, startIcon, variant } =
   defineProps<{
@@ -18,7 +19,7 @@ const { color, endIcon, glass, rounded, size, startIcon, variant } =
   }>()
 
 const slots = defineSlots<{
-  default?: () => unknown
+  default?: Slot
 }>()
 
 const iconOnly = computed(() => !slots.default)
