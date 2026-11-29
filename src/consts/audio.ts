@@ -1,3 +1,4 @@
+import type { IconName } from '@/components/ui/icon/icons'
 import type {
   AnalyserConfig,
   GraphicEqFrequency,
@@ -91,11 +92,11 @@ export const ANALYSER_CONFIG_DEFAULT: AnalyserConfig = {
   smoothingTimeConstant: 0.965,
 }
 
-export const VOLUME_TYPES = [
-  'volume_off',
-  'volume_mute',
-  'volume_down',
-  'volume_up',
+export const VOLUME_TYPES: IconName[] = [
+  'volumeOff',
+  'volumeMute',
+  'volumeDown',
+  'volumeUp',
 ]
 
 export type VolumeType = (typeof VOLUME_TYPES)[number]
