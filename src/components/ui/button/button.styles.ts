@@ -6,7 +6,7 @@ export const button = tv({
   base: [
     'inline-flex items-center justify-center',
     'px-(--button-px) py-(--button-py)',
-    'cursor-pointer text-neutral-stronger focus-ring',
+    'cursor-pointer text-neutral-strongest focus-ring',
     'disabled:pointer-events-none disabled:opacity-50',
   ],
   variants: {
@@ -22,8 +22,8 @@ export const button = tv({
         '[--button-accent:var(--theme-color-secondary-stronger)]',
       ],
       neutral: [
-        '[--button-layer:var(--theme-color-neutral-softest)]',
-        '[--button-surface:var(--theme-color-neutral-softer)]',
+        '[--button-layer:var(--theme-color-neutral-softer)]',
+        '[--button-surface:var(--theme-color-neutral-soft)]',
         '[--button-accent:var(--theme-color-neutral-stronger)]',
       ],
       error: [
