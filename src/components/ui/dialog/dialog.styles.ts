@@ -14,7 +14,7 @@ export const dialogStyles = tv({
       'flex shrink-0 items-center justify-between gap-4 px-4 py-3',
       'border-b border-b-neutral/50',
     ],
-    title: 'min-w-0 text-lg/6 wrap-break-word',
+    title: 'min-w-0 text-lg wrap-break-word',
     description: 'min-h-0 overflow-y-auto p-4',
   },
   variants: {

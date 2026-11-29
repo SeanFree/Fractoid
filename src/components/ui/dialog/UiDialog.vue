@@ -15,10 +15,11 @@ import { dialogStyles } from './dialog.styles'
 import type { Slot } from 'vue'
 import UiButton from '../button/UiButton.vue'
 
-const { glass } = defineProps<{
-  title: string
+const { glass, persistent } = defineProps<{
+  title?: string
   description?: string
   glass?: boolean
+  persistent?: boolean
 }>()
 
 defineSlots<{
@@ -30,6 +31,10 @@ defineSlots<{
 const open = defineModel<boolean>('open', { default: false })
 
 const styles = computed(() => dialogStyles({ glass }))
+
+const preventIfPersistent = (e: Event) => {
+  if (persistent) e.preventDefault()
+}
 </script>
 
 <template>
@@ -39,13 +44,18 @@ const styles = computed(() => dialogStyles({ glass }))
     </DialogTrigger>
     <DialogPortal>
       <DialogOverlay :class="styles.overlay()" />
-      <DialogContent :class="styles.content()">
+      <DialogContent
+        as="div"
+        :class="styles.content()"
+        @escape-key-down="preventIfPersistent"
+        @pointer-down-outside="preventIfPersistent"
+      >
         <div :class="styles.header()">
           <DialogTitle :class="styles.title()">
             <slot name="title">{{ title }}</slot>
           </DialogTitle>
 
-          <DialogClose as-child>
+          <DialogClose v-if="!persistent" as-child>
             <UiButton
               color="primary"
               variant="ghost"
