@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" data-theme="mint-dark">
   <head>
     <!-- Google tag (gtag.js) -->
     <script
@@ -36,10 +36,5 @@
   <body>
     <div id="app"></div>
     <script type="module" src="/src/main.ts"></script>
-    <script>
-      const theme = localStorage.getItem('fractoid-theme')
-
-      document.documentElement.setAttribute('data-theme', theme || 'mint-dark')
-    </script>
   </body>
 </html>
