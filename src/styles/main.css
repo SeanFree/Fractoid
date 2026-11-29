@@ -3,8 +3,10 @@
 @import './utilities/index.css';
 @import './typography.css';
 
+@custom-variant dark (&:where([data-theme$='dark'], [data-theme$='dark'] *));
+
 body {
   font-size: 16px;
   font-family: var(--font-sans);
-  background-color: var(--color-gray-950);
+  background-color: var(--theme-color-app-bg);
 }

@@ -1,3 +1,4 @@
+@import './colors.css';
 @import './mint.css';
 @import './ocean.css';
 @import './sienna.css';
@@ -61,60 +62,60 @@
 
 [data-theme]:not([data-theme$='dark']) {
   /* Error */
-  --theme-color-error-softer: var(--color-red-300);
-  --theme-color-error-soft: var(--color-red-400);
-  --theme-color-error: var(--color-red-500);
+  --theme-color-error-softer: var(--color-red-100);
+  --theme-color-error-soft: var(--color-red-200);
+  --theme-color-error: var(--color-red-400);
   --theme-color-error-strong: var(--color-red-600);
-  --theme-color-error-stronger: var(--color-red-700);
+  --theme-color-error-stronger: var(--color-red-800);
 
   /* Warning */
-  --theme-color-warning-softer: var(--color-yellow-300);
-  --theme-color-warning-soft: var(--color-yellow-400);
-  --theme-color-warning: var(--color-yellow-500);
+  --theme-color-warning-softer: var(--color-yellow-100);
+  --theme-color-warning-soft: var(--color-yellow-200);
+  --theme-color-warning: var(--color-yellow-400);
   --theme-color-warning-strong: var(--color-yellow-600);
-  --theme-color-warning-stronger: var(--color-yellow-700);
+  --theme-color-warning-stronger: var(--color-yellow-800);
 
   /* Success */
-  --theme-color-success-softer: var(--color-green-200);
-  --theme-color-success-soft: var(--color-green-300);
+  --theme-color-success-softer: var(--color-green-100);
+  --theme-color-success-soft: var(--color-green-200);
   --theme-color-success: var(--color-green-400);
   --theme-color-success-strong: var(--color-green-600);
-  --theme-color-success-stronger: var(--color-green-700);
+  --theme-color-success-stronger: var(--color-green-800);
 
   /* info */
-  --theme-color-info-softer: var(--color-blue-200);
-  --theme-color-info-soft: var(--color-blue-300);
+  --theme-color-info-softer: var(--color-blue-100);
+  --theme-color-info-soft: var(--color-blue-200);
   --theme-color-info: var(--color-blue-400);
   --theme-color-info-strong: var(--color-blue-600);
-  --theme-color-info-stronger: var(--color-blue-700);
+  --theme-color-info-stronger: var(--color-blue-800);
 }
 
 [data-theme$='dark'] {
   /* Error */
   --theme-color-error-softer: var(--color-red-900);
   --theme-color-error-soft: var(--color-red-800);
-  --theme-color-error: var(--color-red-700);
-  --theme-color-error-strong: var(--color-red-600);
-  --theme-color-error-stronger: var(--color-red-500);
+  --theme-color-error: var(--color-red-600);
+  --theme-color-error-strong: var(--color-red-400);
+  --theme-color-error-stronger: var(--color-red-200);
 
   /* Warning */
   --theme-color-warning-softer: var(--color-yellow-900);
   --theme-color-warning-soft: var(--color-yellow-800);
-  --theme-color-warning: var(--color-yellow-700);
-  --theme-color-warning-strong: var(--color-yellow-600);
-  --theme-color-warning-stronger: var(--color-yellow-500);
+  --theme-color-warning: var(--color-yellow-600);
+  --theme-color-warning-strong: var(--color-yellow-400);
+  --theme-color-warning-stronger: var(--color-yellow-200);
 
   /* Success */
   --theme-color-success-softer: var(--color-green-900);
   --theme-color-success-soft: var(--color-green-800);
-  --theme-color-success: var(--color-green-700);
-  --theme-color-success-strong: var(--color-green-600);
-  --theme-color-success-stronger: var(--color-green-500);
+  --theme-color-success: var(--color-green-600);
+  --theme-color-success-strong: var(--color-green-400);
+  --theme-color-success-stronger: var(--color-green-200);
 
   /* Info */
   --theme-color-info-softer: var(--color-blue-900);
   --theme-color-info-soft: var(--color-blue-800);
-  --theme-color-info: var(--color-blue-700);
-  --theme-color-info-strong: var(--color-blue-600);
-  --theme-color-info-stronger: var(--color-blue-500);
+  --theme-color-info: var(--color-blue-600);
+  --theme-color-info-strong: var(--color-blue-400);
+  --theme-color-info-stronger: var(--color-blue-200);
 }
