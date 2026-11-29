@@ -7,6 +7,8 @@
 
 body {
   font-size: 16px;
-  font-family: var(--font-sans);
-  background-color: var(--theme-color-app-bg);
+
+  @apply font-sans
+    bg-(--theme-color-app-bg)
+    text-neutral-strongest;
 }
