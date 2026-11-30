@@ -52,7 +52,7 @@ export const useShadersStore = defineStore('shaders', () => {
   const getControlValue = ({
     index,
     uniformName,
-  }: ShaderControlState): number | number[] => {
+  }: ShaderControlState): number => {
     const value = uniforms[uniformName]!.value
 
     return index === undefined ? (value as number) : (value as number[])[index]!
@@ -127,6 +127,7 @@ export const useShadersStore = defineStore('shaders', () => {
   return {
     controls,
     getControlValue,
+    setControlValue,
     setControlChannel,
     updateControls,
     create,
