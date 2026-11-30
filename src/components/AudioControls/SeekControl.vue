@@ -19,7 +19,7 @@ const onTimeSelect = (value: number | undefined) =>
     :modelValue="audio.currentTime"
     @update:modelValue="onTimeSelect($event)"
   >
-    <template #minLabel="{ value }">{{ hhmmss(value) }}</template>
+    <template #minLabel>{{ hhmmss(audio.currentTime) }}</template>
     <template #maxLabel="{ value }">{{ hhmmss(value) }}</template>
   </UiSlider>
 </template>
