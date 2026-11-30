@@ -1,5 +1,6 @@
 import { Hono } from 'hono'
 import { cache } from 'hono/cache'
+import { secureHeaders } from 'hono/secure-headers'
 import { handleAudio } from './audio'
 import { sameOriginOnly } from './middleware'
 import { handleArtwork, handleTrackList } from './tracks'
@@ -10,6 +11,7 @@ const app = new Hono<AppEnv>()
 
 const edgeCache = cache({ cacheName: 'fractoid-api' })
 
+app.use('/api/*', secureHeaders({ strictTransportSecurity: false }))
 app.use('/api/*', sameOriginOnly)
 
 // The track list and artwork are built from several R2 reads, so they're
