@@ -85,9 +85,9 @@ const skipFirstFocusReturn = (event: Event) => {
       </p>
 
       <p
-        class="flex align-center gap-4 border p-4 border-warning-soft bg-warning-softer rounded-md text-warning-stronger text-sm"
+        class="flex align-center gap-4 border p-4 border-warning bg-warning-soft rounded-md text-warning-stronger text-sm"
       >
-        <UiIcon name="warning" color="warning" size="lg" />
+        <UiIcon name="warning" class="text-warning-strong" size="lg" />
 
         <span>
           This application may potentially trigger seizures for people with
@@ -98,7 +98,7 @@ const skipFirstFocusReturn = (event: Event) => {
       <section>
         <h3>Built with</h3>
         <p
-          class="flex items-center p-4 gap-2 border border-primary-soft rounded-md flex-wrap"
+          class="flex items-center p-4 gap-2 border border-primary rounded-md flex-wrap"
         >
           <UiBadge v-for="item in stack" :key="item">{{ item }}</UiBadge>
         </p>

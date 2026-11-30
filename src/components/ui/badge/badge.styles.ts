@@ -6,32 +6,32 @@ export const badgeStyles = tv({
   variants: {
     color: {
       primary: [
-        '[--badge-accent:var(--theme-color-primary-soft)]',
-        '[--badge-surface:var(--theme-color-primary-softer)]',
+        '[--badge-accent:var(--theme-color-primary)]',
+        '[--badge-surface:var(--theme-color-primary-soft)]',
       ],
       secondary: [
-        '[--badge-accent:var(--theme-color-secondary-soft)]',
-        '[--badge-surface:var(--theme-color-secondary-softer)]',
+        '[--badge-accent:var(--theme-color-secondary)]',
+        '[--badge-surface:var(--theme-color-secondary-soft)]',
       ],
       neutral: [
-        '[--badge-accent:var(--theme-color-neutral-soft)]',
-        '[--badge-surface:var(--theme-color-neutral-softer)]',
+        '[--badge-accent:var(--theme-color-neutral)]',
+        '[--badge-surface:var(--theme-color-neutral-soft)]',
       ],
       error: [
-        '[--badge-accent:var(--theme-color-error-soft)]',
-        '[--badge-surface:var(--theme-color-error-softer)]',
+        '[--badge-accent:var(--theme-color-error)]',
+        '[--badge-surface:var(--theme-color-error-soft)]',
       ],
       warning: [
-        '[--badge-accent:var(--theme-color-warning-soft)]',
-        '[--badge-surface:var(--theme-color-warning-softer)]',
+        '[--badge-accent:var(--theme-color-warning)]',
+        '[--badge-surface:var(--theme-color-warning-soft)]',
       ],
       success: [
-        '[--badge-accent:var(--theme-color-success-soft)]',
-        '[--badge-surface:var(--theme-color-success-softer)]',
+        '[--badge-accent:var(--theme-color-success)]',
+        '[--badge-surface:var(--theme-color-success-soft)]',
       ],
       info: [
-        '[--badge-accent:var(--theme-color-info-soft)]',
-        '[--badge-surface:var(--theme-color-info-softer)]',
+        '[--badge-accent:var(--theme-color-info)]',
+        '[--badge-surface:var(--theme-color-info-soft)]',
       ],
     },
     rounded: {
