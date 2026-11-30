@@ -15,6 +15,7 @@ import type { Slot } from 'vue'
 
 const { side = 'bottom' } = defineProps<{
   side?: TooltipContentProps['side']
+  content?: string
 }>()
 
 defineOptions({ inheritAttrs: false })
@@ -35,7 +36,7 @@ const styles = computed(() => tooltipStyles())
     <TooltipPortal>
       <TooltipContent :class="styles.content()" :side>
         <TooltipArrow :class="styles.arrow()" />
-        <slot name="content" />
+        <slot name="content">{{ content }}</slot>
       </TooltipContent>
     </TooltipPortal>
   </TooltipRoot>
