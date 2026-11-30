@@ -3,7 +3,7 @@ import { tv } from 'tailwind-variants'
 export const popoverStyles = tv({
   slots: {
     content: [
-      'relative z-50 rounded-md bg-neutral-soft p-4',
+      'relative z-50 rounded-md p-4',
       'text-base text-neutral-strongest',
       'shadow-lg outline-hidden',
       'data-[side=top]:[--slide-y:0.25rem]',
@@ -19,8 +19,11 @@ export const popoverStyles = tv({
   variants: {
     glass: {
       true: {
-        content: 'bg-neutral-soft/10 backdrop-blur-lg',
+        content: 'glass',
         arrow: 'fill-neutral-soft/10 stroke-none',
+      },
+      false: {
+        content: 'bg-neutral-soft',
       },
     },
   },

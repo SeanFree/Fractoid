@@ -45,7 +45,7 @@ onMounted(() => {
   <section
     aria-label="App Controls"
     ref="parent"
-    class="fixed bottom-0 h-auto z-10 bg-neutral-soft/10 backdrop-blur-lg w-screen grid grid-cols-[1fr_2fr_1fr] gap-8"
+    class="fixed bottom-0 h-auto z-10 glass glass-edge-y w-screen grid grid-cols-[1fr_2fr_1fr] gap-8"
   >
     <div class="flex items-center p-4 gap-4">
       <UiTooltip content="Playlist" side="top">

@@ -1,0 +1,76 @@
+@property --glass-t {
+  syntax: '<number>';
+  inherits: false;
+  initial-value: 1;
+}
+
+@property --glass-r {
+  syntax: '<number>';
+  inherits: false;
+  initial-value: 1;
+}
+
+@property --glass-b {
+  syntax: '<number>';
+  inherits: false;
+  initial-value: 1;
+}
+
+@property --glass-l {
+  syntax: '<number>';
+  inherits: false;
+  initial-value: 1;
+}
+
+@theme inline {
+  --inset-shadow-glass:
+    inset 0 0.5rem 0.375rem -0.375rem
+      rgb(255 255 255 / calc(0.2 * var(--glass-t))),
+    inset 0 -0.5rem 0.375rem -0.375rem rgb(0 0 0 / calc(0.15 * var(--glass-b))),
+    inset 0 1rem 1rem -1rem rgb(255 255 255 / calc(0.1 * var(--glass-t))),
+    inset -1rem 0 1rem -1rem rgb(255 255 255 / calc(0.1 * var(--glass-r))),
+    inset 0 -1rem 1rem -1rem rgb(255 255 255 / calc(0.1 * var(--glass-b))),
+    inset 1rem 0 1rem -1rem rgb(255 255 255 / calc(0.1 * var(--glass-l)));
+}
+
+@utility glass-* {
+  background-color: --alpha(
+    var(--theme-color-neutral-soft) / calc(--value(integer, --default(10)) * 1%)
+  );
+
+  @apply backdrop-blur-lg inset-shadow-glass;
+}
+
+@utility glass-edge-t {
+  --glass-r: 0;
+  --glass-b: 0;
+  --glass-l: 0;
+}
+
+@utility glass-edge-r {
+  --glass-t: 0;
+  --glass-b: 0;
+  --glass-l: 0;
+}
+
+@utility glass-edge-b {
+  --glass-t: 0;
+  --glass-r: 0;
+  --glass-l: 0;
+}
+
+@utility glass-edge-l {
+  --glass-t: 0;
+  --glass-r: 0;
+  --glass-b: 0;
+}
+
+@utility glass-edge-x {
+  --glass-t: 0;
+  --glass-b: 0;
+}
+
+@utility glass-edge-y {
+  --glass-r: 0;
+  --glass-l: 0;
+}

@@ -11,7 +11,7 @@ export const dialogStyles = tv({
       'fixed inset-0 z-50 m-auto flex h-fit w-fit flex-col',
       'max-h-[calc(100dvh-2rem)]',
       'max-w-[min(42rem,calc(100%-2rem))] min-w-[min(24rem,calc(100%-2rem))]',
-      'rounded-md bg-neutral-soft text-base text-neutral-strongest',
+      'rounded-md text-base text-neutral-strongest',
       'shadow-lg outline-hidden',
       'motion-safe:animate-fade-scale-in',
       'motion-safe:data-[state=closed]:animate-fade-scale-out',
@@ -28,7 +28,10 @@ export const dialogStyles = tv({
     glass: {
       true: {
         overlay: 'bg-neutral-soft/15 backdrop-blur-lg',
-        content: 'bg-neutral-soft/60',
+        content: 'glass-60',
+      },
+      false: {
+        content: 'bg-neutral-soft',
       },
     },
   },
