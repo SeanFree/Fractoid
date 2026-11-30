@@ -2,7 +2,7 @@
 import { ref, onMounted, onBeforeUnmount, useTemplateRef } from 'vue'
 import { useShadersStore } from '@/stores/shaders'
 import { useAudioStore } from '@/stores/audio'
-import { AUDIO_CHANNELS, RENDER_HOOK_TYPES } from '@/consts'
+import { RENDER_HOOK_TYPES } from '@/consts'
 import fragSource from '@/shaders/julia.frag?raw'
 import vertSource from '@/shaders/julia.vert?raw'
 
@@ -13,32 +13,8 @@ const root = useTemplateRef<HTMLDivElement>('root')
 const unsubscribeHandler = ref<() => void>()
 
 const beforeRender = () => {
-  const program = shaders.program
-
   audio.updateAnalyser()
-
-  program?.setUniform(
-    'uSubBass',
-    audio.getChannelValue(AUDIO_CHANNELS.SUB_BASS, true)
-  )
-  program?.setUniform('uBass', audio.getChannelValue(AUDIO_CHANNELS.BASS, true))
-  program?.setUniform(
-    'uLowMid',
-    audio.getChannelValue(AUDIO_CHANNELS.LOW_MID, true)
-  )
-  program?.setUniform('uMid', audio.getChannelValue(AUDIO_CHANNELS.MID, true))
-  program?.setUniform(
-    'uHighMid',
-    audio.getChannelValue(AUDIO_CHANNELS.HIGH_MID, true)
-  )
-  program?.setUniform(
-    'uPresence',
-    audio.getChannelValue(AUDIO_CHANNELS.PRESENCE, true)
-  )
-  program?.setUniform(
-    'uBrilliance',
-    audio.getChannelValue(AUDIO_CHANNELS.BRILLIANCE, true)
-  )
+  shaders.updateControls(audio.getChannelValue)
 }
 
 onMounted(() => {

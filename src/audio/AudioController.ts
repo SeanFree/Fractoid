@@ -287,11 +287,8 @@ export class AudioController extends EventEmitter<AudioEvents> {
     this.analyser.update()
   }
 
-  getChannelValue(
-    channelId = AUDIO_CHANNELS.SUB_BASS!,
-    normalize = false
-  ): number {
-    return this.audioChannels[channelId]!() / (normalize ? 255 : 1)
+  getChannelValue(channelId = AUDIO_CHANNELS.SUB_BASS!): number {
+    return this.audioChannels[channelId]!() / 255
   }
 
   setChannelGain(frequency: GraphicEqFrequency, gain: number) {

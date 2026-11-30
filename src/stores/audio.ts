@@ -82,8 +82,8 @@ export const useAudioStore = defineStore('audio', () => {
 
   // Called every frame, so they use the raw controller instead of Vue's proxy
   const updateAnalyser = () => toRaw(controller.value)?.updateAnalyser()
-  const getChannelValue = (channelId: AudioChannelID, normalize = false) =>
-    toRaw(controller.value)?.getChannelValue(channelId, normalize) ?? 0
+  const getChannelValue = (channelId: AudioChannelID) =>
+    toRaw(controller.value)?.getChannelValue(channelId) ?? 0
 
   const addAll = (items: (File | AudioTrackParams)[]) => {
     return controller.value?.addAll(items)
