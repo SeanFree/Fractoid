@@ -16,7 +16,7 @@ export const sliderStyles = tv({
       'group-data-dragging:transition-none motion-reduce:transition-none',
     ],
     thumb: [
-      'group/thumb block size-3.5 rounded-full relative',
+      'group/thumb block size-3.5 cursor-pointer rounded-full relative',
       'bg-(--slider-thumb-accent) focus-visible:focus-ring',
       'transition-[inset] duration-300 ease-out',
       'group-data-dragging:transition-none motion-reduce:transition-none',

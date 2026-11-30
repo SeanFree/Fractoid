@@ -13,6 +13,7 @@ const {
   ariaLabelledby,
   color = 'primary',
   disabled = false,
+  lazy = false,
   min = 0,
   max = 10,
   step = 1,
@@ -25,6 +26,7 @@ const {
   color?: UiColor
   disabled?: boolean
   id: string
+  lazy?: boolean
   min?: number
   max?: number
   step?: number
@@ -48,6 +50,22 @@ const styles = computed(() =>
 const isDragging = ref(false)
 
 const model = defineModel<number>()
+const draft = ref<number>()
+const value = computed(() => draft.value ?? model.value ?? min)
+
+const onUpdate = (values: number[] | undefined) => {
+  if (lazy && isDragging.value) draft.value = values?.[0]
+  else model.value = values?.[0]
+}
+
+const onDragEnd = () => {
+  isDragging.value = false
+
+  if (draft.value === undefined) return
+
+  model.value = draft.value
+  draft.value = undefined
+}
 
 const onWheel = (event: WheelEvent) => {
   if (!allowScroll) return
@@ -69,10 +87,10 @@ const onWheel = (event: WheelEvent) => {
       :min
       :orientation
       :step
-      :model-value="[model ?? min]"
+      :model-value="[value]"
       @pointerdown="isDragging = true"
-      @lostpointercapture="isDragging = false"
-      @update:model-value="model = $event?.[0]"
+      @lostpointercapture="onDragEnd"
+      @update:model-value="onUpdate"
       @wheel.prevent="onWheel"
     >
       <SliderTrack :class="styles.track()">

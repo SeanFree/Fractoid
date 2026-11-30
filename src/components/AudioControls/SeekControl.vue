@@ -17,6 +17,7 @@ const onTimeSelect = (value: number | undefined) =>
     show-thumb-label
     id="seek-slider"
     :disabled="audio.loading"
+    lazy
     :min="0"
     :max="audio.currentTrack?.metadata?.duration ?? 0"
     :modelValue="audio.currentTime"
