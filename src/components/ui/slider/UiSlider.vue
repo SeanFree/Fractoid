@@ -108,7 +108,7 @@ const onWheel = (event: WheelEvent) => {
         :class="styles.thumb()"
       >
         <span :class="styles.labelThumb()" v-if="showThumbLabel">
-          <slot name="thumbLabel" :value="model">{{ model ?? min }}</slot>
+          <slot name="thumbLabel" :value="model">{{ value ?? min }}</slot>
         </span>
       </SliderThumb>
     </SliderRoot>
