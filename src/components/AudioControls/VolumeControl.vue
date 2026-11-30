@@ -42,6 +42,7 @@ const volumeIcon = computed(
     />
     <UiSlider
       aria-label="Volume"
+      id="volume-slider"
       :min="0"
       :max="1"
       :step="0.05"

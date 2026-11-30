@@ -14,6 +14,7 @@ const onTimeSelect = (value: number | undefined) =>
     aria-label="Seek"
     show-range-labels
     show-thumb-label
+    id="seek-slider"
     :disabled="audio.loading"
     :min="0"
     :max="audio.currentTrack?.metadata?.duration ?? 0"
