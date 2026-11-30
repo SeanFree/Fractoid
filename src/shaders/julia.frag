@@ -24,6 +24,7 @@ uniform vec3 uBaseColor;
 
 uniform int uScaleEnabled;
 
+uniform int uFractalType;
 uniform int uPower;
 uniform int uSmoothShading;
 uniform float uTime;
@@ -43,6 +44,14 @@ vec3 hsl2rgb(float h, float s, float l) { // credit anastadunbar @ shadertoy: ht
 
   return l + s * (rgb - .5) * (1. - abs(2. * l - 1.));
 }
+
+const int BURNING_SHIP = 1;
+const int TRICORN = 2;
+const int CELTIC = 3;
+const int PHOENIX = 4;
+const int LAMBDA = 5;
+
+const float PHOENIX_FACTOR = -.5;
 
 // Large enough for the smooth iteration count to be continuous
 const float SMOOTH_BAILOUT = 65536.;
@@ -72,64 +81,47 @@ float getIterations(float j, float zz) {
   return max(j - log(log(zz) / zMax) / log(float(uPower)) + SMOOTH_OFFSET, 0.);
 }
 
-float julia2(vec2 c, vec2 z) {
-  float j, zz;
-  float bailout = getBailout();
-
-  for (int i = 0; i < 256; i++) {
-    j = float(i);
-    zz = dot(z, z);
-
-    if (zz > bailout) break;
-
-    z = vec2(
-      (z.x * z.x) - (z.y * z.y),
-      2. * z.x * z.y
-    ) + c;
-  }
-
-  return getIterations(j, zz);
+vec2 complexMultiply(vec2 a, vec2 b) {
+  return vec2(a.x * b.x - a.y * b.y, a.x * b.y + a.y * b.x);
 }
 
-float julia3(vec2 c, vec2 z) {
-  float j, zz;
-  float bailout = getBailout();
+vec2 complexPower(vec2 z) {
+  vec2 squared = complexMultiply(z, z);
 
-  for (int i = 0; i < 256; i++) {
-    j = float(i);
-    zz = dot(z, z);
+  if (uPower == 2) return squared;
+  if (uPower == 3) return complexMultiply(squared, z);
 
-    if (zz > bailout) break;
-
-    z = vec2(
-      z.x * z.x * z.x - 3. * z.x * z.y * z.y,
-      3. * z.x * z.x * z.y - z.y * z.y * z.y
-    ) + c;
-  }
-
-  return getIterations(j, zz);
+  return complexMultiply(squared, squared);
 }
 
-float julia4(vec2 c, vec2 z) {
+vec2 iterate(vec2 z, vec2 previous, vec2 c) {
+  if (uFractalType == BURNING_SHIP) return complexPower(abs(z)) + c;
+  if (uFractalType == TRICORN) return complexPower(vec2(z.x, -z.y)) + c;
+
+  vec2 power = complexPower(z);
+
+  if (uFractalType == CELTIC) return vec2(abs(power.x), power.y) + c;
+  if (uFractalType == PHOENIX) return power + c + PHOENIX_FACTOR * previous;
+  if (uFractalType == LAMBDA) return complexMultiply(c, z - power);
+
+  return power + c;
+}
+
+float fractal(vec2 c, vec2 z) {
   float j, zz;
   float bailout = getBailout();
+  vec2 previous = vec2(0.);
 
   for (int i = 0; i < 256; i++) {
-    float xx = z.x * z.x;
-    float yy = z.y * z.y;
-    float xy = z.x * z.y;
-    float xxxx = xx * xx;
-    float yyyy = yy * yy;
-
     j = float(i);
     zz = dot(z, z);
 
     if (zz > bailout) break;
 
-    z = vec2(
-      xxxx - 6.0 * xx * yy + yyyy,
-      4.0 * xx * xy - 4.0 * xy * yy
-    ) + c;
+    vec2 next = iterate(z, previous, c);
+
+    previous = z;
+    z = next;
   }
 
   return getIterations(j, zz);
@@ -168,17 +160,7 @@ void main() {
 
   vec2 c = uCRotated;
 
-  float f;
-
-  if (uPower == 2) {
-    f = julia2(c, z);
-  }
-  if (uPower == 3) {
-    f = julia3(c, z);
-  }
-  if (uPower == 4) {
-    f = julia4(c, z);
-  }
+  float f = fractal(c, z);
 
   float h = fract(getHue() + (f * uHueRange * uHueMultiplier));
   float s = getSaturation();

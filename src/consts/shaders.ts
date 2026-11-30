@@ -75,6 +75,10 @@ export const APP_UNIFORMS: ShaderProgramUniforms = {
     type: '1f',
     value: 1,
   },
+  uFractalType: {
+    type: '1i',
+    value: 0,
+  },
   uPower: {
     type: '1i',
     value: 3,

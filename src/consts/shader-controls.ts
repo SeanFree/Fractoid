@@ -159,3 +159,40 @@ export const AUDIO_CHANNEL_OPTIONS: UiSelectOption<AudioChannelID | null>[] = [
     value: AUDIO_CHANNELS.BRILLIANCE!,
   },
 ]
+
+export const FRACTAL_TYPE_OPTIONS: UiSelectOption<number>[] = [
+  {
+    label: 'Julia',
+    value: 0,
+  },
+  {
+    label: 'Burning Ship',
+    value: 1,
+  },
+  {
+    label: 'Tricorn',
+    value: 2,
+  },
+  {
+    label: 'Celtic',
+    value: 3,
+  },
+  {
+    label: 'Phoenix',
+    value: 4,
+  },
+  {
+    label: 'Lambda',
+    value: 5,
+  },
+]
+
+// A starting C for each type, since few values look good in all of them
+export const FRACTAL_TYPE_C: [number, number][] = [
+  [-0.302, 0.672],
+  [0.625, 0.519],
+  [0.158, 0.455],
+  [-0.885, -0.168],
+  [-0.499, 0.572],
+  [0.981, 0.38],
+]
