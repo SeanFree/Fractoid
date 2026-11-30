@@ -22,6 +22,7 @@ const {
   ariaLabelledby?: string
   color?: UiColor
   disabled?: boolean
+  id: string
   min?: number
   max?: number
   step?: number
@@ -67,6 +68,10 @@ const model = defineModel<number>()
       <SliderThumb
         :aria-label="ariaLabel"
         :aria-labelledby="ariaLabelledby"
+        as="button"
+        type="button"
+        :id
+        :disabled
         :class="styles.thumb()"
       >
         <span :class="styles.labelThumb()" v-if="showThumbLabel">
