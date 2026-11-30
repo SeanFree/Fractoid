@@ -95,6 +95,19 @@
   --color-blue-900: oklch(0.26 0.06 262);
   --color-blue-950: oklch(0.18 0.039 262);
 
+  /* Violet */
+  --color-violet-50: oklch(0.975 0.012 300);
+  --color-violet-100: oklch(0.945 0.027 300);
+  --color-violet-200: oklch(0.9 0.051 300);
+  --color-violet-300: oklch(0.84 0.088 300);
+  --color-violet-400: oklch(0.75 0.128 300);
+  --color-violet-500: oklch(0.65 0.128 300);
+  --color-violet-600: oklch(0.55 0.117 300);
+  --color-violet-700: oklch(0.46 0.102 300);
+  --color-violet-800: oklch(0.37 0.083 300);
+  --color-violet-900: oklch(0.26 0.06 300);
+  --color-violet-950: oklch(0.18 0.039 300);
+
   /* Slate */
   --color-slate-50: oklch(0.975 0.002 257);
   --color-slate-100: oklch(0.945 0.005 257);
