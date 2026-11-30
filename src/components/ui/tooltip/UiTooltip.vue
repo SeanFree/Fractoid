@@ -17,6 +17,8 @@ const { side = 'bottom' } = defineProps<{
   side?: TooltipContentProps['side']
 }>()
 
+defineOptions({ inheritAttrs: false })
+
 defineSlots<{
   default: Slot
   content: Slot
@@ -27,7 +29,7 @@ const styles = computed(() => tooltipStyles())
 
 <template>
   <TooltipRoot>
-    <TooltipTrigger as-child>
+    <TooltipTrigger as-child v-bind="$attrs">
       <slot />
     </TooltipTrigger>
     <TooltipPortal>
