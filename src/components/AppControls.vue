@@ -1,5 +1,5 @@
 <script lang="ts" setup>
-import { computed, onMounted } from 'vue'
+import { computed, onMounted, useTemplateRef } from 'vue'
 import { useAudioStore } from '@/stores/audio'
 import { useModalsStore } from '@/stores/modals'
 import { useDrawersStore } from '@/stores/drawers'
@@ -11,6 +11,7 @@ import SkipControl from './AudioControls/SkipControl.vue'
 import RepeatControl from './AudioControls/RepeatControl.vue'
 import ShuffleControl from './AudioControls/ShuffleControl.vue'
 import SeekControl from './AudioControls/SeekControl.vue'
+import EqualizerPopover from './EqualizerPopover.vue'
 
 const modals = useModalsStore()
 const drawers = useDrawersStore()
@@ -21,6 +22,8 @@ const showEqModal = computed(() => modals.getVisibility('eq'))
 const showAppInfoModal = computed(() => modals.getVisibility('appInfo'))
 
 const audio = useAudioStore()
+
+const parent = useTemplateRef<HTMLElement>('parent')
 
 onMounted(() => {
   navigator.mediaSession.setActionHandler('play', () => {
@@ -41,6 +44,7 @@ onMounted(() => {
 <template>
   <section
     aria-label="App Controls"
+    ref="parent"
     class="fixed bottom-0 h-auto z-10 bg-neutral-soft/10 backdrop-blur-lg w-screen grid grid-cols-[1fr_2fr_1fr] gap-8"
   >
     <div class="flex items-center p-4 gap-4">
@@ -64,7 +68,8 @@ onMounted(() => {
         />
       </UiTooltip>
 
-      <UiTooltip content="Equalizer" side="top">
+      <EqualizerPopover :reference="parent" />
+      <!-- <UiTooltip content="Equalizer" side="top">
         <UiButton
           color="primary"
           variant="ghost"
@@ -72,7 +77,7 @@ onMounted(() => {
           rounded
           @click="modals.toggleVisibility('eq')"
         />
-      </UiTooltip>
+      </UiTooltip> -->
     </div>
 
     <div class="flex flex-col p-4 gap-2 items-center">
