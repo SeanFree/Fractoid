@@ -12,11 +12,23 @@ type TimeDomainUpdateMessage = Required<
   >
 >
 
-export type WaveformVisualizerMessage = CanvasMessage | TimeDomainUpdateMessage
+type ColorUpdateMessage = Required<
+  WorkerMessage<
+    'colorupdate',
+    {
+      color: string
+    }
+  >
+>
+
+export type WaveformVisualizerMessage =
+  | CanvasMessage
+  | TimeDomainUpdateMessage
+  | ColorUpdateMessage
 
 class WaveformVisualizer extends Canvas2DWorker {
-  // @ts-expect-error - will be set on audio update
-  private timeDomain: number[]
+  private timeDomain = new Uint8Array()
+  private color: string = 'oklch(0.65 0.114 185)'
 
   constructor() {
     super()
@@ -25,34 +37,30 @@ class WaveformVisualizer extends Canvas2DWorker {
       'message',
       ({ data }: MessageEvent<WaveformVisualizerMessage>) => {
         if (data.type === 'timedomainupdate')
-          this.setTimeDomain(data.payload.values)
+          this.timeDomain = data.payload.values
+        if (data.type === 'colorupdate') this.color = data.payload.color
       }
     )
   }
 
-  setTimeDomain(values: Uint8Array<ArrayBuffer>) {
-    this.timeDomain = [...values]
-  }
-
   draw() {
     const { width, height } = this.ctx!.canvas
-    const timeDomain = this.timeDomain || []
-    const bufferLength = timeDomain?.length || 0
-    const sliceWidth = width / bufferLength
+    const sliceWidth = width / this.timeDomain.length
     const centerY = 0.5 * height
 
-    this.clear(0, 0, width, height)
+    const points = Array.from(this.timeDomain, (v, i) => {
+      const y = (v / 128) * centerY
 
+      return [sliceWidth * i, y] as [number, number]
+    })
+
+    points.push([width, centerY])
+
+    this.clear(0, 0, width, height)
     this.drawSegments({
       lineWidth: 2,
-      color: 'rgba(38, 166, 154, 0.65)',
-      points: timeDomain
-        .map((v, i) => {
-          const y = (v / 128) * centerY
-
-          return [sliceWidth * i, y] as [number, number]
-        })
-        .concat([[width, centerY]] as [number, number][]),
+      color: this.color,
+      points,
     })
   }
 }
