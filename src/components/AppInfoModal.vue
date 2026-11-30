@@ -18,7 +18,7 @@ const audio = useAudioStore()
 const userAcknowledged = ref(false)
 const isFirstReturn = ref(true)
 const open = ref(true)
-const startButton = useTemplateRef<typeof UiButton>('startButton')
+const startButton = useTemplateRef('startButton')
 
 const stack = [
   'Vue',
