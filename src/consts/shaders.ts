@@ -133,7 +133,7 @@ export const APP_UNIFORMS: ShaderProgramUniforms = {
   },
   uSmoothShading: {
     type: '1i',
-    value: 1,
+    value: 2,
   },
   uSubBass: {
     type: '1f',
