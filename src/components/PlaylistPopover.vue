@@ -1,9 +1,9 @@
 <script lang="ts" setup>
+import { computed } from 'vue'
+import { useFileDialog } from '@vueuse/core'
+import { useAudioStore } from '@/stores/audio'
 import UiButton from './ui/button/UiButton.vue'
 import UiPopover from './ui/popover/UiPopover.vue'
-
-import { computed } from 'vue'
-import { useAudioStore } from '@/stores/audio'
 import PlaylistItem from './PlaylistItem.vue'
 import WaveformVisualizer from './WaveformVisualizer.vue'
 import TrackArtwork from './TrackArtwork.vue'
@@ -24,6 +24,16 @@ const artist = computed(
 const trackArtwork = computed(
   () => audio.currentTrack?.metadata?.artwork || undefined
 )
+
+const { open: openFileDialog, onChange } = useFileDialog({
+  accept: 'audio/*',
+  multiple: true,
+  reset: true,
+})
+
+onChange((files) => {
+  if (files?.length) audio.addAll([...files])
+})
 </script>
 
 <template>
@@ -50,6 +60,19 @@ const trackArtwork = computed(
         />
       </UiTooltip>
     </template>
+    <div class="flex items-center justify-between mb-3 px-2 py-1">
+      <h2 class="text-lg">Playlist</h2>
+      <UiButton
+        variant="outline"
+        start-icon="addFile"
+        size="sm"
+        rounded
+        @click="openFileDialog()"
+      >
+        Add Files
+      </UiButton>
+    </div>
+
     <ul class="flex flex-col gap-2 scroll-area grow">
       <li v-for="track in audio.tracks" :key="track.id">
         <PlaylistItem :track />

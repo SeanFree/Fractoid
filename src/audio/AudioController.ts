@@ -253,24 +253,27 @@ export class AudioController extends EventEmitter<AudioEvents> {
   }
 
   async addAll(
-    items: (File | AudioTrackParams)[]
+    items: (File | AudioTrackParams)[],
+    autoplay = true
   ): Promise<(AudioTrack | null)[]> {
     this.emit(AUDIO_CONTROLLER_EVENTS.loading)
 
-    const previousIndex = this.trackCount - 1
+    const wasEmpty = this.trackCount === 0
     const tracks = await Promise.all(
-      items.map((item) => this.addOne(item, false, false))
+      items.map((item) => this.addOne(item, false, false).catch(() => null))
     )
 
     for (const track of tracks) {
       if (track) this.trackList.add(track)
     }
 
-    this.trackList.currentIndex = previousIndex + 1
-
-    this.elementSrc = this.currentTrack.src
-
     this.emit(AUDIO_CONTROLLER_EVENTS.loaded)
+
+    const firstTrack = tracks.find((track) => track !== null)
+
+    if (firstTrack && (autoplay || wasEmpty)) {
+      await this.skip(this.trackList.getIndex(firstTrack.id), autoplay)
+    }
 
     return tracks
   }
@@ -280,7 +283,7 @@ export class AudioController extends EventEmitter<AudioEvents> {
 
     if (!items.length) return []
 
-    return this.addAll(items)
+    return this.addAll(items, false)
   }
 
   updateAnalyser(): void {

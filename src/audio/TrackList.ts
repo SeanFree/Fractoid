@@ -26,6 +26,7 @@ export class TrackList {
 
     if (!this.ids.includes(track.id)) {
       this.ids.push(track.id)
+      this.idsMemo.push(track.id)
     }
   }
 
