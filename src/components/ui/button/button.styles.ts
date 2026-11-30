@@ -6,7 +6,8 @@ export const buttonStyles = tv({
   base: [
     'inline-flex items-center justify-center',
     'px-(--button-px) py-(--button-py)',
-    'cursor-pointer text-neutral-strongest focus-visible:focus-ring',
+    'font-medium text-neutral-strongest',
+    'cursor-pointer focus-visible:focus-ring',
     'disabled:pointer-events-none disabled:opacity-50',
   ],
   variants: {
