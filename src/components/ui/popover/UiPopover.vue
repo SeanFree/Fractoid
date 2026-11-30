@@ -12,23 +12,28 @@ import { popoverStyles } from './popover.styles'
 import type { PopoverContentProps } from 'reka-ui'
 import { computed } from 'vue'
 import type { Slot } from 'vue'
+import UiButton from '../button/UiButton.vue'
 
 const {
   side = 'bottom',
   align = 'center',
+  collisionPadding = 0,
   sideOffset = 0,
   alignOffset = 0,
   reference,
   arrow = false,
   glass = false,
+  showCloseButton = false,
 } = defineProps<{
   side?: PopoverContentProps['side']
   align?: PopoverContentProps['align']
+  collisionPadding?: number
   sideOffset?: number
   alignOffset?: number
   arrow?: boolean
   glass?: boolean
-  reference?: PopoverContentProps['reference']
+  reference?: PopoverContentProps['reference'] | null
+  showCloseButton?: boolean
 }>()
 
 defineOptions({ inheritAttrs: false })
@@ -50,16 +55,17 @@ const styles = computed(() => popoverStyles({ glass }))
     <PopoverPortal>
       <PopoverContent
         v-bind="$attrs"
+        :collision-padding
         :class="styles.content()"
         :side
         :align
         :side-offset
         :align-offset
-        :reference
+        :reference="reference ?? undefined"
       >
         <slot />
 
-        <PopoverClose as-child>
+        <PopoverClose v-if="showCloseButton" as-child>
           <UiButton
             :class="styles.close()"
             aria-label="Close"
