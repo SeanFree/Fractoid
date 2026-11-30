@@ -62,7 +62,7 @@ const handleClose = () => {
       </span>
     </template>
 
-    <div class="flex flex-col gap-4">
+    <div class="flex flex-col gap-5">
       <p>
         A music visualizer that brings a Julia set fractal to life, shaped in
         real time by the sound of each track.
@@ -88,7 +88,7 @@ const handleClose = () => {
         </p>
       </section>
 
-      <p class="flex items-center gap-1 text-sm">
+      <p class="flex items-center gap-1 text-sm justify-center">
         Pre-loaded songs from
         <UiButton
           href="https://studio.youtube.com/"
