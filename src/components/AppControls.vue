@@ -11,6 +11,7 @@ import SkipControl from './AudioControls/SkipControl.vue'
 import RepeatControl from './AudioControls/RepeatControl.vue'
 import ShuffleControl from './AudioControls/ShuffleControl.vue'
 import SeekControl from './AudioControls/SeekControl.vue'
+import AppInfoModal from './AppInfoModal.vue'
 
 const modals = useModalsStore()
 const drawers = useDrawersStore()
@@ -80,17 +81,7 @@ onMounted(() => {
         <template #content>Equalizer</template>
       </UiTooltip>
 
-      <UiTooltip>
-        <UiButton
-          color="primary"
-          variant="ghost"
-          start-icon="info"
-          rounded
-          @click="modals.toggleVisibility('appInfo')"
-        />
-
-        <template #content>App Info</template>
-      </UiTooltip>
+      <AppInfoModal />
     </div>
 
     <div class="flex flex-col p-4 gap-2 items-center">
