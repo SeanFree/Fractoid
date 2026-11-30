@@ -7,6 +7,7 @@ const audio = useAudioStore()
 
 <template>
   <UiButton
+    :aria-label="`${audio.playing ? 'Pause' : 'Play'}`"
     class="text-primary-strong"
     variant="ghost"
     rounded

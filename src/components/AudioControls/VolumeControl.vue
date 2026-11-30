@@ -34,12 +34,14 @@ const volumeIcon = computed(
 <template>
   <div class="flex items-center p-4 gap-2">
     <UiButton
+      :aria-label="audio.volume === 0 ? 'Unmute' : 'Mute'"
       variant="ghost"
       rounded
       :start-icon="volumeIcon"
       @click="toggleMute"
     />
     <UiSlider
+      aria-label="Volume"
       :min="0"
       :max="1"
       :step="0.05"

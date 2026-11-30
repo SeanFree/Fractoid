@@ -16,6 +16,7 @@ const onSkip = () => {
 
 <template>
   <UiButton
+    :aria-label="`${direction === 'forward' ? 'Next' : 'Previous'} track`"
     class="text-primary-strong"
     variant="ghost"
     rounded

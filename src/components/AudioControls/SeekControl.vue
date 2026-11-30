@@ -11,7 +11,7 @@ const onTimeSelect = (value: number | undefined) =>
 
 <template>
   <UiSlider
-    :aria-label="`Seek Time - Current: ${audio.currentTime}`"
+    aria-label="Seek"
     show-labels
     :disabled="audio.loading"
     :min="0"
