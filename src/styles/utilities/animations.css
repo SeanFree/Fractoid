@@ -64,3 +64,35 @@
   animation: fade-slide-out calc(--value(integer, --default(150)) * 1ms) ease-in
     forwards;
 }
+
+@keyframes collapsible-open {
+  from {
+    height: 0;
+    overflow: hidden;
+  }
+
+  to {
+    height: var(--reka-collapsible-content-height);
+    overflow: hidden;
+  }
+}
+@utility animate-collapsible-open-* {
+  animation: collapsible-open calc(--value(integer, --default(150)) * 1ms)
+    ease-out;
+}
+
+@keyframes collapsible-close {
+  from {
+    height: var(--reka-collapsible-content-height);
+    overflow: hidden;
+  }
+
+  to {
+    height: 0;
+    overflow: hidden;
+  }
+}
+@utility animate-collapsible-close-* {
+  animation: collapsible-close calc(--value(integer, --default(150)) * 1ms)
+    ease-in forwards;
+}
