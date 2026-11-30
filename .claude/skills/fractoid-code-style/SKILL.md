@@ -1,6 +1,6 @@
 ---
 name: fractoid-code-style
-description: The house code style for the Fractoid repo (Vue 3 + TypeScript + Pinia + Quasar + WebGL audio visualizer). Use this whenever writing, editing, refactoring or reviewing any code in this project — new functions, classes, Vue components, Pinia stores, constants, types, workers or Vitest tests — even for a one-line change, and even if the user doesn't mention style. Covers whitespace and blank-line rhythm, arrow functions vs methods, naming (files, classes, constants, booleans, handlers, CSS classes), types vs interfaces, imports and barrels, Vue SFC layout, store shape, test layout, commit messages and branch names.
+description: The house code style for the Fractoid repo (Vue 3 + TypeScript + Pinia + Reka UI + Tailwind + WebGL audio visualizer). Use this whenever writing, editing, refactoring or reviewing any code in this project — new functions, classes, Vue components, Pinia stores, constants, types, workers or Vitest tests — even for a one-line change, and even if the user doesn't mention style. Covers whitespace and blank-line rhythm, arrow functions vs methods, naming (files, classes, constants, booleans, handlers), types vs interfaces, imports and barrels, Vue SFC layout, UI components and Tailwind styling, store shape, test layout, commit messages and branch names.
 ---
 
 # Fractoid code style
@@ -57,28 +57,29 @@ shuffle() {
 - **Exported utilities declare their return type** (nearly all do). Local handlers and store functions usually let it be inferred.
 - Inline callbacks always parenthesise the parameter: `(fn) => fn()`, `(value) => value`.
 - When a call or signature doesn't fit on one line, Prettier puts one parameter per line. Let it.
-- Short guard clauses may skip braces: `if (!hooks[name]?.hide) return`. Anything with an `else` branch or more than one statement uses braces.
+- Short guard clauses may skip braces: `if (!allowScroll) return`. Anything with an `else` branch or more than one statement uses braces.
 
 ## Naming
 
-| Thing                                 | Convention                                                                                                     | Examples                                                               |
-| ------------------------------------- | -------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------- |
-| Classes and their files               | PascalCase, one class per file, file named after the class                                                     | `AudioAnalyser.ts`, `TrackList.ts`                                     |
-| Vue components                        | PascalCase file and name, grouped in a PascalCase folder when related                                          | `PlaylistItem.vue`, `ShaderControls/ShaderInput.vue`                   |
-| Module files holding several exports  | lowercase by domain, kebab-case if multi-word                                                                  | `utils/audio.ts`, `consts/eq-presets.ts`                               |
-| Workers                               | `<Name>.worker.ts`                                                                                             | `WaveformVisualizer.worker.ts`                                         |
-| Functions and variables               | camelCase                                                                                                      | `getSpectrumWidth`, `bufferToObjectURL`                                |
-| Module constants                      | SCREAMING_SNAKE, `_DEFAULT` suffix for default config                                                          | `AUDIO_CHANNELS`, `ANALYSER_CONFIG_DEFAULT`, `VOLUME_DEFAULT`          |
-| Aliased `Math` functions              | SCREAMING_SNAKE, destructured once in `utils/math.ts`                                                          | `FLOOR`, `MIN`, `MAX`, `RANDOM`                                        |
-| Booleans (state)                      | `is` / `has` prefix                                                                                            | `isShuffled`, `isCurrentTrack`, `hasValue`                             |
-| Booleans (visibility, options, props) | named after what they switch on or off: `show*` for visibility, `auto*` / `disable*` / a bare verb for options | `showPlaylist`, `showLabels`, `autoResize`, `disableAttach`, `animate` |
-| Setters in stores                     | `set` + name, paired with the ref                                                                              | `setLoading`, `setCurrentTrack`                                        |
-| Toggles                               | `toggle` + name                                                                                                | `togglePlayback`, `toggleRepeat`                                       |
-| Event handlers in components          | `handle<Thing>` or `on<Thing><Event>`                                                                          | `handleClick`, `handleChange`, `onEditClick`                           |
-| Unsubscribe functions                 | returned by `on(...)`, stored as `off` or in `unsubscribeHandlers`                                             | `const off = controller.value!.on(...)`                                |
-| Private backing fields                | `_` prefix only when a public getter/setter of the same name exists                                            | `_shuffleTracks` behind `get shuffleTracks()`                          |
-| Shader uniforms                       | `u` + PascalCase                                                                                               | `uResolution`, `uRotateScene`, `uCTime`                                |
-| Pinia stores                          | `use<Name>Store`, store id is the lowercase name                                                               | `useAudioStore = defineStore('audio', ...)`                            |
+| Thing                                 | Convention                                                                                                     | Examples                                                                       |
+| ------------------------------------- | -------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------ |
+| Classes and their files               | PascalCase, one class per file, file named after the class                                                     | `AudioAnalyser.ts`, `TrackList.ts`                                             |
+| Vue components                        | PascalCase file and name, grouped in a PascalCase folder when related                                          | `PlaylistItem.vue`, `ShaderControls/ShaderInput.vue`, `ui/button/UiButton.vue` |
+| Module files holding several exports  | lowercase by domain, kebab-case if multi-word                                                                  | `utils/audio.ts`, `consts/eq-presets.ts`                                       |
+| Workers                               | `<Name>.worker.ts`                                                                                             | `WaveformVisualizer.worker.ts`                                                 |
+| Functions and variables               | camelCase                                                                                                      | `getSpectrumWidth`, `bufferToObjectURL`                                        |
+| Module constants                      | SCREAMING_SNAKE, `_DEFAULT` suffix for default config                                                          | `AUDIO_CHANNELS`, `ANALYSER_CONFIG_DEFAULT`, `VOLUME_DEFAULT`                  |
+| Aliased `Math` functions              | SCREAMING_SNAKE, destructured once in `utils/math.ts`                                                          | `FLOOR`, `MIN`, `MAX`, `RANDOM`                                                |
+| Booleans (state)                      | `is` / `has` prefix                                                                                            | `isShuffled`, `isCurrentTrack`, `hasError`                                     |
+| Booleans (visibility, options, props) | named after what they switch on or off: `show*` for visibility, `auto*` / `disable*` / a bare verb for options | `showThumbLabel`, `autoResize`, `allowScroll`, `disableAttach`, `lazy`         |
+| Setters in stores                     | `set` + name, paired with the ref                                                                              | `setLoading`, `setCurrentTrack`                                                |
+| Toggles                               | `toggle` + name                                                                                                | `togglePlayback`, `toggleRepeat`                                               |
+| Event handlers in components          | `handle<Thing>` or `on<Thing><Event>`                                                                          | `handleClose`, `onWheel`, `onSliderChange`                                     |
+| Unsubscribe functions                 | returned by `on(...)`, stored as `off` or in `unsubscribeHandlers`                                             | `const off = controller.value!.on(...)`                                        |
+| Private backing fields                | `_` prefix only when a public getter/setter of the same name exists                                            | `_shuffleTracks` behind `get shuffleTracks()`                                  |
+| Shader uniforms                       | `u` + PascalCase                                                                                               | `uResolution`, `uRotateScene`, `uCTime`                                        |
+| Pinia stores                          | `use<Name>Store`, store id is the lowercase name                                                               | `useAudioStore = defineStore('audio', ...)`                                    |
+| Styles                                | `<name>Styles` in `<name>.styles.ts`, variant type `<Name>VariantProps`                                        | `buttonStyles`, `ButtonVariantProps`                                           |
 
 Names are spelled out (`frequencyBinCount`, `smoothingTimeConstant`). The exception is tight maths, where short names are fine: `n`, `d`, `i`, `a`/`b`, `min1`/`max1`.
 
@@ -100,7 +101,7 @@ Names are spelled out (`frequencyBinCount`, `smoothingTimeConstant`). The except
 
 ## Imports and modules
 
-- Import through the `@/` alias and the folder barrels: `import { AudioAnalyser } from '@/audio'`, `import { FLOOR } from '@/utils'`. Files inside the same folder import each other by relative path (`import type { AudioTrack } from './AudioTrack'`, `import visibility from './visibility'`), which also avoids circular imports through their own barrel.
+- Import through the `@/` alias and the folder barrels: `import { AudioAnalyser } from '@/audio'`, `import { FLOOR } from '@/utils'`. Files inside the same folder import each other by relative path (`import type { AudioTrack } from './AudioTrack'`), which also avoids circular imports through their own barrel.
 - Every folder under `src/` with several modules has an `index.ts` made of `export * from './x'` lines. Add new modules to it.
 - Types are imported in their own top-level `import type` statement, never with an inline `type` specifier. When a module provides both values and types, import it twice:
 
@@ -112,21 +113,22 @@ Names are spelled out (`frequencyBinCount`, `smoothingTimeConstant`). The except
 
   oxlint enforces this (`import/consistent-type-specifier-style` and `typescript/consistent-type-imports`), and `pnpm lint` fixes it.
 
-- Value imports come first, then a blank line, then all type imports. Within each block the order is framework (`vue`, `pinia`, `quasar`), then other packages, then `@/` imports, then relative imports:
+- Value imports come first, then a blank line, then all type imports. Within each block the order is framework (`vue`, `pinia`, `reka-ui`), then other packages, then `@/` imports, then relative imports:
 
   ```ts
   import { computed } from 'vue'
-  import { QBtn } from 'quasar'
+  import { TooltipProvider } from 'reka-ui'
   import { useAudioStore } from '@/stores/audio'
   import { hhmmss } from '@/utils'
+  import UiButton from './ui/button/UiButton.vue'
 
-  import type { PropType } from 'vue'
+  import type { Slot } from 'vue'
   import type { AudioTrack } from '@/audio'
   ```
 
   No tool enforces this order, so check it yourself. When you edit a file whose imports don't follow it yet, put its type imports in this order as part of the change.
 
-- Named exports everywhere. The only default export in `src/` is the `visibility` store factory, besides `.d.ts` shims.
+- Named exports everywhere, besides Vue components and `.d.ts` shims.
 
 ## Classes
 
@@ -151,22 +153,54 @@ Event-emitting classes extend `EventEmitter<Events>` from `@/utils`. Their `on()
 
 ## Vue components
 
-- Order of blocks: `<template>`, then `<script lang="ts" setup>`, then `<style lang="scss" scoped>`.
-- Quasar components are **imported explicitly** from `'quasar'` and used in **PascalCase** in templates (`<QBtn>`, `<QItemSection>`). Their props are written in **camelCase** (`hideBottomSpace`, `labelColor`, `transitionShow`).
-- Attribute order in templates is loose. Static `class` usually comes first and `@event` handlers last.
-- Leave a blank line between sibling elements that are blocks in their own right (sections, buttons, list items).
-- Props use the **runtime object syntax** of `defineProps`, with `PropType` for complex types. Assign it to `props` only when the script reads it:
+- Order of blocks: `<script setup lang="ts">`, then `<template>`. There are no `<style>` blocks. Some files still have `<script lang="ts" setup>`; either is fine, but use the first in new files.
+- In `<script setup>`: imports, then `defineProps`, `defineOptions`, `defineSlots` and `defineEmits`, then store instances (`const audio = useAudioStore()`), then models, refs and computeds, then handlers, then lifecycle hooks (`onMounted`, `onBeforeUnmount`) at the bottom.
+- Props use the **type-based** `defineProps<{ ... }>()`, destructured with defaults when the script reads them. Assign nothing when only the template uses them:
   ```ts
-  const props = defineProps({
-    track: {
-      type: Object as PropType<AudioTrack>,
-      required: true,
+  const { side = 'bottom', glass = false } = defineProps<{
+    side?: PopoverContentProps['side']
+    glass?: boolean
+  }>()
+  ```
+- Two-way values use `defineModel`. Slots are typed with `defineSlots` and Vue's `Slot` type: `default?: Slot`.
+- Components are imported explicitly and used in **PascalCase** (`<UiButton>`, `<PlaylistItem>`). Attributes and events are **kebab-case** (`start-icon`, `@update:model-value`). Use the same-name shorthand where it applies (`:id`, `:track`).
+- Components import each other by relative path, and stores, utils, consts and types through `@/`.
+- Attribute order in templates is loose. `@event` handlers come last.
+- Leave a blank line between sibling elements that are blocks in their own right (sections, buttons, list items).
+- Stores are named after their domain, without `Store`: `const audio = useAudioStore()`, `const shaders = useShadersStore()`.
+
+### UI components
+
+Generic components live in `src/components/ui/<name>/` as `Ui<Name>.vue` with a `<name>.styles.ts` beside it. Anything that knows about the app (a store, a track, a shader control) goes in `src/components/` instead.
+
+- They wrap [Reka UI](https://reka-ui.com) parts and own the styling. Don't use shadcn.
+- Add only the props, slots and variants the app uses.
+- When the element that should receive attributes isn't the root, set `defineOptions({ inheritAttrs: false })` and bind `$attrs` to it.
+- Triggers that the caller supplies use `as-child` and a `trigger` slot. A trigger that always looks the same renders Reka's own button.
+- Icon-only buttons need an `aria-label`. A tooltip doesn't name its button.
+- Icons come from `src/components/ui/icon/icons.ts`. Add new Phosphor icons there and use them by name.
+
+### Styling
+
+- Style with Tailwind utilities. `Ui*` components define theirs with `tv` from `tailwind-variants`, exported as `<name>Styles` and using `slots` when there's more than one element:
+  ```ts
+  export const tooltipStyles = tv({
+    slots: {
+      content: [
+        'rounded-md bg-neutral-soft px-4 py-3 shadow-lg z-50',
+        'text-sm leading-none select-none',
+        'motion-safe:animate-fade-slide-in',
+      ],
+      arrow: 'fill-neutral-soft stroke-neutral-soft',
     },
   })
   ```
-- In `<script setup>`: imports, then store instances (`const audio = useAudioStore()`), then props, then refs/computeds, then handlers, then lifecycle hooks (`onBeforeMount`, `onMounted`, `onBeforeUnmount`) at the bottom.
-- Stores are named after their domain, without `Store`: `const audio = useAudioStore()`, `const shaders = useShadersStore()`.
-- CSS classes are BEM keyed to the component name: `.PlaylistItem`, `&__missingCover`, `&__controls`. The element part is camelCase. Use Quasar utility classes (`q-pa-sm`, `text-secondary`, `row`) for spacing and colour before writing custom CSS.
+- Break long class lists into an array, one line per concern: layout, then appearance, then state, then motion.
+- App components put classes straight in the template.
+- Colours are theme tokens (`neutral-soft`, `primary-strong`), never palette steps like `teal-600`, so every theme works in light and dark. The exception is the theme previews in `ThemeSelector.vue`, which show each theme's own colour. Primary is for interaction. Secondary is for anything that shows or shapes the sound.
+- Shared styles are `@utility` rules in `src/styles/utilities/` (`glass`, `focus-ring`, `state-layer-*`, `scroll-area`).
+- Elements that mount and unmount animate with the keyframe utilities in `animations.css`, because Reka waits for animations and not transitions. Elements that stay in the DOM use transitions. Both respect reduced motion (`motion-safe:` or `motion-reduce:`).
+- Set font size and line height separately (`text-lg leading-6`), not with the `text-lg/6` shorthand.
 
 ## Pinia stores
 
@@ -189,6 +223,7 @@ The code is mostly uncommented. Names and small functions carry the meaning. Add
 - A local `setup(...)` arrow function builds the object under test and assigns to `let` variables declared at the top of the `describe`.
 - Use `expect(x)` with one argument. oxlint's `valid-expect` rejects a second message argument; parametrise with `it.each` instead.
 - Import `describe`, `it`, `expect`, `vi` from `'vitest'`, never from `node:test`.
+- Component tests live in `test/components/ui/`. They're black-box: mount the component and check what a user could see or do, not classes or colours. Their imports are `vue` and Vue Test Utils, then `vitest`, then `@/`.
 
 ## Commit messages
 
