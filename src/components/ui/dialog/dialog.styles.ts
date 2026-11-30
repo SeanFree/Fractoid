@@ -16,6 +16,7 @@ export const dialogStyles = tv({
     ],
     title: 'min-w-0 text-lg wrap-break-word',
     description: 'min-h-0 overflow-y-auto p-4',
+    footer: 'px-4 py-3 border-t border-t-neutral/50',
   },
   variants: {
     glass: {

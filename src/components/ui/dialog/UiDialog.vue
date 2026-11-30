@@ -26,6 +26,7 @@ defineSlots<{
   default?: Slot
   trigger?: Slot
   title?: Slot
+  footer?: Slot
 }>()
 
 const open = defineModel<boolean>('open', { default: false })
@@ -68,6 +69,10 @@ const preventIfPersistent = (e: Event) => {
         <DialogDescription :class="styles.description()">
           <slot>{{ description }}</slot>
         </DialogDescription>
+
+        <div v-if="$slots.footer" :class="styles.footer()">
+          <slot name="footer" />
+        </div>
       </DialogContent>
     </DialogPortal>
   </DialogRoot>
