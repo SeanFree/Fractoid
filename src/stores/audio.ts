@@ -4,6 +4,8 @@ import { AudioController } from '@/audio'
 
 import type { RepeatType, AudioEvent, AudioTrack } from '@/audio'
 import type { AudioChannelID, AudioTrackParams } from '@/types'
+import { useLocalStorage } from '@vueuse/core'
+import { GRAPHIC_EQ_FLAT } from '@/consts'
 
 export const useAudioStore = defineStore('audio', () => {
   const controller = ref<AudioController>()
@@ -21,6 +23,11 @@ export const useAudioStore = defineStore('audio', () => {
     }
     currentTrack.value = track || controller.value?.currentTrack
   }
+
+  const savedEq = useLocalStorage('fractoid-eq', {
+    name: 'flat',
+    preset: { ...GRAPHIC_EQ_FLAT },
+  })
 
   const isShuffled = ref(false)
   const tracks = ref<AudioTrack[]>()
@@ -57,6 +64,9 @@ export const useAudioStore = defineStore('audio', () => {
     if (!controller.value) {
       controller.value = new AudioController(parent)
 
+      controller.value.eqPreset = savedEq.value.preset
+      controller.value.eqPresetName = savedEq.value.name
+
       setVolume()
 
       on('play', () => setPlaying(true))
@@ -76,6 +86,12 @@ export const useAudioStore = defineStore('audio', () => {
       on('unshuffle', () => {
         isShuffled.value = false
         setTracks()
+      })
+      on('eqPresetChange', () => {
+        savedEq.value = {
+          name: controller.value!.eqPresetName,
+          preset: controller.value!.eqPreset,
+        }
       })
     }
   }
