@@ -110,7 +110,6 @@ const skipFirstFocusReturn = (event: Event) => {
           href="https://studio.youtube.com/"
           rel="noopener noreferrer"
           color="info"
-          label="YouTube Audio Library"
           rounded
           target="_blank"
           variant="link"
@@ -127,7 +126,6 @@ const skipFirstFocusReturn = (event: Event) => {
         <UiButton
           href="https://github.com/SeanFree/Fractoid"
           start-icon="github"
-          label="View on GitHub"
           variant="outline"
           rounded
           target="_blank"
@@ -139,7 +137,6 @@ const skipFirstFocusReturn = (event: Event) => {
         <UiButton
           ref="startButton"
           :end-icon="userAcknowledged ? undefined : 'play'"
-          label="View on GitHub"
           variant="outline"
           rounded
           @click="handleClose"
