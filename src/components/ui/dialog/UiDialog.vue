@@ -29,6 +29,11 @@ defineSlots<{
   footer?: Slot
 }>()
 
+defineEmits<{
+  openAutoFocus: [event: Event]
+  closeAutoFocus: [event: Event]
+}>()
+
 const open = defineModel<boolean>('open', { default: false })
 
 const styles = computed(() => dialogStyles({ glass }))
@@ -48,6 +53,8 @@ const preventIfPersistent = (e: Event) => {
       <DialogContent
         as="div"
         :class="styles.content()"
+        @open-auto-focus="$emit('openAutoFocus', $event)"
+        @close-auto-focus="$emit('closeAutoFocus', $event)"
         @escape-key-down="preventIfPersistent"
         @pointer-down-outside="preventIfPersistent"
       >

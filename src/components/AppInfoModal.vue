@@ -1,5 +1,5 @@
 <script lang="ts" setup>
-import { ref } from 'vue'
+import { ref, useTemplateRef } from 'vue'
 import { useAudioStore } from '@/stores/audio.ts'
 
 import UiDialog from './ui/dialog/UiDialog.vue'
@@ -8,14 +8,16 @@ import UiBadge from './ui/badge/UiBadge.vue'
 import UiButton from './ui/button/UiButton.vue'
 import UiIcon from './ui/icon/UiIcon.vue'
 
-const audio = useAudioStore()
-
-const userAcknowledged = ref(false)
-const open = ref(true)
-
 defineEmits<{
   acknowledged: []
 }>()
+
+const audio = useAudioStore()
+
+const userAcknowledged = ref(false)
+const isFirstReturn = ref(true)
+const open = ref(true)
+const startButton = useTemplateRef<typeof UiButton>('startButton')
 
 const stack = [
   'Vue',
@@ -37,10 +39,29 @@ const handleClose = () => {
 
   audio.play()
 }
+
+const focusStartButton = (event: Event) => {
+  event.preventDefault()
+
+  startButton.value?.$el.focus()
+}
+
+const skipFirstFocusReturn = (event: Event) => {
+  if (isFirstReturn.value) {
+    event.preventDefault()
+    isFirstReturn.value = false
+  }
+}
 </script>
 
 <template>
-  <UiDialog glass :persistent="!userAcknowledged" v-model:open="open">
+  <UiDialog
+    glass
+    :persistent="!userAcknowledged"
+    v-model:open="open"
+    @open-auto-focus="focusStartButton"
+    @close-auto-focus="skipFirstFocusReturn"
+  >
     <template #trigger>
       <UiTooltip>
         <UiButton
@@ -121,6 +142,7 @@ const handleClose = () => {
         </UiButton>
 
         <UiButton
+          ref="startButton"
           :end-icon="userAcknowledged ? undefined : 'play'"
           label="View on GitHub"
           variant="outline"
