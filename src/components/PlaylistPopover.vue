@@ -44,7 +44,6 @@ onChange((files) => {
     :align-offset="12"
     :collision-padding="12"
     glass
-    name="playlist"
     :reference="reference"
     side="top"
     :side-offset="12"
@@ -60,6 +59,7 @@ onChange((files) => {
         />
       </UiTooltip>
     </template>
+
     <div class="flex items-center justify-between mb-3 px-2 py-1">
       <h2 class="text-lg">Playlist</h2>
       <UiButton

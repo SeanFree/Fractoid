@@ -1,256 +1,60 @@
-<script lang="ts" setup>
-// import { computed, ref, onBeforeMount, onMounted, onBeforeUnmount } from 'vue'
-// import {
-//   QCard,
-//   QCardSection,
-//   QField,
-//   QIcon,
-//   QItemLabel,
-//   QSelect,
-//   QSlider,
-// } from 'quasar'
-// import { useShadersStore } from '@/stores/shaders'
-// import { useAudioStore } from '@/stores/audio'
-// import { RENDER_HOOK_TYPES } from '@/consts'
-// import { nearestMultiple, norm2 } from '@/utils'
+<script setup lang="ts">
+import { computed } from 'vue'
+import { useShadersStore } from '@/stores/shaders'
+import { AUDIO_CHANNEL_OPTIONS } from '@/consts/shader-controls'
+import UiSelect from '../ui/select/UiSelect.vue'
+import UiSlider from '../ui/slider/UiSlider.vue'
 
-// import type { QSelectOption } from 'quasar'
-// import type { AudioChannelID, ShaderProgramUniform } from '@/types'
+import type { ShaderControlState } from '@/stores/shaders'
+import type { AudioChannelID } from '@/types'
 
-// const audio = useAudioStore()
-// const shaders = useShadersStore()
+const { control } = defineProps<{
+  control: ShaderControlState
+}>()
 
-// const audioChannelOptions: QSelectOption[] = [
-//   {
-//     label: 'Sub Bass',
-//     value: '0',
-//   },
-//   {
-//     label: 'Bass',
-//     value: '1',
-//   },
-//   {
-//     label: 'Low Mid',
-//     value: '2',
-//   },
-//   {
-//     label: 'Mid',
-//     value: '3',
-//   },
-//   {
-//     label: 'High Mid',
-//     value: '4',
-//   },
-//   {
-//     label: 'Presence',
-//     value: '5',
-//   },
-//   {
-//     label: 'Brilliance',
-//     value: '6',
-//   },
-// ]
+const shaders = useShadersStore()
 
-// const props = defineProps({
-//   attachChannel: Number,
-//   disableAttach: Boolean,
-//   selectLabel: {
-//     type: String,
-//     default: 'Attach To',
-//   },
-//   label: {
-//     type: String,
-//     required: true,
-//   },
-//   uniformName: {
-//     type: String,
-//     required: true,
-//   },
-//   min: {
-//     type: Number,
-//     default: 0,
-//   },
-//   max: {
-//     type: Number,
-//     default: 1,
-//   },
-//   step: {
-//     type: Number,
-//     default: 0.01,
-//   },
-// })
+const id = computed(() => `${control.uniformName}-${control.index ?? 0}`)
+const decimals = computed(() => `${control.step}`.split('.')[1]?.length ?? 0)
 
-// const isIndexedRegex = /\[(\d)/
+const value = computed({
+  get: () => shaders.getControlValue(control),
+  set: (value: number) => shaders.setControlValue(control, value),
+})
 
-// const selectedChannel = ref<QSelectOption>()
-// const isSubscribed = ref(false)
-// const decimal = ref(props.step.toString().split('.')[1]?.length ?? 0)
-// const isIndexed = ref(isIndexedRegex.test(props.uniformName))
-// const uniformName = computed(() =>
-//   isIndexed.value
-//     ? props.uniformName.slice(
-//         0,
-//         props.uniformName.match(isIndexedRegex)?.index || 0
-//       )
-//     : props.uniformName
-// )
-// const valueIndex = computed(() =>
-//   isIndexed.value
-//     ? +(props.uniformName.match(isIndexedRegex)?.[1] as string)
-//     : null
-// )
-
-// const modelValue = computed(() => {
-//   let value: number
-
-//   if (isIndexed.value) {
-//     const arrayValue = shaders.getUniform(uniformName.value) as number[]
-
-//     value = (arrayValue || [])[valueIndex.value as number] || 0
-//   } else {
-//     value = shaders?.getUniform(uniformName.value) as number
-//   }
-//   return +nearestMultiple(value, props.step).toFixed(decimal.value)
-// })
-
-// const handleChange = (value: number | null) => {
-//   if (isIndexed.value) {
-//     if (valueIndex.value !== null) {
-//       const arrayValue = shaders.getUniform(uniformName.value) as number[]
-
-//       arrayValue[valueIndex.value as number] = value || 0
-
-//       shaders.setUniform(
-//         uniformName.value,
-//         arrayValue as ShaderProgramUniform['value']
-//       )
-//     }
-//   } else {
-//     shaders.setUniform(uniformName.value, value || 0)
-//   }
-// }
-// const updateUniform = () => {
-//   if (selectedChannel.value) {
-//     const channelValue = audio.getChannelValue(
-//       +selectedChannel.value.value as AudioChannelID,
-//       true
-//     )
-//     const normValue = norm2(channelValue, 0, 1, props.min, props.max)
-
-//     handleChange(normValue)
-//   }
-// }
-
-// const unsubscribeHandler = ref<() => void>()
-
-// const subscribe = (value: boolean) => {
-//   if (value) {
-//     unsubscribeHandler.value = shaders?.on(
-//       RENDER_HOOK_TYPES.beforeRender,
-//       updateUniform
-//     )
-//   } else {
-//     unsubscribeHandler.value?.()
-//     unsubscribeHandler.value = undefined
-//   }
-
-//   isSubscribed.value = value
-// }
-
-// const onChange = () => {
-//   const hasValue = selectedChannel.value?.value !== undefined
-
-//   if (!isSubscribed.value && hasValue) {
-//     subscribe(true)
-//   } else if (!hasValue) {
-//     subscribe(false)
-//   }
-// }
-
-// onBeforeMount(() => {
-//   if (props.attachChannel !== undefined) {
-//     selectedChannel.value = audioChannelOptions.find(
-//       (option) => +option.value === +props.attachChannel!
-//     )
-//   }
-// })
-
-// onMounted(() => {
-//   if (props.attachChannel !== undefined) {
-//     subscribe(true)
-//   }
-// })
-
-// onBeforeUnmount(() => {
-//   if (isSubscribed.value) {
-//     subscribe(false)
-//   }
-// })
+const channel = computed({
+  get: () => control.channel ?? null,
+  set: (value: AudioChannelID | null) =>
+    shaders.setControlChannel(control, value ?? undefined),
+})
 </script>
 
 <template>
-  <div />
-  <!-- <QCard class="ShaderInput glass col bg-transparent shadow-1">
-    <QCardSection>
-      <QItemLabel>{{ label }}</QItemLabel>
+  <div class="flex flex-col gap-2">
+    <label :for="id">{{ control.label }}</label>
 
-      <QField borderless hideBottomSpace labelColor="white" stackLabel>
-        <QSlider
-          color="secondary"
-          label
-          :max="max"
-          :markerLabels="[
-            {
-              value: min,
-            },
-            {
-              value: max,
-            },
-          ]"
-          markerLabelsClass="ShaderInput__sliderLabels text-secondary"
-          :min="min"
-          :modelValue="modelValue"
-          :step="step"
-          @update:modelValue="handleChange"
-        />
-      </QField>
+    <UiSlider
+      :id
+      v-model="value"
+      :class="{ 'pointer-events-none': control.channel !== undefined }"
+      color="secondary"
+      :min="control.min"
+      :max="control.max"
+      :step="control.step"
+      show-range-labels
+      show-thumb-label
+    >
+      <template #thumbLabel>{{ value.toFixed(decimals) }}</template>
+    </UiSlider>
 
-      <QSelect
-        v-if="!disableAttach"
-        :label="selectLabel"
-        color="secondary"
-        clearable
-        dense
-        hideBottomSpace
-        labelColor="secondary"
-        :options="audioChannelOptions"
-        outlined
-        popupContentClass="glass shadow-1"
-        placeholder="Select Channel"
-        v-model="selectedChannel"
-        @update:modelValue="onChange"
-      >
-        <template #prepend>
-          <QIcon
-            name="commit"
-            :color="selectedChannel?.value !== undefined ? 'secondary' : 'grey'"
-          />
-        </template>
-      </QSelect>
-    </QCardSection>
-  </QCard> -->
+    <label v-if="!control.disableAttach">
+      <span class="text-xs block mb-1">Attach to</span>
+      <UiSelect
+        v-model="channel"
+        class="w-full"
+        :aria-label="`Attach ${control.label} to`"
+        :options="AUDIO_CHANNEL_OPTIONS"
+      />
+    </label>
+  </div>
 </template>
-
-<style scoped>
-/* .ShaderInput {
-  :deep(.q-slider__marker-labels-container) {
-    :first-child {
-      transform: unset;
-    }
-
-    :last-child {
-      transform: translateX(-100%);
-    }
-  }
-} */
-</style>

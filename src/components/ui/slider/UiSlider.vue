@@ -70,6 +70,8 @@ const onDragEnd = () => {
 const onWheel = (event: WheelEvent) => {
   if (!allowScroll) return
 
+  event.preventDefault()
+
   const direction = event.deltaY < 0 ? 1 : -1
   const value = (model.value ?? 0) + step * direction
 
@@ -88,10 +90,10 @@ const onWheel = (event: WheelEvent) => {
       :orientation
       :step
       :model-value="[value]"
-      @pointerdown="isDragging = true"
+      @pointerdown.capture="isDragging = true"
       @lostpointercapture="onDragEnd"
       @update:model-value="onUpdate"
-      @wheel.prevent="onWheel"
+      @wheel="onWheel"
     >
       <SliderTrack :class="styles.track()">
         <SliderRange :class="styles.range()" />

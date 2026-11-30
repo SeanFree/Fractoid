@@ -1,4 +1,4 @@
-import type { ShaderControl } from '@/types'
+import type { AudioChannelID, ShaderControl, UiSelectOption } from '@/types'
 import { AUDIO_CHANNELS } from './audio'
 
 export const COLOR_CONTROLS: ShaderControl[] = [
@@ -122,5 +122,40 @@ export const SCENE_CONTROLS: ShaderControl[] = [
     max: 1,
     min: 0,
     step: 0.01,
+  },
+]
+
+export const AUDIO_CHANNEL_OPTIONS: UiSelectOption<AudioChannelID | null>[] = [
+  {
+    label: 'None',
+    value: null,
+  },
+  {
+    label: 'Sub Bass',
+    value: AUDIO_CHANNELS.SUB_BASS!,
+  },
+  {
+    label: 'Bass',
+    value: AUDIO_CHANNELS.BASS!,
+  },
+  {
+    label: 'Low Mid',
+    value: AUDIO_CHANNELS.LOW_MID!,
+  },
+  {
+    label: 'Mid',
+    value: AUDIO_CHANNELS.MID!,
+  },
+  {
+    label: 'High Mid',
+    value: AUDIO_CHANNELS.HIGH_MID!,
+  },
+  {
+    label: 'Presence',
+    value: AUDIO_CHANNELS.PRESENCE!,
+  },
+  {
+    label: 'Brilliance',
+    value: AUDIO_CHANNELS.BRILLIANCE!,
   },
 ]

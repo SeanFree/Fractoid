@@ -1,0 +1,47 @@
+<script lang="ts" setup>
+import UiButton from './ui/button/UiButton.vue'
+import UiPopover from './ui/popover/UiPopover.vue'
+import UiTooltip from './ui/tooltip/UiTooltip.vue'
+
+import SceneControls from './ShaderControls/SceneControls.vue'
+import ColorControls from './ShaderControls/ColorControls.vue'
+import FractalControls from './ShaderControls/FractalControls.vue'
+
+const { reference } = defineProps<{
+  reference?: HTMLElement | null
+}>()
+</script>
+
+<template>
+  <UiPopover
+    aria-label="Shader Controls"
+    class="flex flex-col h-(--reka-popover-content-available-height) w-120 max-w-[calc(100vw-1.5rem)]"
+    align="start"
+    :align-offset="12"
+    :collision-padding="12"
+    glass
+    :reference="reference"
+    side="top"
+    :side-offset="12"
+  >
+    <template #trigger>
+      <UiTooltip content="Controls" side="top">
+        <UiButton
+          aria-label="Shader Controls"
+          color="primary"
+          variant="ghost"
+          start-icon="controls"
+          rounded
+        />
+      </UiTooltip>
+    </template>
+
+    <h2 class="text-lg px-2 py-1 mb-2">Shader Controls</h2>
+
+    <div class="scroll-area flex grow flex-col gap-2 p-1">
+      <SceneControls />
+      <ColorControls />
+      <FractalControls />
+    </div>
+  </UiPopover>
+</template>
