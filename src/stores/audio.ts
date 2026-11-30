@@ -29,7 +29,7 @@ export const useAudioStore = defineStore('audio', () => {
 
   const currentTime = ref(0)
   const setCurrentTime = (value?: number) => {
-    if (value) {
+    if (value !== undefined) {
       controller.value!.currentTime = value as number
     }
 
@@ -131,13 +131,6 @@ export const useAudioStore = defineStore('audio', () => {
   const toggleShuffle = () =>
     (controller.value!.shuffleTracks = !controller.value?.shuffleTracks)
 
-  const setArtist = (trackId: string, artist: string) => {
-    controller.value?.setTrackMetadata(trackId, { artist })
-  }
-  const setTitle = (trackId: string, title: string) => {
-    controller.value?.setTrackMetadata(trackId, { title })
-  }
-
   return {
     controller,
     loading,
@@ -165,7 +158,5 @@ export const useAudioStore = defineStore('audio', () => {
     skipNext,
     skipPrevious,
     toggleRepeat,
-    setArtist,
-    setTitle,
   }
 })
