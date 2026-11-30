@@ -6,7 +6,7 @@
   "workers_dev": false,
   "assets": {
     "binding": "ASSETS",
-    "run_worker_first": ["/audio/*"],
+    "run_worker_first": ["/api/*"],
   },
   "r2_buckets": [
     {
