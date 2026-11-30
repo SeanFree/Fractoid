@@ -11,7 +11,6 @@ import SkipControl from './AudioControls/SkipControl.vue'
 import RepeatControl from './AudioControls/RepeatControl.vue'
 import ShuffleControl from './AudioControls/ShuffleControl.vue'
 import SeekControl from './AudioControls/SeekControl.vue'
-import AppInfoModal from './AppInfoModal.vue'
 
 const modals = useModalsStore()
 const drawers = useDrawersStore()
@@ -45,7 +44,7 @@ onMounted(() => {
     class="fixed bottom-0 h-auto z-10 bg-neutral-soft/10 backdrop-blur-lg w-screen grid grid-cols-[1fr_2fr_1fr] gap-8"
   >
     <div class="flex items-center p-4 gap-4">
-      <UiTooltip>
+      <UiTooltip content="Playlist" side="top">
         <UiButton
           color="primary"
           variant="ghost"
@@ -53,11 +52,9 @@ onMounted(() => {
           rounded
           @click="drawers.toggleVisibility('playlist')"
         />
-
-        <template #content>Playlist</template>
       </UiTooltip>
 
-      <UiTooltip>
+      <UiTooltip content="Controls" side="top">
         <UiButton
           color="primary"
           variant="ghost"
@@ -65,11 +62,9 @@ onMounted(() => {
           rounded
           @click="drawers.toggleVisibility('shaders')"
         />
-
-        <template #content>Controls</template>
       </UiTooltip>
 
-      <UiTooltip>
+      <UiTooltip content="Equalizer" side="top">
         <UiButton
           color="primary"
           variant="ghost"
@@ -77,11 +72,7 @@ onMounted(() => {
           rounded
           @click="modals.toggleVisibility('eq')"
         />
-
-        <template #content>Equalizer</template>
       </UiTooltip>
-
-      <AppInfoModal />
     </div>
 
     <div class="flex flex-col p-4 gap-2 items-center">

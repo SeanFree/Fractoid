@@ -7,6 +7,7 @@ import UiTooltip from './ui/tooltip/UiTooltip.vue'
 import UiBadge from './ui/badge/UiBadge.vue'
 import UiButton from './ui/button/UiButton.vue'
 import UiIcon from './ui/icon/UiIcon.vue'
+import AppLogo from './AppLogo.vue'
 
 defineEmits<{
   acknowledged: []
@@ -63,22 +64,16 @@ const skipFirstFocusReturn = (event: Event) => {
     @close-auto-focus="skipFirstFocusReturn"
   >
     <template #trigger>
-      <UiTooltip>
-        <UiButton
-          aria-label="App Info"
-          color="primary"
-          variant="ghost"
-          start-icon="info"
-          rounded
-        />
-
-        <template #content>App Info</template>
+      <UiTooltip content="App Info">
+        <UiButton aria-label="App Info" color="primary" variant="ghost" rounded>
+          <AppLogo class="size-8" />
+        </UiButton>
       </UiTooltip>
     </template>
 
     <template #title>
-      <span class="flex items-center gap-2 text-primary-strong text-5xl">
-        <img class="size-14" src="/Fractoid-logo.svg" />
+      <span class="flex items-center gap-2 text-primary-strong text-6xl">
+        <AppLogo class="size-20" />
         Fractoid
       </span>
     </template>

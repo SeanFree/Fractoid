@@ -9,6 +9,7 @@ import { TRACK_LIST_URL } from './consts/audio.ts'
 import ThemeSelector from './components/ThemeSelector.vue'
 import AppControls from './components/AppControls.vue'
 import ShaderBackdrop from './components/ShaderBackdrop.vue'
+import AppInfoModal from './components/AppInfoModal.vue'
 
 // import PlaylistDrawer from '@/components/PlaylistDrawer.vue'
 // import ShaderDrawer from '@/components/ShaderControls/ShaderDrawer.vue'
@@ -35,11 +36,17 @@ onMounted(async () => {
 <template>
   <audio ref="audioEl" :id="audioId" />
 
-  <ShaderBackdrop />
-
-  <ThemeSelector />
-
   <TooltipProvider :delay-duration="100" ignore-non-keyboard-focus>
-    <AppControls />
+    <header
+      class="fixed top-0 left-0 z-50 flex items-center justify-between w-screen p-4"
+    >
+      <AppInfoModal />
+      <ThemeSelector />
+    </header>
+
+    <main>
+      <ShaderBackdrop />
+      <AppControls />
+    </main>
   </TooltipProvider>
 </template>

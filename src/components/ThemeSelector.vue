@@ -3,6 +3,7 @@ import { computed, ref, watch } from 'vue'
 import { useLocalStorage } from '@vueuse/core'
 import UiButton from './ui/button/UiButton.vue'
 import UiIcon from './ui/icon/UiIcon.vue'
+import UiTooltip from './ui/tooltip/UiTooltip.vue'
 
 type ThemeName = 'ocean' | 'mint' | 'sienna'
 type ThemeKey = ThemeName | `${ThemeName}-dark`
@@ -46,18 +47,18 @@ watch(
 </script>
 
 <template>
-  <div
-    class="fixed top-4 right-4 z-50 flex flex-row-reverse items-center gap-3"
-  >
-    <UiButton
-      variant="ghost"
-      :aria-expanded="isOpen"
-      aria-label="Theme options"
-      :start-icon="isOpen ? 'close' : 'color'"
-      size="md"
-      rounded
-      @click="isOpen = !isOpen"
-    />
+  <div class="flex flex-row-reverse items-center gap-3">
+    <UiTooltip content="Theme">
+      <UiButton
+        variant="ghost"
+        :aria-expanded="isOpen"
+        aria-label="Theme options"
+        :start-icon="isOpen ? 'close' : 'color'"
+        size="md"
+        rounded
+        @click="isOpen = !isOpen"
+      />
+    </UiTooltip>
 
     <div class="inline-flex items-center gap-3">
       <UiButton
