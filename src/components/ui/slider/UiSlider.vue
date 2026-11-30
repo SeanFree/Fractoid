@@ -6,6 +6,7 @@ import { sliderStyles } from './slider.styles'
 
 import type { UiColor } from '@/types'
 import type { SliderVariantProps } from './slider.styles'
+import { clamp } from '@/utils'
 
 const {
   ariaLabel,
@@ -17,6 +18,7 @@ const {
   step = 1,
   orientation = 'horizontal',
   labelPosition = 'inline',
+  allowScroll = false,
 } = defineProps<{
   ariaLabel?: string
   ariaLabelledby?: string
@@ -30,6 +32,7 @@ const {
   showRangeLabels?: boolean
   showThumbLabel?: boolean
   labelPosition?: SliderVariantProps['labelPosition']
+  allowScroll?: boolean
 }>()
 
 defineSlots<{
@@ -45,6 +48,15 @@ const styles = computed(() =>
 const isDragging = ref(false)
 
 const model = defineModel<number>()
+
+const onWheel = (event: WheelEvent) => {
+  if (!allowScroll) return
+
+  const direction = event.deltaY < 0 ? 1 : -1
+  const value = (model.value ?? 0) + step * direction
+
+  model.value = clamp(Number(value.toFixed(10)), min, max)
+}
 </script>
 
 <template>
@@ -61,6 +73,7 @@ const model = defineModel<number>()
       @pointerdown="isDragging = true"
       @lostpointercapture="isDragging = false"
       @update:model-value="model = $event?.[0]"
+      @wheel.prevent="onWheel"
     >
       <SliderTrack :class="styles.track()">
         <SliderRange :class="styles.range()" />
