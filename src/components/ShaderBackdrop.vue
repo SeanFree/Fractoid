@@ -49,7 +49,6 @@ onMounted(() => {
 onBeforeUnmount(() => {
   unsubscribeHandler.value?.()
   shaders.destroy()
-  audio.disconnect()
 })
 </script>
 

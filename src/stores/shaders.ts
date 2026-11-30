@@ -122,6 +122,7 @@ export const useShadersStore = defineStore('shaders', () => {
 
   const destroy = () => {
     program.value?.destroy()
+    program.value = undefined
   }
 
   return {
