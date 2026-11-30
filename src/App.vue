@@ -9,6 +9,7 @@ import ThemeSelector from './components/ThemeSelector.vue'
 import AppControls from './components/AppControls.vue'
 import ShaderBackdrop from './components/ShaderBackdrop.vue'
 import AppInfoModal from './components/AppInfoModal.vue'
+import FileDropOverlay from './components/FileDropOverlay.vue'
 
 const audioId = `audio-${getUniqueId()}`
 const audioEl = useTemplateRef<HTMLAudioElement>('audioEl')
@@ -36,4 +37,6 @@ onMounted(async () => {
       <AppControls />
     </main>
   </TooltipProvider>
+
+  <FileDropOverlay />
 </template>
