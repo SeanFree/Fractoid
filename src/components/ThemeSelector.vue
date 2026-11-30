@@ -16,9 +16,9 @@ const themes: ThemeName[] = ['mint', 'ocean', 'sienna']
 const theme = useLocalStorage<ThemeKey>(LOCAL_STORAGE_THEME_KEY, THEME_DEFAULT)
 
 const themePreviewClasses: Record<ThemeName, string> = {
-  mint: 'bg-teal-300 hover:bg-teal-400 dark:bg-teal-600',
-  ocean: 'bg-sky-300 hover:bg-sky-400 dark:bg-sky-600',
-  sienna: 'bg-amber-300 hover:bg-amber-400 dark:bg-amber-600',
+  mint: 'bg-teal-300/80 hover:bg-teal-400/80 dark:bg-teal-600/80',
+  ocean: 'bg-sky-300/80 hover:bg-sky-400/80 dark:bg-sky-600/80',
+  sienna: 'bg-amber-300/80 hover:bg-amber-400/80 dark:bg-amber-600/80',
 }
 
 const isOpen = ref(false)
