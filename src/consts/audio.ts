@@ -78,10 +78,10 @@ export const PLAYTHROUGH_OPTIONS: PlaythroughType[] = [
 export const TRACK_LIST_URL = '/api/tracks'
 
 export const ANALYSER_CONFIG_DEFAULT: AnalyserConfig = {
-  fftSize: 1024,
+  fftSize: 2048,
   maxDecibels: -10,
   minDecibels: -140,
-  smoothingTimeConstant: 0.965,
+  smoothingTimeConstant: 0.94,
 }
 
 export const VOLUME_TYPES: IconName[] = [
