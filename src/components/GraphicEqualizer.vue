@@ -98,6 +98,7 @@ const channelLabel = (value: number) => {
         <UiSlider
           class="grow"
           :id="`${frequency}-slider`"
+          allow-scroll
           :modelValue="model[frequency]"
           :min="-12"
           :max="12"
