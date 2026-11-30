@@ -20,7 +20,7 @@ const themePreviewClasses: Record<ThemeName, string> = {
   sienna: 'bg-amber-300 hover:bg-amber-400 dark:bg-amber-600',
 }
 
-const isOpen = ref(true)
+const isOpen = ref(false)
 const isDark = computed(() => theme.value.endsWith('dark'))
 
 const themeName = computed({
