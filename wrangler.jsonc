@@ -3,9 +3,10 @@
   "name": "fractoid",
   "main": "worker/index.ts",
   "compatibility_date": "2026-11-26",
+  "workers_dev": false,
   "assets": {
     "binding": "ASSETS",
-    "run_worker_first": ["/audio/*"],
+    "run_worker_first": ["/api/*"],
   },
   "r2_buckets": [
     {

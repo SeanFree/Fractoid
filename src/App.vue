@@ -4,7 +4,7 @@ import { onMounted, useTemplateRef } from 'vue'
 import { useAudioStore } from './stores/audio.ts'
 import { useDrawersStore } from './stores/drawers.ts'
 import { getUniqueId } from '@/utils'
-import { TRACK_LIST_DEFAULT } from './consts/audio.ts'
+import { TRACK_LIST_URL } from './consts/audio.ts'
 
 import ThemeSelector from './components/ThemeSelector.vue'
 import AppControls from './components/AppControls.vue'
@@ -28,7 +28,7 @@ const onPageClick = () => {
 
 onMounted(async () => {
   audio.create(audioEl.value as HTMLAudioElement)
-  audio.addAll(TRACK_LIST_DEFAULT)
+  audio.addTrackList(TRACK_LIST_URL)
 })
 </script>
 
