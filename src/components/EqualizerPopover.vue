@@ -12,7 +12,7 @@ const { reference } = defineProps<{
 <template>
   <UiPopover
     aria-label="Equalizer"
-    :reference="reference ?? undefined"
+    :reference="reference"
     glass
     side="top"
     align="start"
