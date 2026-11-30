@@ -18,6 +18,7 @@ const onSkip = () => {
   <UiButton
     :aria-label="`${direction === 'forward' ? 'Next' : 'Previous'} track`"
     class="text-primary-strong"
+    data-keep-popovers
     variant="ghost"
     rounded
     :start-icon="direction === 'forward' ? 'skipNext' : 'skipPrevious'"

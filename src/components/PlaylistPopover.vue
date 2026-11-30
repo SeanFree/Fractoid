@@ -30,13 +30,14 @@ const trackArtwork = computed(
   <UiPopover
     aria-label="Playlist"
     class="flex flex-col h-(--reka-popover-content-available-height) w-120 max-w-[calc(100vw-1.5rem)]"
-    :collision-padding="12"
-    :reference="reference"
-    glass
-    side="top"
     align="start"
-    :side-offset="12"
     :align-offset="12"
+    :collision-padding="12"
+    glass
+    name="playlist"
+    :reference="reference"
+    side="top"
+    :side-offset="12"
   >
     <template #trigger>
       <UiTooltip content="Playlist" side="top">

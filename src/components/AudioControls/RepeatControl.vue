@@ -9,6 +9,7 @@ const audio = useAudioStore()
   <UiButton
     :aria-label="`Repeat: ${audio.repeat}`"
     :class="audio.repeat === 'off' ? '' : 'text-primary-strong'"
+    data-keep-popovers
     variant="ghost"
     rounded
     :start-icon="audio.repeat === 'one' ? 'repeatOne' : 'repeat'"

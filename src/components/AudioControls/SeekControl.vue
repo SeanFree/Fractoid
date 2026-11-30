@@ -12,6 +12,7 @@ const onTimeSelect = (value: number | undefined) =>
 <template>
   <UiSlider
     aria-label="Seek"
+    data-keep-popovers
     show-range-labels
     show-thumb-label
     id="seek-slider"

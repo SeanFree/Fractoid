@@ -10,6 +10,7 @@ const audio = useAudioStore()
     aria-label="Shuffle"
     :aria-pressed="audio.isShuffled"
     :class="audio.isShuffled ? 'text-primary-strong' : ''"
+    data-keep-popovers
     variant="ghost"
     rounded
     start-icon="shuffle"

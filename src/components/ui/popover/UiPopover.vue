@@ -15,25 +15,27 @@ import type { Slot } from 'vue'
 import UiButton from '../button/UiButton.vue'
 
 const {
-  side = 'bottom',
   align = 'center',
-  collisionPadding = 0,
-  sideOffset = 0,
   alignOffset = 0,
-  reference,
   arrow = false,
+  collisionPadding = 0,
   glass = false,
+  name,
+  reference,
   showCloseButton = false,
+  side = 'bottom',
+  sideOffset = 0,
 } = defineProps<{
-  side?: PopoverContentProps['side']
   align?: PopoverContentProps['align']
-  collisionPadding?: number
-  sideOffset?: number
   alignOffset?: number
   arrow?: boolean
+  collisionPadding?: number
   glass?: boolean
+  name?: string
   reference?: PopoverContentProps['reference'] | null
   showCloseButton?: boolean
+  side?: PopoverContentProps['side']
+  sideOffset?: number
 }>()
 
 defineOptions({ inheritAttrs: false })
@@ -44,6 +46,13 @@ defineSlots<{
 }>()
 
 const styles = computed(() => popoverStyles({ glass }))
+
+const keepOpen = (event: Event) => {
+  const target = event.target as Element
+  const selector = `[data-keep-popovers], [data-keep-popovers~="${name}"]`
+
+  if (target.closest(selector)) event.preventDefault()
+}
 </script>
 
 <template>
@@ -62,6 +71,7 @@ const styles = computed(() => popoverStyles({ glass }))
         :side-offset
         :align-offset
         :reference="reference ?? undefined"
+        @interact-outside="keepOpen"
       >
         <slot />
 
