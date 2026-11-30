@@ -1,3 +1,5 @@
+@import './animations.css';
+
 @utility state-layer-* {
   --state-layer-color: --value(
     --color-*,
