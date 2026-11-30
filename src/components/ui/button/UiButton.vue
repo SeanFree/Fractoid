@@ -51,7 +51,7 @@ const styles = computed(() =>
 </script>
 
 <template>
-  <component :is="tag" :type="!href ? undefined : type" :class="styles" :href>
+  <component :is="tag" :type="href ? undefined : type" :class="styles" :href>
     <UiIcon v-if="startIcon" :name="startIcon" :size="size" />
     <slot />
     <UiIcon v-if="endIcon" :name="endIcon" :size="size" />
