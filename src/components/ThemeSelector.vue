@@ -53,6 +53,7 @@ watch(
         variant="ghost"
         :aria-expanded="isOpen"
         aria-label="Theme options"
+        data-keep-popovers
         :start-icon="isOpen ? 'close' : 'color'"
         size="md"
         rounded
@@ -63,6 +64,7 @@ watch(
     <div class="inline-flex items-center gap-3">
       <UiButton
         :aria-label="`Switch to ${isDark ? 'light' : 'dark'} mode`"
+        data-keep-popovers
         class="transition-[translate,opacity] delay-75 duration-100"
         :class="{
           'pointer-events-none translate-x-4 opacity-0': !isOpen,
@@ -80,6 +82,7 @@ watch(
         <label
           v-for="(name, i) in themes"
           :key="name"
+          data-keep-popovers
           class="flex items-center transition-all"
           :class="{
             'pointer-events-none translate-x-4 opacity-0': !isOpen,
