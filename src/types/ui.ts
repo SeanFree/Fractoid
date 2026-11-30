@@ -7,7 +7,7 @@ export type UiColor =
   | 'warning'
   | 'info'
 
-export interface UiSelectOption<T> {
+export interface UiSelectOption<T = string> {
   label: string
   value: T
 }
