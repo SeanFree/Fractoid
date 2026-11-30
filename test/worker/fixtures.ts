@@ -128,7 +128,13 @@ export const createBucket = (
       return {
         key,
         size,
-        range,
+        // Remote R2 bindings include every field, with unused ones undefined
+        range: range && {
+          offset: undefined,
+          length: undefined,
+          suffix: undefined,
+          ...range,
+        },
         httpEtag: '"etag"',
         body: new Response(body).body,
         arrayBuffer: async () => body.slice().buffer,

@@ -3,19 +3,18 @@ import { getTrackKey } from './tracks'
 import type { Context } from 'hono'
 import type { AppEnv } from './types'
 
+interface RangeFields {
+  offset?: number
+  length?: number
+  suffix?: number
+}
+
 const getContentRange = (range: R2Range, size: number): string => {
-  let offset: number
-  let length: number
+  const { offset, length, suffix } = range as RangeFields
+  const start = offset ?? (suffix !== undefined ? size - suffix : 0)
+  const end = start + (length ?? suffix ?? size - start) - 1
 
-  if ('suffix' in range) {
-    offset = size - range.suffix
-    length = range.suffix
-  } else {
-    offset = range.offset ?? 0
-    length = range.length ?? size - offset
-  }
-
-  return `bytes ${offset}-${offset + length - 1}/${size}`
+  return `bytes ${start}-${end}/${size}`
 }
 
 export const handleAudio = async (c: Context<AppEnv>): Promise<Response> => {

@@ -163,20 +163,35 @@ describe('worker', () => {
       )
     })
 
-    it('should return 206 with Content-Range for a Range request', async () => {
-      const data = createMp3()
+    it.each([
+      { range: 'bytes=0-', start: 0, end: -1 },
+      { range: 'bytes=0-99', start: 0, end: 99 },
+      { range: 'bytes=100-', start: 100, end: -1 },
+      { range: 'bytes=-100', start: -100, end: -1 },
+    ])(
+      'should return 206 with the requested part for $range',
+      async ({ range, start, end }) => {
+        const data = createMp3()
 
-      setup({ 'audio/a.mp3': { data } })
+        setup({ 'audio/a.mp3': { data } })
 
-      const response = await request('/api/audio/a', {
-        headers: { 'Sec-Fetch-Site': 'same-origin', Range: 'bytes=0-99' },
-      })
+        const response = await request('/api/audio/a', {
+          headers: { 'Sec-Fetch-Site': 'same-origin', Range: range },
+        })
 
-      expect(response.status).toBe(206)
-      expect(response.headers.get('content-range')).toBe(
-        `bytes 0-99/${data.length}`
-      )
-    })
+        const size = data.length
+        const first = start < 0 ? size + start : start
+        const last = end < 0 ? size + end : end
+
+        expect(response.status).toBe(206)
+        expect(response.headers.get('content-range')).toBe(
+          `bytes ${first}-${last}/${size}`
+        )
+        expect(new Uint8Array(await response.arrayBuffer())).toEqual(
+          data.slice(first, last + 1)
+        )
+      }
+    )
 
     it('should not accept writes', async () => {
       setup({ 'audio/a.mp3': { data: createMp3() } })
