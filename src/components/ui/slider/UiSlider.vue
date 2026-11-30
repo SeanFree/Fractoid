@@ -26,13 +26,15 @@ const {
   max?: number
   step?: number
   orientation?: SliderVariantProps['orientation']
-  showLabels?: boolean
+  showRangeLabels?: boolean
+  showThumbLabel?: boolean
   labelPosition?: SliderVariantProps['labelPosition']
 }>()
 
 defineSlots<{
   minLabel?: Slot<{ value: number }>
   maxLabel?: Slot<{ value: number }>
+  thumbLabel?: Slot<{ value: number | undefined }>
 }>()
 
 const styles = computed(() =>
@@ -66,9 +68,13 @@ const model = defineModel<number>()
         :aria-label="ariaLabel"
         :aria-labelledby="ariaLabelledby"
         :class="styles.thumb()"
-      />
+      >
+        <span :class="styles.labelThumb()" v-if="showThumbLabel">
+          <slot name="thumbLabel" :value="model">{{ model ?? min }}</slot>
+        </span>
+      </SliderThumb>
     </SliderRoot>
-    <div v-if="showLabels" aria-hidden="true" :class="styles.labels()">
+    <div v-if="showRangeLabels" aria-hidden="true" :class="styles.labels()">
       <span :class="styles.labelMin()">
         <slot name="minLabel" :value="min">{{ min }}</slot>
       </span>

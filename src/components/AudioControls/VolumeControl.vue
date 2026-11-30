@@ -46,7 +46,12 @@ const volumeIcon = computed(
       :max="1"
       :step="0.05"
       :model-value="audio.volume"
+      show-thumb-label
       @update:model-value="setVolume($event)"
-    />
+    >
+      <template #thumbLabel="{ value }">
+        {{ Math.round((value ?? 0) * 100) }}
+      </template>
+    </UiSlider>
   </div>
 </template>

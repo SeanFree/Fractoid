@@ -12,7 +12,8 @@ const onTimeSelect = (value: number | undefined) =>
 <template>
   <UiSlider
     aria-label="Seek"
-    show-labels
+    show-range-labels
+    show-thumb-label
     :disabled="audio.loading"
     :min="0"
     :max="audio.currentTrack?.metadata?.duration ?? 0"
@@ -21,5 +22,6 @@ const onTimeSelect = (value: number | undefined) =>
   >
     <template #minLabel>{{ hhmmss(audio.currentTime) }}</template>
     <template #maxLabel="{ value }">{{ hhmmss(value) }}</template>
+    <template #thumbLabel="{ value }">{{ hhmmss(value ?? 0) }}</template>
   </UiSlider>
 </template>
