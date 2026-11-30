@@ -16,6 +16,7 @@ import { selectStyles } from './select.styles'
 
 import type { IconName } from '../icon/icons.ts'
 import type { SelectVariantProps } from './select.styles'
+import type { UiSelectOption } from '@/types/ui.ts'
 
 const {
   color,
@@ -24,7 +25,7 @@ const {
   selectedIcon = 'check',
 } = defineProps<{
   color?: SelectVariantProps['color']
-  options: T[] | { label: string; value: T }[]
+  options: T[] | UiSelectOption<T>[]
   placeholder?: string
   triggerIcon?: IconName
   selectedIcon?: IconName
