@@ -84,6 +84,7 @@ const channelLabel = (value: number) => {
     <UiSelect
       aria-label="Preset"
       class="w-40"
+      color="secondary"
       :options="options"
       v-model="selectedOption"
       placeholder="Custom"
@@ -97,6 +98,7 @@ const channelLabel = (value: number) => {
       >
         <UiSlider
           class="grow"
+          color="secondary"
           :id="`${frequency}-slider`"
           allow-scroll
           :modelValue="model[frequency]"
@@ -108,7 +110,7 @@ const channelLabel = (value: number) => {
           @update:modelValue="(value) => onSliderChange(frequency, value!)"
         />
 
-        <span class="text-primary-strong font-semibold">
+        <span class="text-secondary-strong font-semibold">
           {{ channelLabel(frequency) }}
         </span>
       </label>
