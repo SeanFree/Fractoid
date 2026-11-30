@@ -7,6 +7,7 @@ const audio = useAudioStore()
 
 <template>
   <UiButton
+    class="text-primary-strong"
     variant="ghost"
     rounded
     size="lg"

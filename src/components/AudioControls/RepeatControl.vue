@@ -7,6 +7,7 @@ const audio = useAudioStore()
 
 <template>
   <UiButton
+    :class="audio.repeat === 'off' ? '' : 'text-primary-strong'"
     variant="ghost"
     rounded
     :start-icon="audio.repeat === 'one' ? 'repeatOne' : 'repeat'"

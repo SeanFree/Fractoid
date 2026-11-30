@@ -7,6 +7,7 @@ const audio = useAudioStore()
 
 <template>
   <UiButton
+    :class="audio.isShuffled ? 'text-primary-strong' : ''"
     variant="ghost"
     rounded
     start-icon="shuffle"

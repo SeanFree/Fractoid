@@ -16,6 +16,7 @@ const onSkip = () => {
 
 <template>
   <UiButton
+    class="text-primary-strong"
     variant="ghost"
     rounded
     :start-icon="direction === 'forward' ? 'skipNext' : 'skipPrevious'"
