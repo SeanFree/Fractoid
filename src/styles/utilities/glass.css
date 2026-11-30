@@ -35,7 +35,8 @@
 
 @utility glass-* {
   background-color: --alpha(
-    var(--theme-color-neutral-soft) / calc(--value(integer, --default(10)) * 1%)
+    var(--theme-color-neutral-softer) /
+      calc(--value(integer, --default(25)) * 1%)
   );
 
   @apply backdrop-blur-lg inset-shadow-glass;
