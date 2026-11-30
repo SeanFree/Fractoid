@@ -20,6 +20,8 @@ uniform float uLightnessRange;
 
 uniform float uGlowIntensity;
 
+uniform vec3 uBaseColor;
+
 uniform int uScaleEnabled;
 
 uniform int uPower;
@@ -185,14 +187,20 @@ void main() {
   vec3 color = hsl2rgb(h, s, l);
 
   color = mix(
-    vec3(0.),
+    uBaseColor,
     color,
-    sin(f * .016)
+    clamp(sin(f * .016), 0., 1.)
   );
 
   float n = sin(f * uGlowIntensity * .0192);
-  vec3 g = hsl2rgb(h, s, n);
-  color += g;
+  float baseLuma = dot(uBaseColor, vec3(.2126, .7152, .0722));
+
+  // Glow lightens a dark base and darkens a light one
+  if (baseLuma < .5) {
+    color += hsl2rgb(h, s, n);
+  } else {
+    color *= hsl2rgb(h, s, 1. - max(n, 0.));
+  }
 
   gl_FragColor = vec4(color, 1.);
 }

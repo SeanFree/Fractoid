@@ -131,6 +131,10 @@ export const APP_UNIFORMS: ShaderProgramUniforms = {
     type: '1f',
     value: 0.391,
   },
+  uBaseColor: {
+    type: '3fv',
+    value: [0, 0, 0],
+  },
   uSmoothShading: {
     type: '1i',
     value: 2,

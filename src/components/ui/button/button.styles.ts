@@ -16,36 +16,43 @@ export const buttonStyles = tv({
         '[--button-layer:var(--theme-color-primary-softer)]',
         '[--button-surface:var(--theme-color-primary-soft)]',
         '[--button-accent:var(--theme-color-primary-stronger)]',
+        '[--button-border:var(--theme-color-primary-strong)]',
       ],
       secondary: [
         '[--button-layer:var(--theme-color-secondary-softer)]',
         '[--button-surface:var(--theme-color-secondary-soft)]',
         '[--button-accent:var(--theme-color-secondary-stronger)]',
+        '[--button-border:var(--theme-color-secondary-strong)]',
       ],
       neutral: [
         '[--button-layer:var(--theme-color-neutral-softer)]',
         '[--button-surface:var(--theme-color-neutral-soft)]',
         '[--button-accent:var(--theme-color-neutral-stronger)]',
+        '[--button-border:var(--theme-color-neutral-strong)]',
       ],
       error: [
         '[--button-layer:var(--theme-color-error-softer)]',
         '[--button-surface:var(--theme-color-error-soft)]',
         '[--button-accent:var(--theme-color-error-stronger)]',
+        '[--button-border:var(--theme-color-error-strong)]',
       ],
       success: [
         '[--button-layer:var(--theme-color-success-softer)]',
         '[--button-surface:var(--theme-color-success-soft)]',
         '[--button-accent:var(--theme-color-success-stronger)]',
+        '[--button-border:var(--theme-color-success-strong)]',
       ],
       warning: [
         '[--button-layer:var(--theme-color-warning-softer)]',
         '[--button-surface:var(--theme-color-warning-soft)]',
         '[--button-accent:var(--theme-color-warning-stronger)]',
+        '[--button-border:var(--theme-color-warning-strong)]',
       ],
       info: [
         '[--button-layer:var(--theme-color-info-softer)]',
         '[--button-surface:var(--theme-color-info-soft)]',
         '[--button-accent:var(--theme-color-info-stronger)]',
+        '[--button-border:var(--theme-color-info-strong)]',
       ],
     },
     rounded: {
@@ -67,7 +74,7 @@ export const buttonStyles = tv({
       solid:
         'bg-(--button-surface) state-layer-(color:--button-layer) motion-safe:active:scale-98',
       outline:
-        'inset-ring-2 inset-ring-(color:--button-surface) state-layer-(color:--button-surface) motion-safe:active:scale-98',
+        'inset-ring-2 inset-ring-(color:--button-border) state-layer-(color:--button-surface) motion-safe:active:scale-98',
       ghost:
         'text-(--button-accent) state-layer-(color:--button-surface) motion-safe:active:scale-98',
       link: 'text-(--button-accent) underline-offset-2 hover:underline active:no-underline',

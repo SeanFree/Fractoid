@@ -81,7 +81,7 @@ onChange((files) => {
 
     <div class="relative flex w-full h-40 items-center gap-4 p-4">
       <WaveformVisualizer
-        class="absolute bg-black/35 rounded-md block size-full inset-0"
+        class="absolute bg-neutral-soft/35 rounded-md block size-full inset-0"
       />
       <TrackArtwork
         class="size-32"
