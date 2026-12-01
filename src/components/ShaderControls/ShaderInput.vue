@@ -41,6 +41,7 @@ const channel = computed({
       :min="control.min"
       :max="control.max"
       :step="control.step"
+      :origin="control.origin"
       show-range-labels
       show-thumb-label
     >

@@ -69,6 +69,7 @@ export interface ShaderControl {
   min: number
   max: number
   step: number
+  origin?: number
   channel?: AudioChannelID
   disableAttach?: boolean
   uniformName: string

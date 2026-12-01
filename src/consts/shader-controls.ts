@@ -72,6 +72,7 @@ export const FRACTAL_CONTROLS: ShaderControl[] = [
     max: 1.5,
     min: -1.5,
     step: 0.001,
+    origin: 0,
   },
   {
     uniformName: 'uC[1]',
@@ -79,6 +80,7 @@ export const FRACTAL_CONTROLS: ShaderControl[] = [
     max: 1.5,
     min: -1.5,
     step: 0.001,
+    origin: 0,
   },
   {
     uniformName: 'uCRotateRange',
