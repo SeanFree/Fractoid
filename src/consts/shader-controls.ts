@@ -192,7 +192,7 @@ export const FRACTAL_TYPE_OPTIONS: UiSelectOption<number>[] = [
 // A starting C for each type, since few values look good in all of them
 export const FRACTAL_TYPE_C: [number, number][] = [
   [-0.302, 0.672],
-  [0.37, -0.719],
+  [-0.945, -0.112],
   [0.162, -0.513],
   [-0.854, 0.171],
   [-0.379, 0.521],
