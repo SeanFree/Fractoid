@@ -1,5 +1,6 @@
 <script lang="ts" setup>
 import { computed, ref } from 'vue'
+import { useMediaQuery } from '@vueuse/core'
 import { GRAPHIC_EQ_FREQUENCIES, GRAPHIC_EQ_FLAT } from '@/consts'
 import { useAudioStore } from '@/stores/audio'
 import UiSelect from './ui/select/UiSelect.vue'
@@ -55,6 +56,8 @@ const options: EqSelectOption[] = [
   },
 ]
 
+const isMediumScreen = useMediaQuery('(min-width: 48rem)')
+
 const selectedOption = computed({
   get() {
     return audio.controller?.eqPresetName ?? 'custom'
@@ -80,36 +83,38 @@ const channelLabel = (value: number) => {
 </script>
 
 <template>
-  <div class="flex flex-col gap-4">
+  <div class="flex flex-col gap-2 md:gap-4 scroll-area p-1 max-md:pr-5">
     <UiSelect
       aria-label="Preset"
-      class="w-40"
+      class="w-40 shrink-0"
       color="secondary"
       :options="options"
       v-model="selectedOption"
       placeholder="Custom"
     />
 
-    <div class="relative grid grid-cols-12 gap-3 h-80">
+    <div
+      class="relative flex flex-col md:grid md:grid-cols-12 gap-2 lg:gap-4 md:h-80"
+    >
       <span
-        class="absolute w-full top-1.75 h-[calc(100%-38px)]"
+        class="absolute max-md:inset-y-0 max-md:left-15.75 max-md:right-1.75 md:w-full md:top-1.75 md:h-[calc(100%-38px)]"
         aria-hidden="true"
       >
         <span
           v-for="n in 9"
           :key="n"
-          class="block h-px w-full absolute"
+          class="absolute max-md:w-px max-md:h-full md:h-px md:w-full"
           :class="{
             'bg-neutral/50': n !== 5,
             'bg-secondary-strong/50': n === 5,
           }"
           :style="{
-            top: `${((n - 1) / 8) * 100}%`,
+            [isMediumScreen ? 'top' : 'left']: `${((n - 1) / 8) * 100}%`,
           }"
         />
       </span>
       <label
-        class="flex flex-col items-center"
+        class="flex flex-row-reverse md:flex-col items-center"
         v-for="frequency in GRAPHIC_EQ_FREQUENCIES"
         :key="frequency"
       >
@@ -123,12 +128,14 @@ const channelLabel = (value: number) => {
           :max="12"
           :step="0.25"
           :origin="0"
-          orientation="vertical"
+          :orientation="isMediumScreen ? 'vertical' : 'horizontal'"
           show-thumb-label
           @update:modelValue="(value) => onSliderChange(frequency, value!)"
         />
 
-        <span class="text-secondary-strong font-semibold">
+        <span
+          class="text-secondary-strong font-normal max-md:w-14 max-md:shrink-0"
+        >
           {{ channelLabel(frequency) }}
         </span>
       </label>

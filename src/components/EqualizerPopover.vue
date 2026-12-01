@@ -13,9 +13,11 @@ const { reference } = defineProps<{
   <UiPopover
     aria-label="Equalizer"
     :reference="reference"
+    class="max-md:w-(--reka-popover-content-available-width) flex flex-col max-h-(--reka-popover-content-available-height)"
     glass
     side="top"
     align="start"
+    :collision-padding="12"
     :side-offset="12"
     :align-offset="12"
   >

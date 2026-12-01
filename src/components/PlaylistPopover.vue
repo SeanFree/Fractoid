@@ -1,12 +1,9 @@
 <script lang="ts" setup>
-import { computed } from 'vue'
 import { useFileDialog } from '@vueuse/core'
 import { useAudioStore } from '@/stores/audio'
 import UiButton from './ui/button/UiButton.vue'
 import UiPopover from './ui/popover/UiPopover.vue'
 import PlaylistItem from './PlaylistItem.vue'
-import WaveformVisualizer from './WaveformVisualizer.vue'
-import TrackArtwork from './TrackArtwork.vue'
 import UiTooltip from './ui/tooltip/UiTooltip.vue'
 
 const audio = useAudioStore()
@@ -14,16 +11,6 @@ const audio = useAudioStore()
 const { reference } = defineProps<{
   reference?: HTMLElement | null
 }>()
-
-const title = computed(
-  () => audio.currentTrack?.metadata?.title || 'Title Unknown'
-)
-const artist = computed(
-  () => audio.currentTrack?.metadata?.artist || 'Artist Unknown'
-)
-const trackArtwork = computed(
-  () => audio.currentTrack?.metadata?.artwork || undefined
-)
 
 const { open: openFileDialog, onChange } = useFileDialog({
   accept: 'audio/*',
@@ -44,7 +31,7 @@ onChange((files) => {
     :align-offset="12"
     :collision-padding="12"
     glass
-    :reference="reference"
+    :reference
     side="top"
     :side-offset="12"
   >
@@ -78,22 +65,5 @@ onChange((files) => {
         <PlaylistItem :track />
       </li>
     </ul>
-
-    <div class="relative flex w-full h-40 items-center gap-4 p-4">
-      <WaveformVisualizer
-        class="absolute bg-neutral-soft/35 rounded-md block size-full inset-0"
-      />
-      <TrackArtwork
-        class="size-32"
-        :src="trackArtwork"
-        :alt="`${artist} - ${title} Artwork`"
-      />
-      <div class="relative pb-2 min-w-0">
-        <p class="text-neutral-stronger text-2xl font-medium truncate">
-          {{ title }}
-        </p>
-        <p class="text-sm truncate">{{ artist }}</p>
-      </div>
-    </div>
   </UiPopover>
 </template>
