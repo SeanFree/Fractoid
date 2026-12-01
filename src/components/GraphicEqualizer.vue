@@ -128,7 +128,7 @@ const channelLabel = (value: number) => {
           @update:modelValue="(value) => onSliderChange(frequency, value!)"
         />
 
-        <span class="text-secondary-strong font-semibold">
+        <span class="text-secondary-strong font-normal">
           {{ channelLabel(frequency) }}
         </span>
       </label>

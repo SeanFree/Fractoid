@@ -1,3 +1,4 @@
+import type { ParametricEqBand } from '@/audio/ParametricEqualizer'
 import type { GraphicEqPreset, GraphicEqPresetName } from '@/types'
 
 export const GRAPHIC_EQ_FLAT: GraphicEqPreset = {
@@ -132,3 +133,42 @@ export const GRAPHIC_EQ_PRESET_MAP: {
   rock: GRAPHIC_EQ_ROCK,
   bass: GRAPHIC_EQ_BASS_BOOST,
 }
+
+export const PARAMETRIC_EQ_DEFAULT: ParametricEqBand[] = [
+  {
+    type: 'lowshelf',
+    frequency: 80,
+    gain: 0,
+    q: 1,
+  },
+  {
+    type: 'peaking',
+    frequency: 210,
+    gain: 0,
+    q: 1,
+  },
+  {
+    type: 'peaking',
+    frequency: 550,
+    gain: 0,
+    q: 1,
+  },
+  {
+    type: 'peaking',
+    frequency: 1450,
+    gain: 0,
+    q: 1,
+  },
+  {
+    type: 'peaking',
+    frequency: 3800,
+    gain: 0,
+    q: 1,
+  },
+  {
+    type: 'highshelf',
+    frequency: 10000,
+    gain: 0,
+    q: 1,
+  },
+]
