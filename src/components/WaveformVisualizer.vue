@@ -66,5 +66,5 @@ onBeforeUnmount(() => {
 </script>
 
 <template>
-  <canvas ref="canvas" class="text-secondary-strong" />
+  <canvas ref="canvas" class="text-secondary-strong/50" />
 </template>

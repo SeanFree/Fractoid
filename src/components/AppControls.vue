@@ -35,26 +35,32 @@ onMounted(() => {
   <section
     aria-label="App Controls"
     ref="parent"
-    class="fixed bottom-0 h-auto z-10 glass glass-edge-y w-screen grid grid-cols-[2fr_5fr_2fr] gap-8"
+    class="fixed bottom-0 h-auto z-10 glass glass-edge-y w-screen grid grid-cols-2 md:grid-cols-[1fr_auto_1fr] lg:grid-cols-[2fr_5fr_2fr]"
   >
-    <div class="flex items-center p-4 gap-4">
+    <SeekControl
+      class="w-full max-w-250 p-2 lg:py-4 mx-auto col-span-full lg:col-2 lg:row-1"
+    />
+
+    <div
+      class="flex items-center p-2 md:p-4 gap-2 md:gap-4 row-start-3 md:col-1 md:row-2 lg:row-[1/3]"
+    >
       <PlaylistPopover :reference="parent" />
       <ShaderPopover :reference="parent" />
       <EqualizerPopover :reference="parent" />
     </div>
 
-    <div class="flex flex-col p-4 gap-2 items-center">
-      <div class="flex items-center gap-4">
-        <RepeatControl />
-        <SkipControl direction="backward" />
-        <PlaybackControl />
-        <SkipControl direction="forward" />
-        <ShuffleControl />
-      </div>
-
-      <SeekControl class="w-full max-w-200" />
+    <div
+      class="flex items-center justify-between mx-auto max-w-100 gap-2 lg:gap-4 p-2 lg:p-4 w-full col-span-full md:col-2 md:row-2"
+    >
+      <RepeatControl />
+      <SkipControl direction="backward" />
+      <PlaybackControl />
+      <SkipControl direction="forward" />
+      <ShuffleControl />
     </div>
 
-    <VolumeControl class="justify-self-end" />
+    <VolumeControl
+      class="p-2 md:p-4 row-start-3 md:col-3 md:row-2 lg:row-[1/3] justify-self-end"
+    />
   </section>
 </template>
