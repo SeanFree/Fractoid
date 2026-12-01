@@ -38,7 +38,7 @@ onMounted(() => {
     class="fixed bottom-0 h-auto z-10 glass glass-edge-y w-screen grid grid-cols-2 md:grid-cols-[1fr_auto_1fr] lg:grid-cols-[2fr_5fr_2fr]"
   >
     <SeekControl
-      class="w-full max-w-250 p-2 lg:py-4 mx-auto col-span-full lg:col-2 lg:row-1"
+      class="w-full max-w-250 p-2 lg:pt-4 mx-auto col-span-full lg:col-2 lg:row-1"
     />
 
     <div
@@ -50,7 +50,7 @@ onMounted(() => {
     </div>
 
     <div
-      class="flex items-center justify-between mx-auto max-w-100 gap-2 lg:gap-4 p-2 lg:p-4 w-full col-span-full md:col-2 md:row-2"
+      class="flex items-center justify-between mx-auto max-w-100 gap-2 lg:gap-4 p-2 lg:pb-4 w-full col-span-full md:col-2 md:row-2"
     >
       <RepeatControl />
       <SkipControl direction="backward" />
