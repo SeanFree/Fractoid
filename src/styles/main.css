@@ -3,6 +3,8 @@
 @import './utilities/index.css';
 @import './typography.css';
 
+@import './reset.css' layer(base);
+
 @custom-variant dark (&:where([data-theme$='dark'], [data-theme$='dark'] *));
 
 @layer base {
