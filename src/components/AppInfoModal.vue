@@ -65,7 +65,13 @@ const skipFirstFocusReturn = (event: Event) => {
   >
     <template #trigger>
       <UiTooltip content="App Info">
-        <UiButton aria-label="App Info" color="primary" variant="ghost" rounded>
+        <UiButton
+          aria-label="App Info"
+          class="p-2!"
+          color="primary"
+          variant="ghost"
+          rounded
+        >
           <AppLogo class="size-8" />
         </UiButton>
       </UiTooltip>
