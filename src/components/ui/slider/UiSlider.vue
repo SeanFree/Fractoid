@@ -6,35 +6,37 @@ import { sliderStyles } from './slider.styles'
 
 import type { UiColor } from '@/types'
 import type { SliderVariantProps } from './slider.styles'
-import { clamp } from '@/utils'
+import { clamp, MAX, MIN } from '@/utils'
 
 const {
+  allowScroll = false,
   ariaLabel,
   ariaLabelledby,
   color = 'primary',
   disabled = false,
-  lazy = false,
-  min = 0,
-  max = 10,
-  step = 1,
-  orientation = 'horizontal',
   labelPosition = 'inline',
-  allowScroll = false,
+  lazy = false,
+  max = 10,
+  min = 0,
+  orientation = 'horizontal',
+  origin,
+  step = 1,
 } = defineProps<{
+  allowScroll?: boolean
   ariaLabel?: string
   ariaLabelledby?: string
   color?: UiColor
   disabled?: boolean
   id: string
+  labelPosition?: SliderVariantProps['labelPosition']
   lazy?: boolean
-  min?: number
   max?: number
-  step?: number
+  min?: number
+  origin?: number
   orientation?: SliderVariantProps['orientation']
   showRangeLabels?: boolean
   showThumbLabel?: boolean
-  labelPosition?: SliderVariantProps['labelPosition']
-  allowScroll?: boolean
+  step?: number
 }>()
 
 defineSlots<{
@@ -52,6 +54,23 @@ const isDragging = ref(false)
 const model = defineModel<number>()
 const draft = ref<number>()
 const value = computed(() => draft.value ?? model.value ?? min)
+
+const toPercent = (n: number) =>
+  (100 * (clamp(n, min, max) - min)) / (max - min)
+
+const rangeStyle = computed(() => {
+  if (origin === undefined) return undefined
+
+  const originPercent = toPercent(origin)
+  const valuePercent = toPercent(value.value)
+
+  const start = `${MIN(originPercent, valuePercent)}%`
+  const end = `${100 - MAX(originPercent, valuePercent)}%`
+
+  return orientation === 'vertical'
+    ? { bottom: start, top: end }
+    : { left: start, right: end }
+})
 
 const onUpdate = (values: number[] | undefined) => {
   if (lazy && isDragging.value) draft.value = values?.[0]
@@ -96,7 +115,7 @@ const onWheel = (event: WheelEvent) => {
       @wheel="onWheel"
     >
       <SliderTrack :class="styles.track()">
-        <SliderRange :class="styles.range()" />
+        <SliderRange :class="styles.range()" :style="rangeStyle" />
       </SliderTrack>
       <SliderThumb
         :aria-label="ariaLabel"
