@@ -5,7 +5,7 @@
   "singleQuote": true,
   "endOfLine": "auto",
   "bracketSpacing": true,
-  "htmlWhitespaceSensitivity": "css",
+  "htmlWhitespaceSensitivity": "ignore",
   "insertPragma": false,
   "jsxBracketSameLine": false,
   "jsxSingleQuote": false,

@@ -4,6 +4,8 @@ import { AudioController } from '@/audio'
 
 import type { RepeatType, AudioEvent, AudioTrack } from '@/audio'
 import type { AudioChannelID, AudioTrackParams } from '@/types'
+import { useLocalStorage } from '@vueuse/core'
+import { GRAPHIC_EQ_FLAT } from '@/consts'
 
 export const useAudioStore = defineStore('audio', () => {
   const controller = ref<AudioController>()
@@ -22,6 +24,11 @@ export const useAudioStore = defineStore('audio', () => {
     currentTrack.value = track || controller.value?.currentTrack
   }
 
+  const savedEq = useLocalStorage('fractoid-eq', {
+    name: 'flat',
+    preset: { ...GRAPHIC_EQ_FLAT },
+  })
+
   const isShuffled = ref(false)
   const tracks = ref<AudioTrack[]>()
   const setTracks = () => (tracks.value = controller.value?.tracks || [])
@@ -29,7 +36,7 @@ export const useAudioStore = defineStore('audio', () => {
 
   const currentTime = ref(0)
   const setCurrentTime = (value?: number) => {
-    if (value) {
+    if (value !== undefined) {
       controller.value!.currentTime = value as number
     }
 
@@ -57,6 +64,9 @@ export const useAudioStore = defineStore('audio', () => {
     if (!controller.value) {
       controller.value = new AudioController(parent)
 
+      controller.value.eqPreset = savedEq.value.preset
+      controller.value.eqPresetName = savedEq.value.name
+
       setVolume()
 
       on('play', () => setPlaying(true))
@@ -77,13 +87,19 @@ export const useAudioStore = defineStore('audio', () => {
         isShuffled.value = false
         setTracks()
       })
+      on('eqPresetChange', () => {
+        savedEq.value = {
+          name: controller.value!.eqPresetName,
+          preset: controller.value!.eqPreset,
+        }
+      })
     }
   }
 
   // Called every frame, so they use the raw controller instead of Vue's proxy
   const updateAnalyser = () => toRaw(controller.value)?.updateAnalyser()
-  const getChannelValue = (channelId: AudioChannelID, normalize = false) =>
-    toRaw(controller.value)?.getChannelValue(channelId, normalize) ?? 0
+  const getChannelValue = (channelId: AudioChannelID) =>
+    toRaw(controller.value)?.getChannelValue(channelId) ?? 0
 
   const addAll = (items: (File | AudioTrackParams)[]) => {
     return controller.value?.addAll(items)
@@ -131,13 +147,6 @@ export const useAudioStore = defineStore('audio', () => {
   const toggleShuffle = () =>
     (controller.value!.shuffleTracks = !controller.value?.shuffleTracks)
 
-  const setArtist = (trackId: string, artist: string) => {
-    controller.value?.setTrackMetadata(trackId, { artist })
-  }
-  const setTitle = (trackId: string, title: string) => {
-    controller.value?.setTrackMetadata(trackId, { title })
-  }
-
   return {
     controller,
     loading,
@@ -165,7 +174,5 @@ export const useAudioStore = defineStore('audio', () => {
     skipNext,
     skipPrevious,
     toggleRepeat,
-    setArtist,
-    setTitle,
   }
 })

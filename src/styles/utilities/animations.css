@@ -1,0 +1,98 @@
+/* Fade out */
+@keyframes fade-out {
+  to {
+    opacity: 0;
+  }
+}
+@utility animate-fade-out-* {
+  animation: fade-out calc(--value(integer, --default(150)) * 1ms) ease-in
+    forwards;
+}
+
+/* Fade in */
+@keyframes fade-in {
+  from {
+    opacity: 0;
+  }
+}
+@utility animate-fade-in-* {
+  animation: fade-in calc(--value(integer, --default(150)) * 1ms) ease-out;
+}
+
+/* Fade in, scale up */
+@keyframes fade-scale-in {
+  from {
+    opacity: 0;
+    scale: 0.9;
+  }
+}
+@utility animate-fade-scale-in-* {
+  animation: fade-scale-in calc(--value(integer, --default(150)) * 1ms) ease-out;
+}
+
+/* Fade out, scale down */
+@keyframes fade-scale-out {
+  to {
+    opacity: 0;
+    scale: 0.9;
+  }
+}
+@utility animate-fade-scale-out-* {
+  animation: fade-scale-out calc(--value(integer, --default(150)) * 1ms) ease-in
+    forwards;
+}
+
+/* Fade in, slide in */
+@keyframes fade-slide-in {
+  from {
+    opacity: 0;
+    translate: var(--slide-x, 0) var(--slide-y, 0);
+  }
+}
+@utility animate-fade-slide-in-* {
+  animation: fade-slide-in calc(--value(integer, --default(150)) * 1ms) ease-out;
+}
+
+/* Fade out, slide out */
+@keyframes fade-slide-out {
+  to {
+    opacity: 0;
+    translate: var(--slide-x, 0) var(--slide-y, 0);
+  }
+}
+@utility animate-fade-slide-out-* {
+  animation: fade-slide-out calc(--value(integer, --default(150)) * 1ms) ease-in
+    forwards;
+}
+
+@keyframes collapsible-open {
+  from {
+    height: 0;
+    overflow: hidden;
+  }
+
+  to {
+    height: var(--reka-collapsible-content-height);
+    overflow: hidden;
+  }
+}
+@utility animate-collapsible-open-* {
+  animation: collapsible-open calc(--value(integer, --default(150)) * 1ms)
+    ease-out;
+}
+
+@keyframes collapsible-close {
+  from {
+    height: var(--reka-collapsible-content-height);
+    overflow: hidden;
+  }
+
+  to {
+    height: 0;
+    overflow: hidden;
+  }
+}
+@utility animate-collapsible-close-* {
+  animation: collapsible-close calc(--value(integer, --default(150)) * 1ms)
+    ease-in forwards;
+}

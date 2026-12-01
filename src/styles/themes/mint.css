@@ -1,0 +1,53 @@
+[data-theme='mint'] {
+  --theme-color-app-bg: var(--color-green-50);
+
+  /* Neutral */
+  --theme-color-neutral-softest: var(--color-slate-50);
+  --theme-color-neutral-softer: var(--color-slate-100);
+  --theme-color-neutral-soft: var(--color-slate-200);
+  --theme-color-neutral: var(--color-slate-400);
+  --theme-color-neutral-strong: var(--color-slate-600);
+  --theme-color-neutral-stronger: var(--color-slate-800);
+  --theme-color-neutral-strongest: var(--color-slate-950);
+
+  /* Primary */
+  --theme-color-primary-softer: var(--color-teal-100);
+  --theme-color-primary-soft: var(--color-teal-200);
+  --theme-color-primary: var(--color-teal-400);
+  --theme-color-primary-strong: var(--color-teal-600);
+  --theme-color-primary-stronger: var(--color-teal-800);
+
+  /* Secondary */
+  --theme-color-secondary-softer: var(--color-violet-100);
+  --theme-color-secondary-soft: var(--color-violet-200);
+  --theme-color-secondary: var(--color-violet-400);
+  --theme-color-secondary-strong: var(--color-violet-600);
+  --theme-color-secondary-stronger: var(--color-violet-800);
+}
+
+[data-theme='mint-dark'] {
+  --theme-color-app-bg: var(--color-slate-950);
+
+  /* Neutral */
+  --theme-color-neutral-softest: var(--color-slate-950);
+  --theme-color-neutral-softer: var(--color-slate-900);
+  --theme-color-neutral-soft: var(--color-slate-800);
+  --theme-color-neutral: var(--color-slate-600);
+  --theme-color-neutral-strong: var(--color-slate-400);
+  --theme-color-neutral-stronger: var(--color-slate-200);
+  --theme-color-neutral-strongest: var(--color-slate-50);
+
+  /* Primary */
+  --theme-color-primary-softer: var(--color-teal-900);
+  --theme-color-primary-soft: var(--color-teal-800);
+  --theme-color-primary: var(--color-teal-600);
+  --theme-color-primary-strong: var(--color-teal-400);
+  --theme-color-primary-stronger: var(--color-teal-200);
+
+  /* Secondary */
+  --theme-color-secondary-softer: var(--color-violet-900);
+  --theme-color-secondary-soft: var(--color-violet-800);
+  --theme-color-secondary: var(--color-violet-600);
+  --theme-color-secondary-strong: var(--color-violet-400);
+  --theme-color-secondary-stronger: var(--color-violet-200);
+}

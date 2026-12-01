@@ -1,103 +1,62 @@
 <script lang="ts" setup>
 import { computed } from 'vue'
-import {
-  QExpansionItem,
-  QIcon,
-  QItem,
-  QItemSection,
-  QList,
-  QToggle,
-} from 'quasar'
-import type { ShaderControl } from '@/types'
-import { AUDIO_CHANNELS } from '@/consts'
 import { useShadersStore } from '@/stores/shaders'
+import { FRACTAL_TYPE_C, FRACTAL_TYPE_OPTIONS } from '@/consts/shader-controls'
 import ShaderInput from './ShaderInput.vue'
+import UiCollapsible from '../ui/collapsible/UiCollapsible.vue'
+import UiSelect from '../ui/select/UiSelect.vue'
+import UiSwitch from '../ui/switch/UiSwitch.vue'
+import UiIcon from '../ui/icon/UiIcon.vue'
 
 const shaders = useShadersStore()
 
-const timeUpdateC = computed(
-  () => !!shaders.getUniform('uTimeUpdateC') || false
-)
+const fractalType = computed({
+  get: () => shaders.getUniform('uFractalType') as number,
+  set: (value: number) => {
+    const [x, y] = FRACTAL_TYPE_C[value]!
 
-const controls: ShaderControl[] = [
-  {
-    uniformName: 'uPower',
-    label: 'Power',
-    min: 2,
-    max: 4,
-    step: 1,
-    disableAttach: true,
+    shaders.setUniform('uFractalType', value)
+    shaders.setUniform('uC', [x, y])
   },
-  {
-    uniformName: 'uC[0]',
-    label: 'C Base X',
-    max: 1.5,
-    min: -1.5,
-    step: 0.001,
-  },
-  {
-    uniformName: 'uC[1]',
-    label: 'C Base Y',
-    max: 1.5,
-    min: -1.5,
-    step: 0.001,
-  },
-  {
-    uniformName: 'uCRotateRange',
-    attachChannel: AUDIO_CHANNELS.HIGH_MID,
-    label: 'C Rotate Range',
-    max: 2,
-    min: 0,
-    step: 0.001,
-  },
-  {
-    uniformName: 'uZMax',
-    attachChannel: AUDIO_CHANNELS.BRILLIANCE,
-    label: 'Z Max',
-    max: 2,
-    min: 1,
-    step: 0.01,
-  },
-]
+})
 
-const onTimeUpdateCChange = (value: boolean) => {
-  shaders.setUniform('uTimeUpdateC', +value)
-}
+const timeUpdateC = computed({
+  get: () => !!shaders.getUniform('uTimeUpdateC'),
+  set: (value: boolean) => shaders.setUniform('uTimeUpdateC', +value),
+})
 </script>
 
 <template>
-  <QExpansionItem tag="section">
-    <template #header>
-      <QItemSection avatar>
-        <QIcon color="secondary" name="waves" />
-      </QItemSection>
-
-      <QItemSection> Fractal Controls </QItemSection>
+  <UiCollapsible title="Fractal Controls">
+    <template #title>
+      <h3 class="flex items-center gap-2">
+        <UiIcon name="fractal" class="text-primary-strong" />
+        Fractal Controls
+      </h3>
     </template>
 
-    <QList class="q-mt-xs q-py-md" dense tag="fieldset">
-      <QItem class="q-mb-md">
-        <QItemSection>
-          <QToggle
-            color="secondary"
-            label="Time Update C"
-            v-model="timeUpdateC"
-            @update:modelValue="onTimeUpdateCChange"
-          />
-        </QItemSection>
-      </QItem>
-
-      <QItem v-for="control in controls" :key="control.uniformName">
-        <ShaderInput
-          :label="control.label"
-          :attachChannel="control.attachChannel"
-          :uniformName="control.uniformName"
-          :min="control.min"
-          :max="control.max"
-          :step="control.step"
-          :disableAttach="control.disableAttach"
+    <div class="flex flex-col gap-6 p-2">
+      <label>
+        <span class="mb-1 block text-sm">Type</span>
+        <UiSelect
+          v-model="fractalType"
+          aria-label="Fractal type"
+          class="w-full"
+          :options="FRACTAL_TYPE_OPTIONS"
         />
-      </QItem>
-    </QList>
-  </QExpansionItem>
+      </label>
+
+      <UiSwitch
+        id="time-update-c"
+        v-model="timeUpdateC"
+        label="Time Update C"
+      />
+
+      <ShaderInput
+        v-for="control in shaders.controls.fractal"
+        :key="control.label"
+        :control
+      />
+    </div>
+  </UiCollapsible>
 </template>

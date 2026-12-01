@@ -1,151 +1,155 @@
 <script lang="ts" setup>
-import { computed, onBeforeMount } from 'vue'
-import {
-  QBtn,
-  QCard,
-  QCardSection,
-  QCardActions,
-  QDialog,
-  QSeparator,
-  QIcon,
-  QImg,
-  QItemLabel,
-} from 'quasar'
-import { mdiGithub } from '@quasar/extras/mdi-v6'
-import { useModalsStore } from '@/stores/modals'
+import { ref, useTemplateRef } from 'vue'
+import { useAudioStore } from '@/stores/audio.ts'
 
-const name = 'appInfo'
+import UiDialog from './ui/dialog/UiDialog.vue'
+import UiTooltip from './ui/tooltip/UiTooltip.vue'
+import UiBadge from './ui/badge/UiBadge.vue'
+import UiButton from './ui/button/UiButton.vue'
+import UiIcon from './ui/icon/UiIcon.vue'
+import AppLogo from './AppLogo.vue'
 
-const modals = useModalsStore()
+defineEmits<{
+  acknowledged: []
+}>()
 
-const visible = computed(() => modals.getVisibility(name))
+const audio = useAudioStore()
 
-defineProps({
-  userAcknowledged: Boolean,
-})
+const userAcknowledged = ref(false)
+const isFirstReturn = ref(true)
+const open = ref(true)
+const startButton = useTemplateRef('startButton')
 
-onBeforeMount(() => {
-  modals.add(name, true)
-})
+const stack = [
+  'Vue',
+  'TypeScript',
+  'Reka UI',
+  'Tailwind',
+  'Web Audio API',
+  'WebGL',
+  'GLSL',
+  'Cloudflare Workers',
+]
+
+const handleClose = () => {
+  open.value = false
+
+  if (userAcknowledged.value) return
+
+  userAcknowledged.value = true
+
+  audio.play()
+}
+
+const focusStartButton = (event: Event) => {
+  event.preventDefault()
+
+  startButton.value?.$el.focus()
+}
+
+const skipFirstFocusReturn = (event: Event) => {
+  if (isFirstReturn.value) {
+    event.preventDefault()
+    isFirstReturn.value = false
+  }
+}
 </script>
 
 <template>
-  <QDialog
-    class="AppInfoModal"
+  <UiDialog
+    glass
     :persistent="!userAcknowledged"
-    :modelValue="visible"
-    @update:modelValue="(value) => modals.setVisibility(name, value)"
+    v-model:open="open"
+    @open-auto-focus="focusStartButton"
+    @close-auto-focus="skipFirstFocusReturn"
   >
-    <QCard class="AppInfoModal__content glass-dark flex column shadow-2">
-      <QCardSection class="flex no-wrap text-teal-4 q-px-lg">
-        <QImg
-          class="AppInfoModal__logo q-mr-lg"
-          src="/Fractoid-logo.svg"
-          width="90px"
-          height="90px"
-        />
-        <QItemLabel class="text-h1">Fractoid</QItemLabel>
-      </QCardSection>
+    <template #trigger>
+      <UiTooltip content="App Info">
+        <UiButton
+          aria-label="App Info"
+          class="p-2!"
+          color="primary"
+          variant="ghost"
+          rounded
+        >
+          <AppLogo class="size-8" />
+        </UiButton>
+      </UiTooltip>
+    </template>
 
-      <QSeparator />
+    <template #title>
+      <span class="flex items-center gap-2 text-primary-strong text-6xl">
+        <AppLogo class="size-20" />
+        Fractoid
+      </span>
+    </template>
 
-      <QCardSection>
-        <QItemLabel class="text-teal-1">
-          An audio visualizer app that uses audio frequency data to animate a
-          julia set fractal.
-        </QItemLabel>
-      </QCardSection>
+    <div class="flex flex-col gap-5">
+      <p>
+        A music visualizer that brings a Julia set fractal to life, shaped in
+        real time by the sound of each track.
+      </p>
 
-      <QCardSection>
-        <QItemLabel class="text-teal-1">
-          All pre-loaded songs provided by
-          <QBtn
-            href="https://studio.youtube.com/"
-            rel="noopener noreferrer"
-            flat
-            iconRight="launch"
-            inline
-            label="YouTube Audio Library"
-            rounded
-            target="_blank"
-          />
-        </QItemLabel>
-      </QCardSection>
+      <p
+        class="flex align-center gap-4 border p-4 border-warning bg-warning-soft rounded-md text-warning-stronger text-sm"
+      >
+        <UiIcon name="warning" class="text-warning-strong" size="lg" />
 
-      <QCardSection class="text-teal-1">
-        <QItemLabel> Built with </QItemLabel>
+        <span>
+          This application may potentially trigger seizures for people with
+          photosensitive epilepsy. User discretion is advised
+        </span>
+      </p>
 
-        <div class="q-px-lg q-py-sm">
-          <QItemLabel> TypeScript / Vite / Vue / Quasar </QItemLabel>
+      <section>
+        <h3>Built with</h3>
+        <p
+          class="flex items-center p-4 gap-2 border border-primary rounded-md flex-wrap"
+        >
+          <UiBadge v-for="item in stack" :key="item">{{ item }}</UiBadge>
+        </p>
+      </section>
 
-          <QItemLabel> Web Audio API / WebGL / GLSL </QItemLabel>
-        </div>
-      </QCardSection>
+      <p class="flex items-center gap-1 text-sm justify-center">
+        Pre-loaded songs from
+        <UiButton
+          href="https://studio.youtube.com/"
+          rel="noopener noreferrer"
+          color="info"
+          rounded
+          target="_blank"
+          variant="link"
+          size="sm"
+          start-icon="externalLink"
+        >
+          YouTube Audio Library
+        </UiButton>
+      </p>
+    </div>
 
-      <QCardSection class="flex row justify-between align-center">
-        <QItemLabel class="AppInfoModal__enjoy text-teal-1">
-          Enjoy!
-        </QItemLabel>
-
-        <QBtn
+    <template #footer>
+      <div class="flex items-center justify-between">
+        <UiButton
           href="https://github.com/SeanFree/Fractoid"
-          class="AppInfoModal__github glass-dark"
-          :icon="mdiGithub"
-          label="View on GitHub"
-          outline
+          start-icon="github"
+          variant="outline"
           rounded
           target="_blank"
           rel="noopener noreferrer"
-          aria-label="(Opens in a new tab)"
-        />
-      </QCardSection>
-
-      <QCardSection class="glass-info flex row align-center">
-        <QIcon class="q-mr-md" name="warning" color="warning" size="32px" />
-
-        <QItemLabel class="col">
-          This application may potentially trigger seizures for people with
-          photosensitive epilepsy. User discretion is advised
-        </QItemLabel>
-      </QCardSection>
-
-      <QCardActions align="right" class="text-teal q-pa-md">
-        <QBtn
-          class="AppInfoModal__close"
-          iconRight="chevron_right"
-          :label="userAcknowledged ? 'Close' : 'Start'"
-          outline
-          rounded
-          size="16px"
-          v-close-popup
         >
-        </QBtn>
-      </QCardActions>
-    </QCard>
-  </QDialog>
+          View on GitHub
+        </UiButton>
+
+        <UiButton
+          ref="startButton"
+          :end-icon="userAcknowledged ? undefined : 'play'"
+          variant="outline"
+          rounded
+          @click="handleClose"
+        >
+          {{ userAcknowledged ? 'Close' : 'Start' }}
+        </UiButton>
+      </div>
+    </template>
+  </UiDialog>
 </template>
-
-<style lang="scss" scoped>
-.AppInfoModal {
-  &__content {
-    width: 572px;
-    max-width: 80vw;
-  }
-
-  &__logo {
-    align-self: center;
-  }
-
-  &__enjoy {
-    line-height: 32px !important;
-  }
-
-  &__github {
-    padding-left: 6px;
-  }
-
-  &__close {
-    padding: 4px 8px 4px 18px !important;
-  }
-}
-</style>

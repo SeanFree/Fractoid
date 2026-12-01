@@ -1,3 +1,4 @@
+import type { IconName } from '@/components/ui/icon/icons'
 import type {
   AnalyserConfig,
   GraphicEqFrequency,
@@ -77,17 +78,17 @@ export const PLAYTHROUGH_OPTIONS: PlaythroughType[] = [
 export const TRACK_LIST_URL = '/api/tracks'
 
 export const ANALYSER_CONFIG_DEFAULT: AnalyserConfig = {
-  fftSize: 1024,
+  fftSize: 2048,
   maxDecibels: -10,
   minDecibels: -140,
-  smoothingTimeConstant: 0.965,
+  smoothingTimeConstant: 0.94,
 }
 
-export const VOLUME_TYPES = [
-  'volume_off',
-  'volume_mute',
-  'volume_down',
-  'volume_up',
+export const VOLUME_TYPES: IconName[] = [
+  'volumeOff',
+  'volumeMute',
+  'volumeDown',
+  'volumeUp',
 ]
 
 export type VolumeType = (typeof VOLUME_TYPES)[number]

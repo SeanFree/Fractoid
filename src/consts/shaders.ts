@@ -75,6 +75,10 @@ export const APP_UNIFORMS: ShaderProgramUniforms = {
     type: '1f',
     value: 1,
   },
+  uFractalType: {
+    type: '1i',
+    value: 0,
+  },
   uPower: {
     type: '1i',
     value: 3,
@@ -131,9 +135,13 @@ export const APP_UNIFORMS: ShaderProgramUniforms = {
     type: '1f',
     value: 0.391,
   },
+  uBaseColor: {
+    type: '3fv',
+    value: [0, 0, 0],
+  },
   uSmoothShading: {
     type: '1i',
-    value: 1,
+    value: 2,
   },
   uSubBass: {
     type: '1f',

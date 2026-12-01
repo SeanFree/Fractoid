@@ -1,27 +1,17 @@
 <script lang="ts" setup>
 import { useAudioStore } from '@/stores/audio'
-import {
-  onBeforeUnmount,
-  onMounted,
-  ref,
-  useTemplateRef,
-  watchEffect,
-} from 'vue'
+import { onBeforeUnmount, onMounted, useTemplateRef } from 'vue'
 import WaveformWorker from '@/workers/WaveformVisualizer.worker?worker'
-import { useWebWorker } from '@vueuse/core'
+import { useMutationObserver, useWebWorker } from '@vueuse/core'
 
 const worker = useWebWorker(new WaveformWorker())
 const canvas = useTemplateRef('canvas')
-const isInitialized = ref(false)
 const audio = useAudioStore()
-const timeDomainFrame = ref(-1)
 
-const props = defineProps({
-  animate: Boolean,
-})
+let timeDomainFrame = -1
 
 const postTimeDomainUpdates = () => {
-  timeDomainFrame.value = requestAnimationFrame(postTimeDomainUpdates)
+  timeDomainFrame = requestAnimationFrame(postTimeDomainUpdates)
 
   worker.post({
     type: 'timedomainupdate',
@@ -31,19 +21,25 @@ const postTimeDomainUpdates = () => {
   })
 }
 
-watchEffect(() => {
-  if (!isInitialized.value) return
+const postColor = () => {
+  worker.post({
+    type: 'colorupdate',
+    payload: {
+      color: getComputedStyle(canvas.value!).color,
+    },
+  })
+}
 
-  if (props.animate) {
-    worker.post({ type: 'start' })
-    postTimeDomainUpdates()
-  } else {
-    worker.post({ type: 'pause' })
-    cancelAnimationFrame(timeDomainFrame.value)
-  }
+useMutationObserver(document.documentElement, postColor, {
+  attributeFilter: ['data-theme'],
 })
 
 onMounted(() => {
+  const el = canvas.value!
+
+  el.width = el.clientWidth
+  el.height = el.clientHeight
+
   const offscreenCanvas = canvas.value!.transferControlToOffscreen()!
 
   worker.post(
@@ -57,17 +53,18 @@ onMounted(() => {
       transfer: [offscreenCanvas],
     }
   )
+  postColor()
+  worker.post({ type: 'start' })
 
-  isInitialized.value = true
+  postTimeDomainUpdates()
 })
 
 onBeforeUnmount(() => {
-  cancelAnimationFrame(timeDomainFrame.value)
-  worker.post({ type: 'pause' })
+  cancelAnimationFrame(timeDomainFrame)
   worker.terminate()
 })
 </script>
 
 <template>
-  <canvas class="rounded-borders glass" ref="canvas" />
+  <canvas ref="canvas" class="text-secondary-strong" />
 </template>

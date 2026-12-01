@@ -20,8 +20,11 @@ uniform float uLightnessRange;
 
 uniform float uGlowIntensity;
 
+uniform vec3 uBaseColor;
+
 uniform int uScaleEnabled;
 
+uniform int uFractalType;
 uniform int uPower;
 uniform int uSmoothShading;
 uniform float uTime;
@@ -42,82 +45,86 @@ vec3 hsl2rgb(float h, float s, float l) { // credit anastadunbar @ shadertoy: ht
   return l + s * (rgb - .5) * (1. - abs(2. * l - 1.));
 }
 
-float julia2(vec2 c, vec2 z) {
-  float j, zz;
+const int BURNING_SHIP = 1;
+const int TRICORN = 2;
+const int CELTIC = 3;
+const int PHOENIX = 4;
+const int LAMBDA = 5;
 
-  for (int i = 0; i < 256; i++) {
-    j = float(i);
-    zz = dot(z, z);
+const float PHOENIX_FACTOR = -.5;
 
-    z = vec2(
-      (z.x * z.x) - (z.y * z.y),
-      2. * z.x * z.y
-    ) + c;
+// Large enough for the smooth iteration count to be continuous
+const float SMOOTH_BAILOUT = 65536.;
 
-    if(zz > uZMax) break;
-  }
+// Keeps the brightness close to the unsmoothed count
+const float SMOOTH_OFFSET = 6.;
 
-  if (uSmoothShading == 1) {
-    // Smooth fractal shading: https://iquilezles.org/articles/msetsmooth/
-    return j - log2(log2(zz)) + 4.;
-  } else {
-    return j;
-  }
+float getBailout() {
+  return uSmoothShading == 1 ? SMOOTH_BAILOUT : uZMax;
 }
 
-float julia3(vec2 c, vec2 z) {
-  float j, zz;
+float getIterations(float j, float zz) {
+  if (uSmoothShading == 0) return j;
 
-  for (int i = 0; i < 256; i++) {
-    j = float(i);
-    zz = dot(z, z);
+  // Never escaped, so there's nothing to shade
+  if (zz <= getBailout()) return 0.;
 
-    z = vec2(
-      z.x * z.x * z.x - 3. * z.x * z.y * z.y,
-      3. * z.x * z.x * z.y - z.y * z.y * z.y
-    ) + c;
-
-    if(zz > uZMax) break;
+  // Bubbles: curves the value within each band
+  if (uSmoothShading == 2) {
+    return j - log2(log2(max(zz, 1.0001))) + 4.;
   }
 
-  if (uSmoothShading == 1) {
-    // Smooth fractal shading: https://iquilezles.org/articles/msetsmooth/
-    return j - log2(log2(zz)) + 4.;
-  } else {
-    return j;
-  }
+  // Smooth fractal shading: https://iquilezles.org/articles/msetsmooth/
+  // Counted as if points escaped at uZMax, so it shifts the bands smoothly
+  float zMax = log(max(uZMax, 1.01));
 
-  return j;
+  return max(j - log(log(zz) / zMax) / log(float(uPower)) + SMOOTH_OFFSET, 0.);
 }
 
-float julia4(vec2 c, vec2 z) {
+vec2 complexMultiply(vec2 a, vec2 b) {
+  return vec2(a.x * b.x - a.y * b.y, a.x * b.y + a.y * b.x);
+}
+
+vec2 complexPower(vec2 z) {
+  vec2 squared = complexMultiply(z, z);
+
+  if (uPower == 2) return squared;
+  if (uPower == 3) return complexMultiply(squared, z);
+
+  return complexMultiply(squared, squared);
+}
+
+vec2 iterate(vec2 z, vec2 previous, vec2 c) {
+  if (uFractalType == BURNING_SHIP) return complexPower(abs(z)) + c;
+  if (uFractalType == TRICORN) return complexPower(vec2(z.x, -z.y)) + c;
+
+  vec2 power = complexPower(z);
+
+  if (uFractalType == CELTIC) return vec2(abs(power.x), power.y) + c;
+  if (uFractalType == PHOENIX) return power + c + PHOENIX_FACTOR * previous;
+  if (uFractalType == LAMBDA) return complexMultiply(c, z - power);
+
+  return power + c;
+}
+
+float fractal(vec2 c, vec2 z) {
   float j, zz;
+  float bailout = getBailout();
+  vec2 previous = vec2(0.);
 
   for (int i = 0; i < 256; i++) {
-    float xx = z.x * z.x;
-    float yy = z.y * z.y;
-    float xy = z.x * z.y;
-    float xxxx = xx * xx;
-    float yyyy = yy * yy;
-
     j = float(i);
     zz = dot(z, z);
 
+    if (zz > bailout) break;
 
-    z = vec2(
-      xxxx - 6.0 * xx * yy + yyyy,
-      4.0 * xx * xy - 4.0 * xy * yy
-    ) + c;
+    vec2 next = iterate(z, previous, c);
 
-    if(zz > uZMax) break;
+    previous = z;
+    z = next;
   }
 
-  if (uSmoothShading == 1) {
-    // Smooth fractal shading: https://iquilezles.org/articles/msetsmooth/
-    return j - log2(log2(zz)) + 4.;
-  } else {
-    return j;
-  }
+  return getIterations(j, zz);
 }
 
 float getHue() {
@@ -153,17 +160,7 @@ void main() {
 
   vec2 c = uCRotated;
 
-  float f;
-
-  if (uPower == 2) {
-    f = julia2(c, z);
-  }
-  if (uPower == 3) {
-    f = julia3(c, z);
-  }
-  if (uPower == 4) {
-    f = julia4(c, z);
-  }
+  float f = fractal(c, z);
 
   float h = fract(getHue() + (f * uHueRange * uHueMultiplier));
   float s = getSaturation();
@@ -172,14 +169,20 @@ void main() {
   vec3 color = hsl2rgb(h, s, l);
 
   color = mix(
-    vec3(0.),
+    uBaseColor,
     color,
-    sin(f * .016)
+    clamp(sin(f * .016), 0., 1.)
   );
 
   float n = sin(f * uGlowIntensity * .0192);
-  vec3 g = hsl2rgb(h, s, n);
-  color += g;
+  float baseLuma = dot(uBaseColor, vec3(.2126, .7152, .0722));
+
+  // Glow lightens a dark base and darkens a light one
+  if (baseLuma < .5) {
+    color += hsl2rgb(h, s, n);
+  } else {
+    color *= hsl2rgb(h, s, 1. - max(n, 0.));
+  }
 
   gl_FragColor = vec4(color, 1.);
 }

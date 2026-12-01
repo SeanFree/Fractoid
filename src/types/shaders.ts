@@ -1,5 +1,5 @@
 import type { APP_UNIFORMS } from '@/consts/shaders'
-import type { ValueOf } from '@/types'
+import type { AudioChannelID, ValueOf } from '@/types'
 
 export interface ShaderProgramConfig {
   animate: boolean
@@ -69,7 +69,7 @@ export interface ShaderControl {
   min: number
   max: number
   step: number
-  attachChannel?: number
+  channel?: AudioChannelID
   disableAttach?: boolean
   uniformName: string
 }

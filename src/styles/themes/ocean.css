@@ -1,0 +1,53 @@
+[data-theme='ocean'] {
+  --theme-color-app-bg: var(--color-sky-50);
+
+  /* Neutral */
+  --theme-color-neutral-softest: var(--color-slate-50);
+  --theme-color-neutral-softer: var(--color-slate-100);
+  --theme-color-neutral-soft: var(--color-slate-200);
+  --theme-color-neutral: var(--color-slate-400);
+  --theme-color-neutral-strong: var(--color-slate-600);
+  --theme-color-neutral-stronger: var(--color-slate-800);
+  --theme-color-neutral-strongest: var(--color-slate-950);
+
+  /* Primary */
+  --theme-color-primary-softer: var(--color-sky-100);
+  --theme-color-primary-soft: var(--color-sky-200);
+  --theme-color-primary: var(--color-sky-400);
+  --theme-color-primary-strong: var(--color-sky-600);
+  --theme-color-primary-stronger: var(--color-sky-800);
+
+  /* Secondary */
+  --theme-color-secondary-softer: var(--color-amber-100);
+  --theme-color-secondary-soft: var(--color-amber-200);
+  --theme-color-secondary: var(--color-amber-400);
+  --theme-color-secondary-strong: var(--color-amber-600);
+  --theme-color-secondary-stronger: var(--color-amber-800);
+}
+
+[data-theme='ocean-dark'] {
+  --theme-color-app-bg: var(--color-slate-950);
+
+  /* Neutral */
+  --theme-color-neutral-softest: var(--color-slate-950);
+  --theme-color-neutral-softer: var(--color-slate-900);
+  --theme-color-neutral-soft: var(--color-slate-800);
+  --theme-color-neutral: var(--color-slate-600);
+  --theme-color-neutral-strong: var(--color-slate-400);
+  --theme-color-neutral-stronger: var(--color-slate-200);
+  --theme-color-neutral-strongest: var(--color-slate-50);
+
+  /* Primary */
+  --theme-color-primary-softer: var(--color-sky-900);
+  --theme-color-primary-soft: var(--color-sky-800);
+  --theme-color-primary: var(--color-sky-600);
+  --theme-color-primary-strong: var(--color-sky-400);
+  --theme-color-primary-stronger: var(--color-sky-200);
+
+  /* Secondary */
+  --theme-color-secondary-softer: var(--color-amber-900);
+  --theme-color-secondary-soft: var(--color-amber-800);
+  --theme-color-secondary: var(--color-amber-600);
+  --theme-color-secondary-strong: var(--color-amber-400);
+  --theme-color-secondary-stronger: var(--color-amber-200);
+}

@@ -1,20 +1,22 @@
 # ![Fractoid Logo](./public/favicon-32x32.png) Fractoid
 
-An audio visualizer app built with Vue & WebGL. A Julia set fractal, rendered in a fragment shader, moves and changes colour with the music.
+An audio visualizer app built with Vue & WebGL. A fractal, rendered in a fragment shader, moves and changes colour with the music.
 
 View live at [fractoid.dev](https://fractoid.dev)
 
 ## Features
 
-- **Fractal visualizer:** a Julia set shader whose shape, colour and scene respond to seven frequency bands, from sub-bass to brilliance.
+- **Fractal visualizer:** six fractal types (Julia, Burning Ship, Tricorn, Celtic, Phoenix and Lambda) and three shading styles, whose shape, colour and scene respond to seven frequency bands, from sub-bass to brilliance.
 - **Shader controls:** tune the fractal, colours and scene, and link any setting to a frequency band.
 - **Your own music:** add audio files from your computer, by picking them or dropping them onto the app.
-- **Playlist and playback:** shuffle, repeat, and a 12-band graphic equalizer with presets.
+- **Playlist and playback:** shuffle, repeat, and a 12-band graphic equalizer with presets that remembers your settings.
 - **Waveform:** a live waveform, drawn in a Web Worker on an offscreen canvas.
+- **Themes:** three colour themes, each in light and dark. The fractal and waveform follow the theme.
 
 ## Built with
 
-- [Vue 3](https://vuejs.org), [TypeScript](https://www.typescriptlang.org), [Pinia](https://pinia.vuejs.org) and [Quasar](https://quasar.dev)
+- [Vue 3](https://vuejs.org), [TypeScript](https://www.typescriptlang.org) and [Pinia](https://pinia.vuejs.org)
+- [Reka UI](https://reka-ui.com) for accessible component primitives, styled with [Tailwind CSS](https://tailwindcss.com) and [Tailwind Variants](https://www.tailwind-variants.org)
 - WebGL with a GLSL fragment shader for the fractal
 - The Web Audio API for analysis and equalization
 - [Vite](https://vite.dev) and [Vitest](https://vitest.dev)

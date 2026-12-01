@@ -1,0 +1,8 @@
+@import '@fontsource-variable/lexend';
+@import '@fontsource/anonymous-pro/400.css';
+@import '@fontsource/anonymous-pro/700.css';
+
+@theme {
+  --font-mono: 'Anonymous Pro', monospace;
+  --font-sans: 'Lexend Variable', sans-serif;
+}

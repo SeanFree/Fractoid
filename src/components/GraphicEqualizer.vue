@@ -1,30 +1,26 @@
 <script lang="ts" setup>
-import { computed } from 'vue'
-import {
-  QCard,
-  QCardSection,
-  QItem,
-  QItemLabel,
-  QSlider,
-  QSelect,
-} from 'quasar'
+import { computed, ref } from 'vue'
 import { GRAPHIC_EQ_FREQUENCIES, GRAPHIC_EQ_FLAT } from '@/consts'
 import { useAudioStore } from '@/stores/audio'
+import UiSelect from './ui/select/UiSelect.vue'
+import UiSlider from './ui/slider/UiSlider.vue'
 
-import type { QSelectOption } from 'quasar'
 import type {
   GraphicEqFrequency,
   GraphicEqPreset,
   GraphicEqPresetName,
+  UiSelectOption,
 } from '@/types'
+
+type EqSelectOption = UiSelectOption<GraphicEqPresetName>
 
 const audio = useAudioStore()
 
-const model = computed<GraphicEqPreset>(
-  () => audio.controller?.eqPreset || { ...GRAPHIC_EQ_FLAT }
+const model = ref<GraphicEqPreset>(
+  audio.controller?.eqPreset || { ...GRAPHIC_EQ_FLAT }
 )
 
-const options: QSelectOption<GraphicEqPresetName | string>[] = [
+const options: EqSelectOption[] = [
   {
     label: 'Flat',
     value: 'flat',
@@ -59,134 +55,65 @@ const options: QSelectOption<GraphicEqPresetName | string>[] = [
   },
 ]
 
-const isCustom = computed(() => audio.controller?.eqPresetName === 'custom')
-
 const selectedOption = computed({
   get() {
-    const current = audio.controller?.eqPresetName
-
-    if (isCustom.value) {
-      return {
-        label: 'Custom',
-        value: 'custom',
-      }
-    }
-
-    return current
-      ? (options.find(
-          ({ value }) => value === audio.controller?.eqPresetName
-        ) as QSelectOption<GraphicEqPresetName | string>)
-      : options[0]
+    return audio.controller?.eqPresetName ?? 'custom'
   },
-  set(option: QSelectOption) {
-    audio.controller!.eqPresetName = option.value
+  set(value: string) {
+    audio.controller!.eqPresetName = value
+    model.value = audio.controller!.eqPreset
   },
 })
 
-const onSliderChange = (
-  frequency: GraphicEqFrequency,
-  value: number | null
-) => {
-  audio.controller?.setChannelGain(frequency, value as number)
+const onSliderChange = (frequency: GraphicEqFrequency, value: number) => {
+  audio.controller?.setChannelGain(frequency, value)
   audio.controller!.eqPresetName = 'custom'
+  model.value[frequency] = value!
 }
 
-const paramLabel = (value: number) => {
+const channelLabel = (value: number) => {
   const isKHz = value >= 1000
-  const unit = `${isKHz ? 'K' : ''}Hz`
+  const unit = `${isKHz ? 'k' : ''}Hz`
 
   return `${value / (isKHz ? 1000 : 1)}${unit}`
 }
 </script>
 
 <template>
-  <QCard
-    class="GraphicEqualizer glass-dark hide-scrollbar flex column shadow-2"
-  >
-    <QCardSection>
-      <QSelect
-        class="GraphicEqualizer__preset"
-        color="secondary"
-        dense
-        flat
-        outlined
-        label="Preset"
-        labelColor="secondary"
-        :options="options"
-        popupContentClass="glass shadow-1"
-        v-model="selectedOption"
-      />
-    </QCardSection>
+  <div class="flex flex-col gap-4">
+    <UiSelect
+      aria-label="Preset"
+      class="w-40"
+      color="secondary"
+      :options="options"
+      v-model="selectedOption"
+      placeholder="Custom"
+    />
 
-    <QCardSection class="GraphicEqualizer__channels">
-      <QItem
-        class="GraphicEqualizer__channel q-px-xs"
-        v-for="(frequency, i) in GRAPHIC_EQ_FREQUENCIES"
-        :key="i"
+    <div class="grid grid-cols-12 gap-3 h-80">
+      <label
+        class="flex flex-col items-center"
+        v-for="frequency in GRAPHIC_EQ_FREQUENCIES"
+        :key="frequency"
       >
-        <QSlider
-          class="GraphicEqualizer__slider q-mb-sm"
-          :id="`eq-channel-${i}`"
+        <UiSlider
+          class="grow"
           color="secondary"
-          dark
-          label
+          :id="`${frequency}-slider`"
+          allow-scroll
           :modelValue="model[frequency]"
           :min="-12"
           :max="12"
-          reverse
           :step="0.25"
-          vertical
-          @update:modelValue="(value) => onSliderChange(frequency, value)"
+          orientation="vertical"
+          show-thumb-label
+          @update:modelValue="(value) => onSliderChange(frequency, value!)"
         />
 
-        <QItemLabel
-          class="GraphicEqualizer__label text-secondary text-bold"
-          :for="`eq-channel-${i}`"
-        >
-          {{ paramLabel(frequency) }}
-        </QItemLabel>
-      </QItem>
-    </QCardSection>
-  </QCard>
+        <span class="text-secondary-strong font-semibold">
+          {{ channelLabel(frequency) }}
+        </span>
+      </label>
+    </div>
+  </div>
 </template>
-
-<style lang="scss" scoped>
-.GraphicEqualizer {
-  height: 454px;
-  width: 775px;
-  max-width: 80vw;
-
-  &__channels {
-    display: grid;
-    flex: 1;
-    grid-column-gap: map-get($space-md, 'x');
-    grid-template-columns: repeat(12, 1fr);
-    height: 100%;
-  }
-
-  &__preset {
-    max-width: 250px;
-  }
-
-  &__channel {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-  }
-
-  &__slider {
-    flex: 1;
-    height: 100%;
-    position: relative;
-    z-index: 0;
-
-    &:hover {
-      z-index: 3;
-    }
-  }
-
-  &__label {
-    display: block;
-  }
-}
-</style>
