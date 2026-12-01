@@ -78,8 +78,10 @@ const skipFirstFocusReturn = (event: Event) => {
     </template>
 
     <template #title>
-      <span class="flex items-center gap-2 text-primary-strong text-6xl">
-        <AppLogo class="size-20" />
+      <span
+        class="flex items-center gap-2 text-primary-strong text-5xl md:text-6xl"
+      >
+        <AppLogo class="size-16 md:size-20" />
         Fractoid
       </span>
     </template>
@@ -110,11 +112,12 @@ const skipFirstFocusReturn = (event: Event) => {
         </p>
       </section>
 
-      <p class="flex items-center gap-1 text-sm justify-center">
-        Pre-loaded songs from
+      <p class="flex flex-wrap items-center gap-1 text-sm justify-center">
+        <span class="whitespace-nowrap">Pre-loaded songs from</span>
         <UiButton
           href="https://studio.youtube.com/"
           rel="noopener noreferrer"
+          class="whitespace-nowrap"
           color="info"
           rounded
           target="_blank"
