@@ -90,7 +90,24 @@ const channelLabel = (value: number) => {
       placeholder="Custom"
     />
 
-    <div class="grid grid-cols-12 gap-3 h-80">
+    <div class="relative grid grid-cols-12 gap-3 h-80">
+      <span
+        class="absolute w-full top-1.75 h-[calc(100%-38px)]"
+        aria-hidden="true"
+      >
+        <span
+          v-for="n in 9"
+          :key="n"
+          class="block h-px w-full absolute"
+          :class="{
+            'bg-neutral/50': n !== 5,
+            'bg-secondary-strong/50': n === 5,
+          }"
+          :style="{
+            top: `${((n - 1) / 8) * 100}%`,
+          }"
+        />
+      </span>
       <label
         class="flex flex-col items-center"
         v-for="frequency in GRAPHIC_EQ_FREQUENCIES"
@@ -105,6 +122,7 @@ const channelLabel = (value: number) => {
           :min="-12"
           :max="12"
           :step="0.25"
+          :origin="0"
           orientation="vertical"
           show-thumb-label
           @update:modelValue="(value) => onSliderChange(frequency, value!)"
