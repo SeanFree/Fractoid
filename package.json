@@ -28,7 +28,6 @@
     "reka-ui": "^2.11.0",
     "tailwind-variants": "^4.1.0",
     "tailwindcss": "^4.3.5",
-    "uuid": "^9.0.0",
     "vue": "^3.2.45"
   },
   "devDependencies": {
@@ -37,7 +36,6 @@
     "@tsconfig/node24": "^24.0.4",
     "@types/jsdom": "^28.0.0",
     "@types/node": "^24.11.0",
-    "@types/uuid": "^9.0.0",
     "@vitejs/plugin-vue": "^6.0.4",
     "@vitest/eslint-plugin": "^1.6.9",
     "@vue/compiler-sfc": "^3.5.46",

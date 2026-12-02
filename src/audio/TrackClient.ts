@@ -1,4 +1,3 @@
-import { v4 as uuidv4 } from 'uuid'
 import MP3Tag from 'mp3tag.js'
 import { AudioTrack } from '@/audio'
 import { bufferToObjectURL } from '@/utils/buffer'
@@ -63,7 +62,7 @@ export class TrackClient {
     file?: File
     objectUrl?: string
   }): Promise<AudioTrack> {
-    const $id: string = id || uuidv4()
+    const $id: string = id || crypto.randomUUID()
     const metadata: TrackMetadata | undefined =
       file && objectUrl ? await this.getMetadata(file, objectUrl) : undefined
 

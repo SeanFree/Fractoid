@@ -1,5 +1,4 @@
 import type { AudioTrackParams, TrackMetadata } from '@/types'
-import { v4 as uuidv4 } from 'uuid'
 
 export class AudioTrack {
   id: string
@@ -9,7 +8,7 @@ export class AudioTrack {
   objectUrl?: string
 
   constructor({ id, file, fileUrl, objectUrl, metadata }: AudioTrackParams) {
-    this.id = id || uuidv4()
+    this.id = id || crypto.randomUUID()
     this.file = file
     this.fileUrl = fileUrl
     this.objectUrl = objectUrl
