@@ -2,12 +2,12 @@
 import { ref, useTemplateRef } from 'vue'
 import { useAudioStore } from '@/stores/audio.ts'
 
+import AppLogo from './AppLogo.vue'
 import UiDialog from './ui/dialog/UiDialog.vue'
 import UiTooltip from './ui/tooltip/UiTooltip.vue'
 import UiBadge from './ui/badge/UiBadge.vue'
 import UiButton from './ui/button/UiButton.vue'
 import UiIcon from './ui/icon/UiIcon.vue'
-import AppLogo from './AppLogo.vue'
 
 defineEmits<{
   acknowledged: []
@@ -131,17 +131,32 @@ const skipFirstFocusReturn = (event: Event) => {
     </div>
 
     <template #footer>
-      <div class="flex items-center justify-between">
-        <UiButton
-          href="https://github.com/SeanFree/Fractoid"
-          start-icon="github"
-          variant="outline"
-          rounded
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          View on GitHub
-        </UiButton>
+      <div class="flex flex-wrap items-center gap-2 justify-between">
+        <div class="flex items-center gap-2">
+          <UiTooltip content="View on GitHub" side="top">
+            <UiButton
+              aria-label="View on GitHub"
+              href="https://github.com/SeanFree/Fractoid"
+              start-icon="github"
+              variant="ghost"
+              rounded
+              target="_blank"
+              rel="noopener noreferrer"
+            />
+          </UiTooltip>
+
+          <UiTooltip content="Support me on Ko-fi" side="top">
+            <UiButton
+              aria-label="Support me on Ko-fi"
+              href="https://ko-fi.com/seanfree"
+              start-icon="kofi"
+              variant="ghost"
+              rounded
+              target="_blank"
+              rel="noopener noreferrer"
+            />
+          </UiTooltip>
+        </div>
 
         <UiButton
           ref="startButton"

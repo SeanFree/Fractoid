@@ -51,6 +51,7 @@ import PhWarning from '~icons/ph/warning'
 import PhWaves from '~icons/ph/waves'
 import PhX from '~icons/ph/x'
 import PhXCircle from '~icons/ph/x-circle'
+import KoFiSymbol from '~icons/app/kofi_symbol'
 
 export const icons = {
   addFile: PhFileAudio,
@@ -79,6 +80,7 @@ export const icons = {
   hide: PhEyeSlash,
   info: PhInfo,
   keyboard: PhKeyboard,
+  kofi: KoFiSymbol,
   light: PhSun,
   loading: PhCircleNotch,
   microphone: PhMicrophone,

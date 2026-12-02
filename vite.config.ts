@@ -5,6 +5,7 @@ import vue from '@vitejs/plugin-vue'
 import vueDevTools from 'vite-plugin-vue-devtools'
 import { cloudflare } from '@cloudflare/vite-plugin'
 import icons from 'unplugin-icons/vite'
+import { FileSystemIconLoader } from 'unplugin-icons/loaders'
 import tailwindcss from '@tailwindcss/vite'
 
 // https://vitejs.dev/config/
@@ -19,6 +20,9 @@ export default defineConfig({
     icons({
       compiler: 'vue3',
       scale: 1,
+      customCollections: {
+        app: FileSystemIconLoader('./src/assets/icons'),
+      },
     }),
     vueDevTools(),
     !process.env.VITEST && cloudflare(),
