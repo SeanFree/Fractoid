@@ -25,6 +25,6 @@ const onTimeSelect = (value: number | undefined) =>
   >
     <template #minLabel>{{ hhmmss(audio.currentTime) }}</template>
     <template #maxLabel="{ value }">{{ hhmmss(value) }}</template>
-    <template #thumbLabel="{ value }">{{ hhmmss(value ?? 0) }}</template>
+    <template #thumbLabel="{ value }">{{ hhmmss(value) }}</template>
   </UiSlider>
 </template>
