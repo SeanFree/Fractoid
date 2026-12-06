@@ -43,6 +43,7 @@ import PhSpeakerHigh from '~icons/ph/speaker-high'
 import PhSpeakerLow from '~icons/ph/speaker-low'
 import PhSpeakerNone from '~icons/ph/speaker-none'
 import PhSpeakerX from '~icons/ph/speaker-x'
+import PhSpeedometer from '~icons/ph/speedometer'
 import PhSun from '~icons/ph/sun'
 import PhTrash from '~icons/ph/trash'
 import PhTrayArrowDown from '~icons/ph/tray-arrow-down'
@@ -87,6 +88,7 @@ export const icons = {
   missingArtwork: PhImageBroken,
   more: PhDotsThreeVertical,
   pause: PhPauseFill,
+  performance: PhSpeedometer,
   play: PhPlayFill,
   playlist: PhPlaylist,
   randomize: PhDiceFive,
