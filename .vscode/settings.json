@@ -14,5 +14,9 @@
   "vue.editor.reactivityVisualization": false,
   "[svg]": {
     "editor.defaultFormatter": "jock.svg"
-  }
+  },
+  "tailwindCSS.experimental.configFile": {
+    "src/styles/main.css": "src/**"
+  },
+  "tailwindCSS.classFunctions": ["tv"]
 }
