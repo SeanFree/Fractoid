@@ -35,6 +35,7 @@ const volumeIcon = computed(
   <div class="flex items-center gap-2">
     <UiButton
       :aria-label="audio.volume === 0 ? 'Unmute' : 'Mute'"
+      :class="{ 'text-primary-strong': audio.volume > 0 }"
       data-keep-popovers
       variant="ghost"
       rounded

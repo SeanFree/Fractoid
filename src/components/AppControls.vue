@@ -55,6 +55,7 @@ onMounted(() => {
       <UiTooltip content="Performance" side="top">
         <UiButton
           :aria-label="`${showStats ? 'Hide' : 'Show'} stats`"
+          :class="{ 'text-primary-strong': showStats }"
           data-keep-popovers
           start-icon="performance"
           rounded

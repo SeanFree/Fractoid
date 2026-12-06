@@ -28,6 +28,7 @@ const { reference } = defineProps<{
       <UiTooltip content="Controls" side="top">
         <UiButton
           aria-label="Shader Controls"
+          class="aria-expanded:text-primary-strong"
           color="primary"
           variant="ghost"
           start-icon="controls"
