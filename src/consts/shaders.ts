@@ -18,10 +18,6 @@ export const UNIFORMS_DEFAULT: ShaderProgramUniforms = {
     type: '1f',
     value: 0,
   },
-  uTranslate: {
-    type: '2fv',
-    value: [0, 0],
-  },
 }
 
 export const RENDER_HOOK_TYPES = {
@@ -36,10 +32,6 @@ export const SHADER_PROGRAM_EVENTS = {
 
 export const APP_UNIFORMS: ShaderProgramUniforms = {
   uRotateScene: {
-    type: '1i',
-    value: 1,
-  },
-  uRotateC: {
     type: '1i',
     value: 1,
   },
@@ -71,6 +63,10 @@ export const APP_UNIFORMS: ShaderProgramUniforms = {
     type: '2fv',
     value: [1, 0],
   },
+  uPan: {
+    type: '2fv',
+    value: [0, 0],
+  },
   uZMax: {
     type: '1f',
     value: 1,
@@ -83,15 +79,11 @@ export const APP_UNIFORMS: ShaderProgramUniforms = {
     type: '1i',
     value: 3,
   },
-  uScaleEnabled: {
-    type: '1i',
-    value: 1,
-  },
-  uScaleBase: {
+  uZoom: {
     type: '1f',
     value: 0.38,
   },
-  uScaleRange: {
+  uZoomRange: {
     type: '1f',
     value: 0.62,
   },

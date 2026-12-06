@@ -102,17 +102,17 @@ export const FRACTAL_CONTROLS: ShaderControl[] = [
 
 export const SCENE_CONTROLS: ShaderControl[] = [
   {
-    uniformName: 'uScaleBase',
+    uniformName: 'uZoom',
     channel: AUDIO_CHANNELS.BRILLIANCE,
-    label: 'Scale Base',
+    label: 'Zoom',
     max: 1,
     min: 0,
     step: 0.01,
   },
   {
-    uniformName: 'uScaleRange',
+    uniformName: 'uZoomRange',
     channel: AUDIO_CHANNELS.BASS,
-    label: 'Scale Range',
+    label: 'Zoom Range',
     max: 1,
     min: 0,
     step: 0.01,

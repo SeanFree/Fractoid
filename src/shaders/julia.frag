@@ -4,6 +4,7 @@ precision mediump int;
 uniform vec2 uResolution;
 
 uniform vec2 uSceneRotation;
+uniform vec2 uPan;
 uniform vec2 uCRotated;
 uniform float uZMax;
 
@@ -22,22 +23,13 @@ uniform float uGlowIntensity;
 
 uniform vec3 uBaseColor;
 
-uniform int uScaleEnabled;
-
 uniform int uFractalType;
 uniform int uPower;
 uniform int uSmoothShading;
 uniform float uTime;
-uniform float uSubBass;
-uniform float uBass;
-uniform float uLowMid;
-uniform float uMid;
-uniform float uHighMid;
-uniform float uPresence;
-uniform float uBrilliance;
 
 varying vec2 vPos;
-varying float vScale;
+varying float vZoom;
 
 vec3 hsl2rgb(float h, float s, float l) { // credit anastadunbar @ shadertoy: https://www.shadertoy.com/view/XljGzV
   vec3 rgb = clamp(abs(mod(h * 6. + vec3(0.0, 4., 2.), 6.) - 3.) - 1., 0., 1.);
@@ -147,16 +139,12 @@ float getLightness() {
 
 void main() {
   vec2 aspect = uResolution.xy / uResolution.y;
-  vec2 z = vPos * aspect;
-
-  if (uScaleEnabled == 1) {
-    z *= -vScale;
-  }
+  vec2 z = vPos * aspect * -vZoom;
 
   z = vec2(
     z.x * uSceneRotation.x - z.y * uSceneRotation.y,
     z.x * uSceneRotation.y + z.y * uSceneRotation.x
-  );
+  ) + uPan;
 
   vec2 c = uCRotated;
 
