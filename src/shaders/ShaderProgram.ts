@@ -2,7 +2,6 @@ import {
   RENDER_HOOK_TYPES,
   SHADER_CONFIG_DEFAULT,
   SHADER_PROGRAM_EVENTS,
-  UNIFORMS_DEFAULT,
 } from '@/consts'
 import { EventEmitter } from '@/utils'
 
@@ -78,10 +77,7 @@ export class ShaderProgram extends EventEmitter<ShaderEvents> {
 
     this.initPosition()
 
-    this.addUniforms({
-      ...uniforms,
-      ...UNIFORMS_DEFAULT,
-    } as ShaderProgramUniforms)
+    this.addUniforms(uniforms)
 
     this.resizeCanvas(width, height)
 

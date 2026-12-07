@@ -15,17 +15,6 @@ export const VIEW_ZOOM_MAX = 1000
 
 export const WHEEL_ZOOM_SPEED = 0.002
 
-export const UNIFORMS_DEFAULT: ShaderProgramUniforms = {
-  uResolution: {
-    type: '2fv',
-    value: [SHADER_CONFIG_DEFAULT.width, SHADER_CONFIG_DEFAULT.height],
-  },
-  uTime: {
-    type: '1f',
-    value: 0,
-  },
-}
-
 export const RENDER_HOOK_TYPES = {
   afterRender: 'afterRender',
   beforeRender: 'beforeRender',
@@ -36,7 +25,15 @@ export const SHADER_PROGRAM_EVENTS = {
   destroy: 'destroy',
 }
 
-export const APP_UNIFORMS: ShaderProgramUniforms = {
+export const APP_UNIFORMS = {
+  uResolution: {
+    type: '2fv',
+    value: [SHADER_CONFIG_DEFAULT.width, SHADER_CONFIG_DEFAULT.height],
+  },
+  uTime: {
+    type: '1f',
+    value: 0,
+  },
   uRotateScene: {
     type: '1i',
     value: 1,
@@ -129,4 +126,4 @@ export const APP_UNIFORMS: ShaderProgramUniforms = {
     type: '1f',
     value: 0.03,
   },
-}
+} satisfies ShaderProgramUniforms
