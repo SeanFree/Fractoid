@@ -90,7 +90,7 @@ export const FRACTAL_CONTROLS: ShaderControl[] = [
     origin: 0,
   },
   {
-    uniformName: 'uCRotateRange',
+    uniformName: 'uCRotation',
     channel: AUDIO_CHANNELS.HIGH_MID,
     label: 'C Rotate Range',
     max: 2,

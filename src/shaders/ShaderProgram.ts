@@ -4,7 +4,7 @@ import {
   SHADER_PROGRAM_EVENTS,
   UNIFORMS_DEFAULT,
 } from '@/consts'
-import { COS, EventEmitter, SIN, TAU, rotate } from '@/utils'
+import { EventEmitter } from '@/utils'
 
 import type {
   ShaderProgramAttributes,
@@ -22,7 +22,6 @@ type ShaderEvents = Record<EventType, ShaderProgram>
 
 export class ShaderProgram extends EventEmitter<ShaderEvents> {
   private currentFrame: number
-  private cTime: number
   private time: number
   private resizeObserver?: ResizeObserver
   private parent: HTMLElement
@@ -54,7 +53,6 @@ export class ShaderProgram extends EventEmitter<ShaderEvents> {
     this.attributes = {}
     this.currentFrame = 0
     this.time = 0
-    this.cTime = 0
     this.uniforms = {}
 
     if (gl) {
@@ -340,13 +338,6 @@ export class ShaderProgram extends EventEmitter<ShaderEvents> {
       this.time++
       this.setUniform('uTime', this.time)
 
-      if (this.uniforms['uTimeUpdateC']!.value === 1) {
-        this.cTime++
-        this.setUniform('uCTime', this.cTime)
-      }
-
-      this.updateRotationUniforms()
-
       this.gl.clearColor(0, 0, 0, 1)
       this.gl.clear(this.gl.COLOR_BUFFER_BIT)
       this.gl.drawArrays(this.gl.TRIANGLE_STRIP, 0, 4)
@@ -367,25 +358,5 @@ export class ShaderProgram extends EventEmitter<ShaderEvents> {
     this.gl.viewport(0, 0, this.canvas.width, this.canvas.height)
 
     this.render()
-  }
-
-  private updateRotationUniforms(): void {
-    const sceneAngle =
-      this.uniforms['uRotateScene']!.value === 1 ? this.time * 0.00025 : 0
-
-    this.setUniform('uSceneRotation', [COS(sceneAngle), SIN(sceneAngle)])
-
-    const rotateRange = this.uniforms['uCRotateRange']!.value as number
-
-    let c = rotate(
-      this.uniforms['uC']!.value as [number, number],
-      SIN(rotateRange * 0.0312) * TAU
-    )
-
-    if (this.uniforms['uTimeUpdateC']!.value === 1) {
-      c = rotate(c, COS(this.cTime * 0.00001) * TAU)
-    }
-
-    this.setUniform('uCRotated', c)
   }
 }

@@ -20,11 +20,6 @@ const fractalType = computed({
   },
 })
 
-const timeUpdateC = computed({
-  get: () => !!shaders.getUniform('uTimeUpdateC'),
-  set: (value: boolean) => shaders.setUniform('uTimeUpdateC', +value),
-})
-
 const orbitTrap = computed({
   get: () => !!shaders.getUniform('uOrbitTrap'),
   set: (value: boolean) => shaders.setUniform('uOrbitTrap', +value),
@@ -56,14 +51,6 @@ const controls = computed(() =>
           :options="FRACTAL_TYPE_OPTIONS"
         />
       </label>
-
-      <UiSwitch
-        id="time-update-c"
-        v-model="timeUpdateC"
-        color="secondary"
-        label="Time update C"
-        label-position="after"
-      />
 
       <UiSwitch
         id="orbit-trap"

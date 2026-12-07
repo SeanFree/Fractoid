@@ -18,5 +18,8 @@
   "tailwindCSS.experimental.configFile": {
     "src/styles/main.css": "src/**"
   },
-  "tailwindCSS.classFunctions": ["tv"]
+  "tailwindCSS.classFunctions": ["tv"],
+  "[glsl]": {
+    "editor.defaultFormatter": "raczzalan.webgl-glsl-editor"
+  }
 }

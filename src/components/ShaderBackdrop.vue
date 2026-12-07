@@ -9,7 +9,7 @@ import {
   VIEW_ZOOM_MIN,
   WHEEL_ZOOM_SPEED,
 } from '@/consts'
-import { EXP, HYPOT, clamp, norm } from '@/utils'
+import { EXP, HYPOT, clamp } from '@/utils'
 import fragSource from '@/shaders/julia.frag?raw'
 import vertSource from '@/shaders/julia.vert?raw'
 
@@ -40,25 +40,17 @@ const updateBaseColor = () => {
   shaders.setUniform('uBaseColor', [r! / 255, g! / 255, b! / 255])
 }
 
-const toFractalSpace = (dx: number, dy: number): [number, number] => {
-  const { uniforms } = shaders.program!
-  const [, height] = uniforms['uResolution']!.value as [number, number]
+const toScreenUnits = (dx: number, dy: number): [number, number] => {
+  const height = root.value!.clientHeight
 
-  const zoom = uniforms['uZoom']!.value as number
-  const zoomRange = uniforms['uZoomRange']!.value as number
-  const viewZoom = uniforms['uViewZoom']!.value as number
-  const scale =
-    ((2 / height) * -(1.5 - (zoom + norm(zoomRange, zoom, 2)))) / viewZoom
+  const x = (dx * 2) / height
+  const y = (-dy * 2) / height
 
-  const [cos, sin] = uniforms['uSceneRotation']!.value as [number, number]
-  const x = dx * scale
-  const y = -dy * scale
-
-  return [x * cos - y * sin, x * sin + y * cos]
+  return [x, y]
 }
 
 const panBy = (dx: number, dy: number) => {
-  const [x, y] = toFractalSpace(dx, dy)
+  const [x, y] = toScreenUnits(dx, dy)
   const [panX, panY] = shaders.getUniform('uPan') as [number, number]
 
   shaders.setUniform('uPan', [panX - x, panY - y])
@@ -68,15 +60,13 @@ const zoomAt = (clientX: number, clientY: number, factor: number) => {
   const viewZoom = shaders.getUniform('uViewZoom') as number
   const nextZoom = clamp(viewZoom * factor, VIEW_ZOOM_MIN, VIEW_ZOOM_MAX)
 
-  const [width, height] = shaders.program!.uniforms['uResolution']!.value as [
-    number,
-    number,
-  ]
-  const [x, y] = toFractalSpace(clientX - width / 2, clientY - height / 2)
-  const ratio = 1 - viewZoom / nextZoom
+  const { clientWidth: width, clientHeight: height } = root.value!
+
+  const [x, y] = toScreenUnits(clientX - width / 2, clientY - height / 2)
+  const ratio = nextZoom / viewZoom
   const [panX, panY] = shaders.getUniform('uPan') as [number, number]
 
-  shaders.setUniform('uPan', [panX + x * ratio, panY + y * ratio])
+  shaders.setUniform('uPan', [(panX + x) * ratio - x, (panY + y) * ratio - y])
   shaders.setUniform('uViewZoom', nextZoom)
 }
 

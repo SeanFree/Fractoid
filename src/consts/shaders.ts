@@ -41,33 +41,13 @@ export const APP_UNIFORMS: ShaderProgramUniforms = {
     type: '1i',
     value: 1,
   },
-  uTimeUpdateC: {
-    type: '1i',
-    value: 0,
-  },
   uC: {
     type: '2fv',
     value: [-0.302, 0.672],
   },
-  uCTime: {
-    type: '1f',
-    value: 0,
-  },
-  uCRotateRange: {
+  uCRotation: {
     type: '1f',
     value: 0.756,
-  },
-  uCRotateBase: {
-    type: '1f',
-    value: 1,
-  },
-  uCRotated: {
-    type: '2fv',
-    value: [-0.302, 0.672],
-  },
-  uSceneRotation: {
-    type: '2fv',
-    value: [1, 0],
   },
   uPan: {
     type: '2fv',
