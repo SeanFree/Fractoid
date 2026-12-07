@@ -43,7 +43,7 @@ onBeforeUnmount(() => {
 </script>
 
 <template>
-  <div class="text-primary-strong text-sm">
+  <div class="text-primary-strong text-sm pointer-events-none">
     {{ fps }} FPS | {{ renderTime.toFixed(2) }} ms
   </div>
 </template>
