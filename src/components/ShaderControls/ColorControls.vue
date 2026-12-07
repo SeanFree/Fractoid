@@ -26,7 +26,9 @@ const timeUpdateHue = computed({
       <UiSwitch
         id="time-update-hue"
         v-model="timeUpdateHue"
+        color="secondary"
         label="Update hue over time"
+        label-position="after"
       />
 
       <ShaderInput

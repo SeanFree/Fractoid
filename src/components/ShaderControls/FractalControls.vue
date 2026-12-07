@@ -54,10 +54,30 @@ const orbitTrap = computed({
       <UiSwitch
         id="time-update-c"
         v-model="timeUpdateC"
+        color="secondary"
         label="Time Update C"
+        label-position="after"
       />
 
-      <UiSwitch id="orbit-trap" v-model="orbitTrap" label="Orbit Trap" />
+      <UiSwitch
+        id="orbit-trap"
+        v-model="orbitTrap"
+        color="secondary"
+        label="Orbit Trap"
+        label-position="after"
+      />
+
+      <ShaderInput
+        v-if="orbitTrap"
+        :control="{
+          uniformName: 'uTrapScale',
+          label: 'Trap Scale',
+          max: 50,
+          min: 1,
+          range: 50,
+          step: 0.1,
+        }"
+      />
 
       <ShaderInput
         v-for="control in shaders.controls.fractal"

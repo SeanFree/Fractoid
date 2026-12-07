@@ -38,7 +38,13 @@ const shading = computed({
     </template>
 
     <div class="flex flex-col gap-6 p-2">
-      <UiSwitch id="rotate-scene" v-model="rotateScene" label="Rotate scene" />
+      <UiSwitch
+        id="rotate-scene"
+        v-model="rotateScene"
+        color="secondary"
+        label="Rotate scene"
+        label-position="after"
+      />
 
       <label>
         <span class="mb-1 block text-sm">Shading</span>
