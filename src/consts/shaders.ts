@@ -145,6 +145,14 @@ export const APP_UNIFORMS: ShaderProgramUniforms = {
     type: '1i',
     value: 2,
   },
+  uOrbitTrap: {
+    type: '1i',
+    value: 0,
+  },
+  uTrapScale: {
+    type: '1f',
+    value: 10,
+  },
   uSubBass: {
     type: '1f',
     value: 0,

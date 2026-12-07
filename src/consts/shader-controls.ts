@@ -98,6 +98,13 @@ export const FRACTAL_CONTROLS: ShaderControl[] = [
     min: 1,
     step: 0.01,
   },
+  {
+    uniformName: 'uTrapScale',
+    label: 'Trap Scale',
+    max: 50,
+    min: 1,
+    step: 0.1,
+  },
 ]
 
 export const SCENE_CONTROLS: ShaderControl[] = [

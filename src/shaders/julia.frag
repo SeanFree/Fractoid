@@ -27,6 +27,8 @@ uniform vec3 uBaseColor;
 uniform int uFractalType;
 uniform int uPower;
 uniform int uSmoothShading;
+uniform int uOrbitTrap;
+uniform float uTrapScale;
 uniform float uTime;
 
 varying vec2 vPos;
@@ -100,9 +102,16 @@ vec2 iterate(vec2 z, vec2 previous, vec2 c) {
   return power + c;
 }
 
-float fractal(vec2 c, vec2 z) {
+// Distance to the axes, which traps orbits into cross-shaped filaments
+float trapDistance(vec2 z) {
+  return min(abs(z.x), abs(z.y));
+}
+
+// x: iteration count, y: closest distance the orbit came to the trap
+vec2 fractal(vec2 c, vec2 z) {
   float j, zz;
   float bailout = getBailout();
+  float trap = 1e20;
   vec2 previous = vec2(0.);
 
   for (int i = 0; i < 256; i++) {
@@ -111,13 +120,15 @@ float fractal(vec2 c, vec2 z) {
 
     if (zz > bailout) break;
 
+    trap = min(trap, trapDistance(z));
+
     vec2 next = iterate(z, previous, c);
 
     previous = z;
     z = next;
   }
 
-  return getIterations(j, zz);
+  return vec2(getIterations(j, zz), trap);
 }
 
 float getHue() {
@@ -149,7 +160,8 @@ void main() {
 
   vec2 c = uCRotated;
 
-  float f = fractal(c, z);
+  vec2 result = fractal(c, z);
+  float f = result.x;
 
   float h = fract(getHue() + (f * uHueRange * uHueMultiplier));
   float s = getSaturation();
@@ -163,7 +175,9 @@ void main() {
     clamp(sin(f * .016), 0., 1.)
   );
 
-  float n = sin(f * uGlowIntensity * .0192);
+  float n = uOrbitTrap == 1
+    ? exp(-result.y * uTrapScale) * uGlowIntensity
+    : sin(f * uGlowIntensity * .0192);
   float baseLuma = dot(uBaseColor, vec3(.2126, .7152, .0722));
 
   // Glow lightens a dark base and darkens a light one

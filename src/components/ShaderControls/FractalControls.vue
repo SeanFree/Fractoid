@@ -24,6 +24,11 @@ const timeUpdateC = computed({
   get: () => !!shaders.getUniform('uTimeUpdateC'),
   set: (value: boolean) => shaders.setUniform('uTimeUpdateC', +value),
 })
+
+const orbitTrap = computed({
+  get: () => !!shaders.getUniform('uOrbitTrap'),
+  set: (value: boolean) => shaders.setUniform('uOrbitTrap', +value),
+})
 </script>
 
 <template>
@@ -51,6 +56,8 @@ const timeUpdateC = computed({
         v-model="timeUpdateC"
         label="Time Update C"
       />
+
+      <UiSwitch id="orbit-trap" v-model="orbitTrap" label="Orbit Trap" />
 
       <ShaderInput
         v-for="control in shaders.controls.fractal"
