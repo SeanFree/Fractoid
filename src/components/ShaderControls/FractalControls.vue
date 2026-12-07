@@ -55,7 +55,7 @@ const orbitTrap = computed({
         id="time-update-c"
         v-model="timeUpdateC"
         color="secondary"
-        label="Time Update C"
+        label="Time update C"
         label-position="after"
       />
 
@@ -63,7 +63,7 @@ const orbitTrap = computed({
         id="orbit-trap"
         v-model="orbitTrap"
         color="secondary"
-        label="Orbit Trap"
+        label="Orbit trap"
         label-position="after"
       />
 
