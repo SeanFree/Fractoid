@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { useAudioStore } from '@/stores/audio'
 import { hhmmss } from '@/utils/strings.ts'
-import UiSlider from '../ui/slider/UiSlider.vue'
+import UiSlider from '@/components/ui/slider/UiSlider.vue'
 
 const audio = useAudioStore()
 

@@ -3,8 +3,8 @@ import { computed, ref } from 'vue'
 import { useAudioStore } from '@/stores/audio'
 import { VOLUME_TYPES } from '@/consts'
 import { CEIL } from '@/utils'
-import UiButton from '../ui/button/UiButton.vue'
-import UiSlider from '../ui/slider/UiSlider.vue'
+import UiButton from '@/components/ui/button/UiButton.vue'
+import UiSlider from '@/components/ui/slider/UiSlider.vue'
 
 const audio = useAudioStore()
 
