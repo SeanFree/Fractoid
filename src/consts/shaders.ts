@@ -129,10 +129,6 @@ export const APP_UNIFORMS: ShaderProgramUniforms = {
     type: '1f',
     value: 0.61,
   },
-  uGlow: {
-    type: '1i',
-    value: 1,
-  },
   uGlowIntensity: {
     type: '1f',
     value: 0.391,
@@ -152,33 +148,5 @@ export const APP_UNIFORMS: ShaderProgramUniforms = {
   uTrapScale: {
     type: '1f',
     value: 10,
-  },
-  uSubBass: {
-    type: '1f',
-    value: 0,
-  },
-  uBass: {
-    type: '1f',
-    value: 0,
-  },
-  uLowMid: {
-    type: '1f',
-    value: 0,
-  },
-  uMid: {
-    type: '1f',
-    value: 0,
-  },
-  uHighMid: {
-    type: '1f',
-    value: 0,
-  },
-  uPresence: {
-    type: '1f',
-    value: 0,
-  },
-  uBrilliance: {
-    type: '1f',
-    value: 0,
   },
 }
