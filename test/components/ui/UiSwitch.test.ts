@@ -13,7 +13,7 @@ describe('UiSwitch', () => {
   const setup = (props: { modelValue?: boolean } = {}) => {
     wrapper = mount(UiSwitch, {
       attachTo: document.body,
-      props: { id: 'hue', label: 'Time Update Hue', ...props },
+      props: { id: 'hue', label: 'Time update hue', ...props },
     })
   }
 
@@ -27,7 +27,7 @@ describe('UiSwitch', () => {
 
       const labels = Array.from(getSwitch().element.labels)
 
-      expect(labels.map((el) => el.textContent)).toEqual(['Time Update Hue'])
+      expect(labels.map((el) => el.textContent)).toEqual(['Time update hue'])
     })
   })
 
