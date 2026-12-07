@@ -1,6 +1,8 @@
 export const {
   ceil: CEIL,
   cos: COS,
+  exp: EXP,
+  hypot: HYPOT,
   min: MIN,
   max: MAX,
   random: RANDOM,

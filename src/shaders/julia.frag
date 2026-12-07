@@ -5,6 +5,7 @@ uniform vec2 uResolution;
 
 uniform vec2 uSceneRotation;
 uniform vec2 uPan;
+uniform float uViewZoom;
 uniform vec2 uCRotated;
 uniform float uZMax;
 
@@ -139,7 +140,7 @@ float getLightness() {
 
 void main() {
   vec2 aspect = uResolution.xy / uResolution.y;
-  vec2 z = vPos * aspect * -vZoom;
+  vec2 z = vPos * aspect * -vZoom / uViewZoom;
 
   z = vec2(
     z.x * uSceneRotation.x - z.y * uSceneRotation.y,

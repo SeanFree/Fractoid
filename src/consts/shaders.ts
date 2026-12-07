@@ -9,6 +9,12 @@ export const SHADER_CONFIG_DEFAULT: ShaderProgramConfig = {
   width: 500,
 }
 
+export const VIEW_ZOOM_MIN = 0.5
+
+export const VIEW_ZOOM_MAX = 1000
+
+export const WHEEL_ZOOM_SPEED = 0.002
+
 export const UNIFORMS_DEFAULT: ShaderProgramUniforms = {
   uResolution: {
     type: '2fv',
@@ -66,6 +72,10 @@ export const APP_UNIFORMS: ShaderProgramUniforms = {
   uPan: {
     type: '2fv',
     value: [0, 0],
+  },
+  uViewZoom: {
+    type: '1f',
+    value: 1,
   },
   uZMax: {
     type: '1f',
