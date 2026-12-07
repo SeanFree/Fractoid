@@ -29,6 +29,12 @@ const orbitTrap = computed({
   get: () => !!shaders.getUniform('uOrbitTrap'),
   set: (value: boolean) => shaders.setUniform('uOrbitTrap', +value),
 })
+
+const controls = computed(() =>
+  shaders.controls.fractal.filter(
+    ({ uniformName }) => orbitTrap.value || uniformName !== 'uTrapWidth'
+  )
+)
 </script>
 
 <template>
@@ -67,23 +73,7 @@ const orbitTrap = computed({
         label-position="after"
       />
 
-      <ShaderInput
-        v-if="orbitTrap"
-        :control="{
-          uniformName: 'uTrapScale',
-          label: 'Trap Scale',
-          max: 50,
-          min: 1,
-          range: 50,
-          step: 0.1,
-        }"
-      />
-
-      <ShaderInput
-        v-for="control in shaders.controls.fractal"
-        :key="control.label"
-        :control
-      />
+      <ShaderInput v-for="control in controls" :key="control.label" :control />
     </div>
   </UiCollapsible>
 </template>

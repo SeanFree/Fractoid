@@ -137,16 +137,16 @@ export const APP_UNIFORMS: ShaderProgramUniforms = {
     type: '3fv',
     value: [0, 0, 0],
   },
-  uSmoothShading: {
+  uShadingType: {
     type: '1i',
-    value: 2,
+    value: 1,
   },
   uOrbitTrap: {
     type: '1i',
     value: 0,
   },
-  uTrapScale: {
+  uTrapWidth: {
     type: '1f',
-    value: 10,
+    value: 0.03,
   },
 }

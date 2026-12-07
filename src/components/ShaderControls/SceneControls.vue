@@ -23,8 +23,8 @@ const rotateScene = computed({
 })
 
 const shading = computed({
-  get: () => shaders.getUniform('uSmoothShading') as number,
-  set: (value: number) => shaders.setUniform('uSmoothShading', value),
+  get: () => shaders.getUniform('uShadingType') as number,
+  set: (value: number) => shaders.setUniform('uShadingType', value),
 })
 </script>
 

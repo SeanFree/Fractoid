@@ -26,9 +26,9 @@ uniform vec3 uBaseColor;
 
 uniform int uFractalType;
 uniform int uPower;
-uniform int uSmoothShading;
+uniform int uShadingType;
 uniform int uOrbitTrap;
-uniform float uTrapScale;
+uniform float uTrapWidth;
 uniform float uTime;
 
 varying vec2 vPos;
@@ -55,17 +55,17 @@ const float SMOOTH_BAILOUT = 65536.;
 const float SMOOTH_OFFSET = 6.;
 
 float getBailout() {
-  return uSmoothShading == 1 ? SMOOTH_BAILOUT : uZMax;
+  return uShadingType == 1 ? SMOOTH_BAILOUT : uZMax;
 }
 
 float getIterations(float j, float zz) {
-  if (uSmoothShading == 0) return j;
+  if (uShadingType == 0) return j;
 
   // Never escaped, so there's nothing to shade
   if (zz <= getBailout()) return 0.;
 
   // Bubbles: curves the value within each band
-  if (uSmoothShading == 2) {
+  if (uShadingType == 2) {
     return j - log2(log2(max(zz, 1.0001))) + 4.;
   }
 
@@ -120,7 +120,8 @@ vec2 fractal(vec2 c, vec2 z) {
 
     if (zz > bailout) break;
 
-    trap = min(trap, trapDistance(z));
+    // The starting point is the pixel itself, which would draw the axes
+    if (i > 0) trap = min(trap, trapDistance(z));
 
     vec2 next = iterate(z, previous, c);
 
@@ -175,9 +176,13 @@ void main() {
     clamp(sin(f * .016), 0., 1.)
   );
 
-  float n = uOrbitTrap == 1
-    ? exp(-result.y * uTrapScale) * uGlowIntensity
-    : sin(f * uGlowIntensity * .0192);
+  float n = sin(f * uGlowIntensity * .0192);
+
+  // Trap filaments only show where they're brighter than the band glow
+  if (uOrbitTrap == 1) {
+    n = max(n, exp(-result.y / uTrapWidth) * uGlowIntensity);
+  }
+
   float baseLuma = dot(uBaseColor, vec3(.2126, .7152, .0722));
 
   // Glow lightens a dark base and darkens a light one

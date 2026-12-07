@@ -59,6 +59,13 @@ export const COLOR_CONTROLS: ShaderControl[] = [
 
 export const FRACTAL_CONTROLS: ShaderControl[] = [
   {
+    uniformName: 'uTrapWidth',
+    label: 'Trap Width',
+    max: 0.5,
+    min: 0.01,
+    step: 0.001,
+  },
+  {
     uniformName: 'uPower',
     label: 'Power',
     min: 2,
