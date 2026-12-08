@@ -1,5 +1,4 @@
 <script lang="ts" setup>
-import { useShadersStore } from '@/stores/shaders.ts'
 import UiButton from './ui/button/UiButton.vue'
 import UiPopover from './ui/popover/UiPopover.vue'
 import UiTooltip from './ui/tooltip/UiTooltip.vue'
@@ -10,8 +9,6 @@ import FractalControls from './ShaderControls/FractalControls.vue'
 const { reference } = defineProps<{
   reference?: HTMLElement | null
 }>()
-
-const shaders = useShadersStore()
 
 const restoreDefaults = () => {}
 </script>
@@ -58,7 +55,6 @@ const restoreDefaults = () => {}
         <UiButton
           aria-label="Restore default visualizer settings"
           color="primary"
-          :disabled="shaders.hasDefaultSettings"
           variant="ghost"
           start-icon="reset"
           rounded
