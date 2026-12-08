@@ -12,16 +12,21 @@ const { control } = defineProps<{
 
 const shaders = useShadersStore()
 
-const shading = computed({
+const value = computed({
   get: () => shaders.getUniform(control.uniformName) as number,
   set: (value: number) => {
     shaders.setUniform(control.uniformName, value)
 
     if (control.optionUniforms) {
       for (const uniformName in control.optionUniforms[value]) {
+        const optionUniformValue =
+          control.optionUniforms[value][uniformName as AppUniformName]
+
         shaders.setUniform(
           uniformName as AppUniformName,
-          control.optionUniforms[value][uniformName as AppUniformName]
+          Array.isArray(optionUniformValue)
+            ? [...optionUniformValue]
+            : optionUniformValue
         )
       }
     }
@@ -33,7 +38,7 @@ const shading = computed({
   <label>
     <span class="mb-1 block text-sm">{{ control.label }}</span>
     <UiSelect
-      v-model="shading"
+      v-model="value"
       :aria-label="control.label"
       class="w-full"
       :options="control.options"
