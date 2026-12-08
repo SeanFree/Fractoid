@@ -26,4 +26,7 @@ export const norm2 = (
 
 export const rand = (n: number) => RANDOM() * n
 
+export const randIn = (min: number, max: number): number =>
+  rand(max - min) + min
+
 export const nearestMultiple = (n: number, d: number): number => n - (n % d)

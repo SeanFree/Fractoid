@@ -19,8 +19,6 @@ const value = computed({
 })
 </script>
 
-<script setup lang="ts"></script>
-
 <template>
   <UiSwitch
     v-model="value"

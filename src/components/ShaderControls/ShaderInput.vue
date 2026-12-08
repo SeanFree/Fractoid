@@ -16,17 +16,15 @@ const id = computed(
 </script>
 
 <template>
-  <div class="flex flex-col gap-2">
-    <ShaderSwitchInput v-if="control.type === 'switch'" :id :control />
+  <ShaderSwitchInput v-if="control.type === 'switch'" :id :control />
 
-    <ShaderSelectInput v-if="control.type === 'select'" :id :control />
+  <ShaderSelectInput v-else-if="control.type === 'select'" :id :control />
 
-    <template v-else-if="control.type === 'slider'">
-      <label :for="id">
-        {{ control.label }}
-      </label>
+  <div v-else-if="control.type === 'slider'" class="flex flex-col gap-1 grow">
+    <label :for="id">
+      {{ control.label }}
+    </label>
 
-      <ShaderSliderInput :id :control />
-    </template>
+    <ShaderSliderInput :id :control />
   </div>
 </template>

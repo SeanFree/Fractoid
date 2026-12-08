@@ -49,6 +49,7 @@ const shaders = useShadersStore()
           variant="ghost"
           start-icon="randomize"
           rounded
+          @click="shaders.randomizeAllControls()"
         />
       </UiTooltip>
 

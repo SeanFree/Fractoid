@@ -12,10 +12,12 @@ import type {
   ShaderProgramUniforms,
 } from '@/types'
 import {
+  AUDIO_CHANNEL_OPTIONS,
   COLOR_CONTROLS,
   FRACTAL_CONTROLS,
   SCENE_CONTROLS,
 } from '@/consts/shader-controls'
+import { FLOOR, nearestMultiple, rand, randIn, ROUND } from '@/utils'
 
 type GetChannelValue = (id: AudioChannelID) => number
 
@@ -165,6 +167,42 @@ export const useShadersStore = defineStore('shaders', () => {
     }
   }
 
+  const randomizeControl = (control: ShaderControl) => {
+    switch (control.type) {
+      case 'select':
+        setControlValue(
+          control,
+          control.options[FLOOR(rand(control.options.length))]!.value
+        )
+        break
+      case 'slider':
+        if (!control.disableAttach) {
+          const channelId =
+            AUDIO_CHANNEL_OPTIONS[FLOOR(rand(AUDIO_CHANNEL_OPTIONS.length))]!
+              .value
+
+          setControlChannel(control, channelId ?? undefined)
+        }
+
+        if (control.channel === undefined) {
+          setControlValue(
+            control,
+            nearestMultiple(randIn(control.min, control.max), control.step)
+          )
+        }
+        break
+      case 'switch':
+        setControlValue(control, ROUND(rand(1)))
+        break
+    }
+  }
+
+  const randomizeAllControls = () => {
+    for (const control of Object.values(controls).flat()) {
+      randomizeControl(control)
+    }
+  }
+
   const destroy = () => {
     program.value?.destroy()
     program.value = undefined
@@ -178,6 +216,8 @@ export const useShadersStore = defineStore('shaders', () => {
     resetControl,
     resetAllControls,
     updateControls,
+    randomizeControl,
+    randomizeAllControls,
     hasDefaultUniform,
     create,
     destroy,

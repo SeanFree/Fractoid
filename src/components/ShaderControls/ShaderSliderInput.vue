@@ -29,8 +29,6 @@ const channel = computed({
 })
 </script>
 
-<script setup lang="ts"></script>
-
 <template>
   <UiSlider
     :id
