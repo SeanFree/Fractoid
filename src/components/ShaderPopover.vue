@@ -1,7 +1,8 @@
 <script lang="ts" setup>
-import UiButton from './ui/button/UiButton.vue'
-import UiPopover from './ui/popover/UiPopover.vue'
-import UiTooltip from './ui/tooltip/UiTooltip.vue'
+import { useShadersStore } from '@/stores/shaders.ts'
+import UiButton from '@/components/ui/button/UiButton.vue'
+import UiPopover from '@/components/ui/popover/UiPopover.vue'
+import UiTooltip from '@/components/ui/tooltip/UiTooltip.vue'
 import SceneControls from './ShaderControls/SceneControls.vue'
 import ColorControls from './ShaderControls/ColorControls.vue'
 import FractalControls from './ShaderControls/FractalControls.vue'
@@ -10,7 +11,7 @@ const { reference } = defineProps<{
   reference?: HTMLElement | null
 }>()
 
-const restoreDefaults = () => {}
+const shaders = useShadersStore()
 </script>
 
 <template>
@@ -58,7 +59,7 @@ const restoreDefaults = () => {}
           variant="ghost"
           start-icon="reset"
           rounded
-          @click="restoreDefaults"
+          @click="shaders.resetAllControls()"
         />
       </UiTooltip>
     </div>

@@ -1,4 +1,4 @@
-import { computed, reactive, shallowRef, toRaw } from 'vue'
+import { reactive, shallowRef, toRaw } from 'vue'
 import { defineStore } from 'pinia'
 import { APP_UNIFORMS, RENDER_HOOK_TYPES } from '@/consts'
 import { ShaderProgram } from '@/shaders'
@@ -19,6 +19,14 @@ import {
 
 type GetChannelValue = (id: AudioChannelID) => number
 
+const DEFAULT_CONTROLS = {
+  scene: SCENE_CONTROLS,
+  color: COLOR_CONTROLS,
+  fractal: FRACTAL_CONTROLS,
+}
+
+const ALL_CONTROLS = Object.values(DEFAULT_CONTROLS).flat()
+
 export const useShadersStore = defineStore('shaders', () => {
   const program = shallowRef<ShaderProgram>()
 
@@ -26,11 +34,7 @@ export const useShadersStore = defineStore('shaders', () => {
     structuredClone(APP_UNIFORMS)
   )
 
-  const controls = reactive({
-    scene: SCENE_CONTROLS,
-    color: COLOR_CONTROLS,
-    fractal: FRACTAL_CONTROLS,
-  })
+  const controls = reactive(structuredClone(DEFAULT_CONTROLS))
 
   const allControls = Object.values(toRaw(controls)).flat()
 
@@ -119,24 +123,45 @@ export const useShadersStore = defineStore('shaders', () => {
     else return false
   }
 
-  const hasDefaultSettings = computed(() => {
-    // let hasDefaults = true
-    // for (const name in uniforms) {
-    //   if (!hasDefaultUniform(name)) {
-    //     console.log('false', name)
-    //     hasDefaults = false
-    //     break
-    //   }
-    // }
-    // return hasDefaults
-    return true
-  })
-
   const resetUniform = (name: AppUniformName) => {
     const uniform = APP_UNIFORMS[name]
 
     if (uniform) {
       setUniform(name, structuredClone(uniform.value))
+    }
+  }
+
+  const resetControl = (control: ShaderControl) => {
+    const uniformDefaults = APP_UNIFORMS[control.uniformName]
+    const controlDefaults = ALL_CONTROLS.find(
+      ({ label }) => label === control.label
+    )
+
+    let defaultValue: number = uniformDefaults.value as number
+
+    if (control.type === 'slider') {
+      if (control.index !== undefined) {
+        defaultValue = (uniformDefaults.value as number[])[control.index]!
+      }
+
+      setControlChannel(
+        control,
+        (controlDefaults as ShaderControlSlider)?.channel
+      )
+    }
+
+    if (control.type === 'select' && control.optionUniforms) {
+      for (const name in control.optionUniforms[defaultValue]) {
+        resetUniform(name as AppUniformName)
+      }
+    }
+
+    setControlValue(control, defaultValue)
+  }
+
+  const resetAllControls = () => {
+    for (const control of Object.values(controls).flat()) {
+      resetControl(control)
     }
   }
 
@@ -150,8 +175,9 @@ export const useShadersStore = defineStore('shaders', () => {
     getControlValue,
     setControlValue,
     setControlChannel,
+    resetControl,
+    resetAllControls,
     updateControls,
-    hasDefaultSettings,
     hasDefaultUniform,
     create,
     destroy,
