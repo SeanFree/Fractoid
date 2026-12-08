@@ -1,6 +1,6 @@
 ---
 name: fractoid-code-style
-description: The house code style for the Fractoid repo (Vue 3 + TypeScript + Pinia + Reka UI + Tailwind + WebGL audio visualizer). Use this whenever writing, editing, refactoring or reviewing any code in this project — new functions, classes, Vue components, Pinia stores, constants, types, workers or Vitest tests — even for a one-line change, and even if the user doesn't mention style. Covers whitespace and blank-line rhythm, arrow functions vs methods, naming (files, classes, constants, booleans, handlers), types vs interfaces, imports and barrels, Vue SFC layout, UI components and Tailwind styling, store shape, test layout, commit messages and branch names.
+description: The house code style for the Fractoid repo (Vue 3 + TypeScript + Pinia + Reka UI + Tailwind + WebGL audio visualizer). Use this whenever writing, editing, refactoring or reviewing any code in this project — new functions, classes, Vue components, Pinia stores, constants, types, workers, GLSL shaders or Vitest tests — even for a one-line change, and even if the user doesn't mention style. Covers whitespace and blank-line rhythm, arrow functions vs methods, naming (files, classes, constants, booleans, handlers), types vs interfaces, imports and barrels, Vue SFC layout, UI components and Tailwind styling, shaders and uniforms, store shape, test layout, commit messages and branch names.
 ---
 
 # Fractoid code style
@@ -14,6 +14,7 @@ Don't fight these, and don't hand-format to them. Write the code and let `pnpm f
 - No semicolons, single quotes, 2-space indent, no tabs
 - `printWidth` 80, trailing commas `es5` (objects/arrays yes, function params no)
 - LF line endings, final newline, no trailing whitespace
+- `.vert` and `.frag` files aren't covered by Prettier. The editor formats them on save with the WebGL GLSL Editor extension (`raczzalan.webgl-glsl-editor`).
 
 One consequence of no semicolons: a line starting with `[` or `(` needs a leading `;`, as in `;[a[i], b[j]] = [b[j], a[i]]` in `src/utils/index.ts`.
 
@@ -77,7 +78,7 @@ shuffle() {
 | Event handlers in components          | `handle<Thing>` or `on<Thing><Event>`                                                                          | `handleClose`, `onWheel`, `onSliderChange`                                     |
 | Unsubscribe functions                 | returned by `on(...)`, stored as `off` or in `unsubscribeHandlers`                                             | `const off = controller.value!.on(...)`                                        |
 | Private backing fields                | `_` prefix only when a public getter/setter of the same name exists                                            | `_shuffleTracks` behind `get shuffleTracks()`                                  |
-| Shader uniforms                       | `u` + PascalCase                                                                                               | `uResolution`, `uRotateScene`, `uCTime`                                        |
+| Shader uniforms                       | `u` + PascalCase                                                                                               | `uResolution`, `uRotateScene`, `uShadingType`                                  |
 | Pinia stores                          | `use<Name>Store`, store id is the lowercase name                                                               | `useAudioStore = defineStore('audio', ...)`                                    |
 | Styles                                | `<name>Styles` in `<name>.styles.ts`, variant type `<Name>VariantProps`                                        | `buttonStyles`, `ButtonVariantProps`                                           |
 
@@ -97,11 +98,13 @@ Names are spelled out (`frequencyBinCount`, `smoothingTimeConstant`). The except
 - Shared types live in `src/types/<domain>.ts` and are re-exported from `src/types/index.ts`. Types used by only one module can stay next to it (`RepeatType` in `AudioController.ts`).
 - Long unions break one member per line with a leading `|`. Prettier does this.
 - Fixed-length tuples use tuple types: `[number, number]`.
+- When a const object's keys are needed as a type, check it with `satisfies` instead of annotating it. An annotation widens the keys to `string`; `satisfies` keeps them, so `keyof typeof APP_UNIFORMS` is the union of uniform names (`AppUniformName`).
+- Variants of one thing are a discriminated union on a `type` field, with shared fields in a base interface: `ShaderControl = ShaderControlSlider | ShaderControlSelect | ShaderControlSwitch`, each extending `ShaderControlBase`. Narrow on `type` instead of casting.
 - `tsconfig` has `noUncheckedIndexedAccess` on. The code uses `!` where a value is known to exist (`this.filters[frequency]!`, `controller.value!`) and `?.` / `??` where it might not. Follow that split rather than adding runtime checks for things that can't be missing.
 
 ## Imports and modules
 
-- Import through the `@/` alias and the folder barrels: `import { AudioAnalyser } from '@/audio'`, `import { FLOOR } from '@/utils'`. Files inside the same folder import each other by relative path (`import type { AudioTrack } from './AudioTrack'`), which also avoids circular imports through their own barrel.
+- Import through the `@/` alias and the folder barrels: `import { AudioAnalyser } from '@/audio'`, `import { FLOOR } from '@/utils'`. Relative paths only go down: files import from their own folder or a subfolder with `./` (`import type { AudioTrack } from './AudioTrack'`), which also avoids circular imports through their own barrel. Anything that would need `../` goes through `@/` instead (`import UiButton from '@/components/ui/button/UiButton.vue'`).
 - Every folder under `src/` with several modules has an `index.ts` made of `export * from './x'` lines. Add new modules to it.
 - Types are imported in their own top-level `import type` statement, never with an inline `type` specifier. When a module provides both values and types, import it twice:
 
@@ -164,7 +167,7 @@ Event-emitting classes extend `EventEmitter<Events>` from `@/utils`. Their `on()
   ```
 - Two-way values use `defineModel`. Slots are typed with `defineSlots` and Vue's `Slot` type: `default?: Slot`.
 - Components are imported explicitly and used in **PascalCase** (`<UiButton>`, `<PlaylistItem>`). Attributes and events are **kebab-case** (`start-icon`, `@update:model-value`). Use the same-name shorthand where it applies (`:id`, `:track`).
-- Components import each other by relative path, and stores, utils, consts and types through `@/`.
+- Components import components in their own folder or below with `./`, and everything else (other component folders, stores, utils, consts, types) through `@/`.
 - Attribute order in templates is loose. `@event` handlers come last.
 - Leave a blank line between sibling elements that are blocks in their own right (sections, buttons, list items).
 - Stores are named after their domain, without `Store`: `const audio = useAudioStore()`, `const shaders = useShadersStore()`.
@@ -202,6 +205,15 @@ Generic components live in `src/components/ui/<name>/` as `Ui<Name>.vue` with a 
 - Elements that mount and unmount animate with the keyframe utilities in `animations.css`, because Reka waits for animations and not transitions. Elements that stay in the DOM use transitions. Both respect reduced motion (`motion-safe:` or `motion-reduce:`).
 - Set font size and line height separately (`text-lg leading-6`), not with the `text-lg/6` shorthand.
 
+## Shaders and uniforms
+
+- **A uniform is a shader variable.** Only something declared and used in a `.vert` or `.frag` file is a uniform. Only uniforms go in `APP_UNIFORMS`, `ShaderProgram['uniforms']` and the shader control consts. A value that only the main thread uses is a plain const or store state, even if it feeds a uniform.
+- **The shaders own the fractal maths.** The main thread keeps view state in screen units (`uPan`, `uViewZoom`) and turns input into those units. All mapping into fractal space (aspect, zoom, pan, rotation) happens in the shader and is never mirrored in JS.
+- **Per-frame code only reads.** Render hooks and anything they call (`beforeRender`, `updateControls`) read values that are fixed per instance (`range`, `min`) and never recompute them. Compute those once where the instance is built.
+- Shader controls are declared in `src/consts/shader-controls.ts` as `ShaderControl` entries (`slider`, `select` or `switch`), and `ShaderInput.vue` renders each one by its `type`. Don't hand-build a one-off control in a component.
+- GLSL constants are SCREAMING_SNAKE (`SMOOTH_BAILOUT`, `PHOENIX_FACTOR`), with a short comment when the value needs a reason.
+- Hot reload doesn't rebuild the `ShaderProgram`, and the store keeps its controls. After changing a shader, a uniform or a control list, check it with a full page reload.
+
 ## Pinia stores
 
 Stores use the setup-function form: `defineStore('name', () => { ... })`. Inside:
@@ -209,6 +221,8 @@ Stores use the setup-function form: `defineStore('name', () => { ... })`. Inside
 - Each piece of state is a `ref` directly followed by its `set`/`toggle` function, as one group, with a blank line between groups.
 - Single-line setters use an arrow body with an assignment in parentheses: `const setLoading = (value: boolean) => (loading.value = value)`.
 - Wrapping the underlying controller goes through `controller.value?.method()` and returns its result.
+- State built from consts takes a copy (`reactive(structuredClone(APP_UNIFORMS))`), so the const keeps holding the defaults that reset reads.
+- A `toRaw` copy of reactive state is fine for reads that don't need tracking (`allControls` in `updateControls`). Any write the UI shows goes through the reactive object, or the view won't update.
 - The return object lists everything the store exposes, one per line.
 
 ## Comments
@@ -223,6 +237,7 @@ The code is mostly uncommented. Names and small functions carry the meaning. Add
 - A local `setup(...)` arrow function builds the object under test and assigns to `let` variables declared at the top of the `describe`.
 - Use `expect(x)` with one argument. oxlint's `valid-expect` rejects a second message argument; parametrise with `it.each` instead.
 - Import `describe`, `it`, `expect`, `vi` from `'vitest'`, never from `node:test`.
+- When the code under test logs an expected error, silence and check it: `vi.spyOn(console, 'error').mockImplementation(() => {})`, assert it with `toHaveBeenCalledWith(...)`, then `mockRestore()`. Test output stays clean, and a missing log fails the test.
 - Component tests live in `test/components/ui/`. They're black-box: mount the component and check what a user could see or do, not classes or colours. Their imports are `vue` and Vue Test Utils, then `vitest`, then `@/`.
 
 ## Commit messages
@@ -239,5 +254,7 @@ Conventional Commits, lowercase, imperative, no trailing period, with an optiona
 - Don't rename existing branches that predate this convention.
 
 ## Before you finish
+
+When you move, rename or remove anything (a uniform, a control, a field, an export), follow it through every writer, reader, definition, type and import, including the GLSL. Nothing should be left set but never read, declared but unused, or living in a layer it no longer belongs to.
 
 Format what you touched with Prettier. `pnpm format` only covers `src/`, so for files elsewhere (such as `test/`) run `pnpm exec prettier --write <files>`. Then run `pnpm type-check` and `pnpm lint`, which runs oxlint and then ESLint, both with `--fix`. Read your diff once against the blank-line, naming and import-order rules above. Those are the parts no tool checks.
