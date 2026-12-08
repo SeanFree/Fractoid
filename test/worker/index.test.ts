@@ -1,5 +1,5 @@
 // @vitest-environment node
-import { describe, expect, it } from 'vitest'
+import { describe, expect, it, vi } from 'vitest'
 import app from '../../worker'
 import { createBucket, createMp3, executionCtx, sameOrigin } from './fixtures'
 
@@ -100,10 +100,18 @@ describe('worker', () => {
         ['audio/a.mp3']
       )
 
+      const error = vi.spyOn(console, 'error').mockImplementation(() => {})
+
       const response = await request('/api/tracks')
       const { tracks } = (await response.json()) as TrackListResponse
 
       expect(tracks.map(({ fileUrl }) => fileUrl)).toEqual(['/api/audio/b'])
+      expect(error).toHaveBeenCalledWith(
+        'Could not read tags for audio/a.mp3',
+        expect.any(Error)
+      )
+
+      error.mockRestore()
     })
   })
 

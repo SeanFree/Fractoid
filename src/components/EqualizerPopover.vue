@@ -25,6 +25,7 @@ const { reference } = defineProps<{
       <UiTooltip content="Equalizer" side="top">
         <UiButton
           aria-label="Equalizer"
+          class="aria-expanded:text-primary-strong"
           color="primary"
           variant="ghost"
           start-icon="equalizer"

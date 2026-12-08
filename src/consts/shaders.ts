@@ -9,20 +9,11 @@ export const SHADER_CONFIG_DEFAULT: ShaderProgramConfig = {
   width: 500,
 }
 
-export const UNIFORMS_DEFAULT: ShaderProgramUniforms = {
-  uResolution: {
-    type: '2fv',
-    value: [SHADER_CONFIG_DEFAULT.width, SHADER_CONFIG_DEFAULT.height],
-  },
-  uTime: {
-    type: '1f',
-    value: 0,
-  },
-  uTranslate: {
-    type: '2fv',
-    value: [0, 0],
-  },
-}
+export const VIEW_ZOOM_MIN = 0.5
+
+export const VIEW_ZOOM_MAX = 1000
+
+export const WHEEL_ZOOM_SPEED = 0.002
 
 export const RENDER_HOOK_TYPES = {
   afterRender: 'afterRender',
@@ -34,42 +25,34 @@ export const SHADER_PROGRAM_EVENTS = {
   destroy: 'destroy',
 }
 
-export const APP_UNIFORMS: ShaderProgramUniforms = {
+export const APP_UNIFORMS = {
+  uResolution: {
+    type: '2fv',
+    value: [SHADER_CONFIG_DEFAULT.width, SHADER_CONFIG_DEFAULT.height],
+  },
+  uTime: {
+    type: '1f',
+    value: 0,
+  },
   uRotateScene: {
     type: '1i',
     value: 1,
-  },
-  uRotateC: {
-    type: '1i',
-    value: 1,
-  },
-  uTimeUpdateC: {
-    type: '1i',
-    value: 0,
   },
   uC: {
     type: '2fv',
     value: [-0.302, 0.672],
   },
-  uCTime: {
-    type: '1f',
-    value: 0,
-  },
-  uCRotateRange: {
+  uCRotation: {
     type: '1f',
     value: 0.756,
   },
-  uCRotateBase: {
+  uPan: {
+    type: '2fv',
+    value: [0, 0],
+  },
+  uViewZoom: {
     type: '1f',
     value: 1,
-  },
-  uCRotated: {
-    type: '2fv',
-    value: [-0.302, 0.672],
-  },
-  uSceneRotation: {
-    type: '2fv',
-    value: [1, 0],
   },
   uZMax: {
     type: '1f',
@@ -83,15 +66,11 @@ export const APP_UNIFORMS: ShaderProgramUniforms = {
     type: '1i',
     value: 3,
   },
-  uScaleEnabled: {
-    type: '1i',
-    value: 1,
-  },
-  uScaleBase: {
+  uZoom: {
     type: '1f',
     value: 0.38,
   },
-  uScaleRange: {
+  uZoomRange: {
     type: '1f',
     value: 0.62,
   },
@@ -127,10 +106,6 @@ export const APP_UNIFORMS: ShaderProgramUniforms = {
     type: '1f',
     value: 0.61,
   },
-  uGlow: {
-    type: '1i',
-    value: 1,
-  },
   uGlowIntensity: {
     type: '1f',
     value: 0.391,
@@ -139,36 +114,16 @@ export const APP_UNIFORMS: ShaderProgramUniforms = {
     type: '3fv',
     value: [0, 0, 0],
   },
-  uSmoothShading: {
+  uShadingType: {
     type: '1i',
-    value: 2,
+    value: 1,
   },
-  uSubBass: {
-    type: '1f',
+  uOrbitTrap: {
+    type: '1i',
     value: 0,
   },
-  uBass: {
+  uTrapWidth: {
     type: '1f',
-    value: 0,
+    value: 0.03,
   },
-  uLowMid: {
-    type: '1f',
-    value: 0,
-  },
-  uMid: {
-    type: '1f',
-    value: 0,
-  },
-  uHighMid: {
-    type: '1f',
-    value: 0,
-  },
-  uPresence: {
-    type: '1f',
-    value: 0,
-  },
-  uBrilliance: {
-    type: '1f',
-    value: 0,
-  },
-}
+} satisfies ShaderProgramUniforms

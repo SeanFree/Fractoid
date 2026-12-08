@@ -1,5 +1,5 @@
 <script lang="ts" setup>
-import { onMounted, useTemplateRef } from 'vue'
+import { onMounted, ref, useTemplateRef } from 'vue'
 import { useAudioStore } from '@/stores/audio'
 import VolumeControl from './AudioControls/VolumeControl.vue'
 import PlaybackControl from './AudioControls/PlaybackControl.vue'
@@ -10,10 +10,15 @@ import SeekControl from './AudioControls/SeekControl.vue'
 import EqualizerPopover from './EqualizerPopover.vue'
 import PlaylistPopover from './PlaylistPopover.vue'
 import ShaderPopover from './ShaderPopover.vue'
+import UiButton from './ui/button/UiButton.vue'
+import UiTooltip from './ui/tooltip/UiTooltip.vue'
+import PerformanceStats from './PerformanceStats.vue'
 
 const audio = useAudioStore()
 
 const parent = useTemplateRef<HTMLElement>('parent')
+
+const showStats = ref(false)
 
 onMounted(() => {
   navigator.mediaSession.setActionHandler('play', () => {
@@ -47,6 +52,17 @@ onMounted(() => {
       <PlaylistPopover :reference="parent" />
       <ShaderPopover :reference="parent" />
       <EqualizerPopover :reference="parent" />
+      <UiTooltip content="Performance" side="top">
+        <UiButton
+          :aria-label="`${showStats ? 'Hide' : 'Show'} stats`"
+          :class="{ 'text-primary-strong': showStats }"
+          data-keep-popovers
+          start-icon="performance"
+          rounded
+          variant="ghost"
+          @click="showStats = !showStats"
+        />
+      </UiTooltip>
     </div>
 
     <div
@@ -61,6 +77,11 @@ onMounted(() => {
 
     <VolumeControl
       class="p-2 md:p-4 row-start-3 md:col-3 md:row-2 lg:row-[1/3] justify-self-end"
+    />
+
+    <PerformanceStats
+      v-if="showStats"
+      class="absolute bottom-full right-2 mb-2"
     />
   </section>
 </template>

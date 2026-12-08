@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { useAudioStore } from '@/stores/audio'
-import UiButton from '../ui/button/UiButton.vue'
+import UiButton from '@/components/ui/button/UiButton.vue'
 
 const audio = useAudioStore()
 </script>

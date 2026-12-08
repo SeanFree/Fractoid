@@ -1,5 +1,5 @@
-import type { APP_UNIFORMS } from '@/consts/shaders'
-import type { AudioChannelID, ValueOf } from '@/types'
+import type { APP_UNIFORMS } from '@/consts'
+import type { AudioChannelID, UiSelectOption, ValueOf } from '@/types'
 
 export interface ShaderProgramConfig {
   animate: boolean
@@ -64,13 +64,40 @@ export interface ShaderProgramParams {
 
 export type AppUniformName = keyof typeof APP_UNIFORMS
 
-export interface ShaderControl {
+export type ShaderControlType = 'slider' | 'select' | 'switch'
+
+export interface ShaderControlBase {
+  type: ShaderControlType
+  uniformName: AppUniformName
   label: string
+}
+
+export interface ShaderControlSlider extends ShaderControlBase {
+  type: 'slider'
   min: number
   max: number
   step: number
+  range: number
+  index?: number
   origin?: number
   channel?: AudioChannelID
   disableAttach?: boolean
-  uniformName: string
 }
+
+export interface ShaderControlSelect extends ShaderControlBase {
+  type: 'select'
+  options: UiSelectOption<number>[]
+  optionUniforms?: Record<
+    number,
+    Partial<Record<AppUniformName, ValueOf<ShaderProgramUniformType>>>
+  >
+}
+
+export interface ShaderControlSwitch extends ShaderControlBase {
+  type: 'switch'
+}
+
+export type ShaderControl =
+  | ShaderControlSlider
+  | ShaderControlSelect
+  | ShaderControlSwitch

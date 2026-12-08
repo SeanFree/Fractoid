@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { useAudioStore } from '@/stores/audio'
 import { hhmmss } from '@/utils/strings.ts'
-import UiSlider from '../ui/slider/UiSlider.vue'
+import UiSlider from '@/components/ui/slider/UiSlider.vue'
 
 const audio = useAudioStore()
 
@@ -25,6 +25,6 @@ const onTimeSelect = (value: number | undefined) =>
   >
     <template #minLabel>{{ hhmmss(audio.currentTime) }}</template>
     <template #maxLabel="{ value }">{{ hhmmss(value) }}</template>
-    <template #thumbLabel="{ value }">{{ hhmmss(value ?? 0) }}</template>
+    <template #thumbLabel="{ value }">{{ hhmmss(value) }}</template>
   </UiSlider>
 </template>

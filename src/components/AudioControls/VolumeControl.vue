@@ -3,8 +3,8 @@ import { computed, ref } from 'vue'
 import { useAudioStore } from '@/stores/audio'
 import { VOLUME_TYPES } from '@/consts'
 import { CEIL } from '@/utils'
-import UiButton from '../ui/button/UiButton.vue'
-import UiSlider from '../ui/slider/UiSlider.vue'
+import UiButton from '@/components/ui/button/UiButton.vue'
+import UiSlider from '@/components/ui/slider/UiSlider.vue'
 
 const audio = useAudioStore()
 
@@ -35,6 +35,7 @@ const volumeIcon = computed(
   <div class="flex items-center gap-2">
     <UiButton
       :aria-label="audio.volume === 0 ? 'Unmute' : 'Mute'"
+      :class="{ 'text-primary-strong': audio.volume > 0 }"
       data-keep-popovers
       variant="ghost"
       rounded

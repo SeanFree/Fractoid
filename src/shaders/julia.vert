@@ -1,23 +1,23 @@
 precision highp float;
 precision mediump int;
 
-uniform float uScaleBase;
-uniform float uScaleRange;
+uniform float uZoom;
+uniform float uZoomRange;
 
 attribute vec3 aPosition;
 
 varying vec2 vPos;
-varying float vScale;
+varying float vZoom;
 
 float norm(float n, float min, float max) {
   return (n - min) / (max - min);
 }
 
-float getScale() {
-  return 1.5 - (uScaleBase + norm(uScaleRange, uScaleBase, 2.));
+float getZoom() {
+  return 1.5 - (uZoom + norm(uZoomRange, uZoom, 2.));
 }
 
 void main() {
-  vScale = getScale();
+  vZoom = getZoom();
   vPos = (gl_Position = vec4(aPosition, 1.)).xy;
 }

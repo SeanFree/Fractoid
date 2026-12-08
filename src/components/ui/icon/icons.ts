@@ -1,4 +1,5 @@
 import PhArrowCounterClockwise from '~icons/ph/arrow-counter-clockwise'
+import PhArrowsInCardinal from '~icons/ph/arrows-in-cardinal'
 import PhArrowSquareOut from '~icons/ph/arrow-square-out'
 import PhCaretDown from '~icons/ph/caret-down'
 import PhCaretLeft from '~icons/ph/caret-left'
@@ -10,7 +11,6 @@ import PhCircleNotch from '~icons/ph/circle-notch'
 import PhCopy from '~icons/ph/copy'
 import PhCornersIn from '~icons/ph/corners-in'
 import PhCornersOut from '~icons/ph/corners-out'
-import PhDiceFive from '~icons/ph/dice-five'
 import PhDotsThreeVertical from '~icons/ph/dots-three-vertical'
 import PhEqualizer from '~icons/ph/equalizer'
 import PhEye from '~icons/ph/eye'
@@ -43,7 +43,9 @@ import PhSpeakerHigh from '~icons/ph/speaker-high'
 import PhSpeakerLow from '~icons/ph/speaker-low'
 import PhSpeakerNone from '~icons/ph/speaker-none'
 import PhSpeakerX from '~icons/ph/speaker-x'
+import PhSpeedometer from '~icons/ph/speedometer'
 import PhSun from '~icons/ph/sun'
+import PhSwap from '~icons/ph/swap'
 import PhTrash from '~icons/ph/trash'
 import PhTrayArrowDown from '~icons/ph/tray-arrow-down'
 import PhUploadSimple from '~icons/ph/upload-simple'
@@ -87,9 +89,11 @@ export const icons = {
   missingArtwork: PhImageBroken,
   more: PhDotsThreeVertical,
   pause: PhPauseFill,
+  performance: PhSpeedometer,
   play: PhPlayFill,
   playlist: PhPlaylist,
-  randomize: PhDiceFive,
+  randomize: PhSwap,
+  recenter: PhArrowsInCardinal,
   repeat: PhRepeat,
   repeatOne: PhRepeatOnce,
   reset: PhArrowCounterClockwise,

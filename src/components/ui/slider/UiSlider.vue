@@ -42,7 +42,7 @@ const {
 defineSlots<{
   minLabel?: Slot<{ value: number }>
   maxLabel?: Slot<{ value: number }>
-  thumbLabel?: Slot<{ value: number | undefined }>
+  thumbLabel?: Slot<{ value: number }>
 }>()
 
 const styles = computed(() =>
@@ -127,7 +127,7 @@ const onWheel = (event: WheelEvent) => {
         :class="styles.thumb()"
       >
         <span :class="styles.labelThumb()" v-if="showThumbLabel">
-          <slot name="thumbLabel" :value="model">{{ value ?? min }}</slot>
+          <slot name="thumbLabel" :value>{{ value }}</slot>
         </span>
       </SliderThumb>
     </SliderRoot>

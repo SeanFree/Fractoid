@@ -1,29 +1,10 @@
 <script lang="ts" setup>
-import { computed } from 'vue'
 import { useShadersStore } from '@/stores/shaders'
-import { FRACTAL_TYPE_C, FRACTAL_TYPE_OPTIONS } from '@/consts/shader-controls'
 import ShaderInput from './ShaderInput.vue'
-import UiCollapsible from '../ui/collapsible/UiCollapsible.vue'
-import UiSelect from '../ui/select/UiSelect.vue'
-import UiSwitch from '../ui/switch/UiSwitch.vue'
-import UiIcon from '../ui/icon/UiIcon.vue'
+import UiCollapsible from '@/components/ui/collapsible/UiCollapsible.vue'
+import UiIcon from '@/components/ui/icon/UiIcon.vue'
 
 const shaders = useShadersStore()
-
-const fractalType = computed({
-  get: () => shaders.getUniform('uFractalType') as number,
-  set: (value: number) => {
-    const [x, y] = FRACTAL_TYPE_C[value]!
-
-    shaders.setUniform('uFractalType', value)
-    shaders.setUniform('uC', [x, y])
-  },
-})
-
-const timeUpdateC = computed({
-  get: () => !!shaders.getUniform('uTimeUpdateC'),
-  set: (value: boolean) => shaders.setUniform('uTimeUpdateC', +value),
-})
 </script>
 
 <template>
@@ -36,22 +17,6 @@ const timeUpdateC = computed({
     </template>
 
     <div class="flex flex-col gap-6 p-2">
-      <label>
-        <span class="mb-1 block text-sm">Type</span>
-        <UiSelect
-          v-model="fractalType"
-          aria-label="Fractal type"
-          class="w-full"
-          :options="FRACTAL_TYPE_OPTIONS"
-        />
-      </label>
-
-      <UiSwitch
-        id="time-update-c"
-        v-model="timeUpdateC"
-        label="Time Update C"
-      />
-
       <ShaderInput
         v-for="control in shaders.controls.fractal"
         :key="control.label"

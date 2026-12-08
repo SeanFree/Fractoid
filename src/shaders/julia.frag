@@ -3,8 +3,11 @@ precision mediump int;
 
 uniform vec2 uResolution;
 
-uniform vec2 uSceneRotation;
-uniform vec2 uCRotated;
+uniform vec2 uC;
+uniform float uCRotation;
+uniform int uRotateScene;
+uniform vec2 uPan;
+uniform float uViewZoom;
 uniform float uZMax;
 
 uniform int uTimeUpdateHue;
@@ -22,22 +25,15 @@ uniform float uGlowIntensity;
 
 uniform vec3 uBaseColor;
 
-uniform int uScaleEnabled;
-
 uniform int uFractalType;
 uniform int uPower;
-uniform int uSmoothShading;
+uniform int uShadingType;
+uniform int uOrbitTrap;
+uniform float uTrapWidth;
 uniform float uTime;
-uniform float uSubBass;
-uniform float uBass;
-uniform float uLowMid;
-uniform float uMid;
-uniform float uHighMid;
-uniform float uPresence;
-uniform float uBrilliance;
 
 varying vec2 vPos;
-varying float vScale;
+varying float vZoom;
 
 vec3 hsl2rgb(float h, float s, float l) { // credit anastadunbar @ shadertoy: https://www.shadertoy.com/view/XljGzV
   vec3 rgb = clamp(abs(mod(h * 6. + vec3(0.0, 4., 2.), 6.) - 3.) - 1., 0., 1.);
@@ -45,6 +41,11 @@ vec3 hsl2rgb(float h, float s, float l) { // credit anastadunbar @ shadertoy: ht
   return l + s * (rgb - .5) * (1. - abs(2. * l - 1.));
 }
 
+vec2 rot(vec2 v, float a) {
+  return vec2(v.x * cos(a) - v.y * sin(a), v.x * sin(a) + v.y * cos(a));
+}
+
+const float PI = 3.14159265359;
 const int BURNING_SHIP = 1;
 const int TRICORN = 2;
 const int CELTIC = 3;
@@ -60,17 +61,19 @@ const float SMOOTH_BAILOUT = 65536.;
 const float SMOOTH_OFFSET = 6.;
 
 float getBailout() {
-  return uSmoothShading == 1 ? SMOOTH_BAILOUT : uZMax;
+  return uShadingType == 1 ? SMOOTH_BAILOUT : uZMax;
 }
 
 float getIterations(float j, float zz) {
-  if (uSmoothShading == 0) return j;
+  if(uShadingType == 0)
+    return j;
 
   // Never escaped, so there's nothing to shade
-  if (zz <= getBailout()) return 0.;
+  if(zz <= getBailout())
+    return 0.;
 
   // Bubbles: curves the value within each band
-  if (uSmoothShading == 2) {
+  if(uShadingType == 2) {
     return j - log2(log2(max(zz, 1.0001))) + 4.;
   }
 
@@ -88,35 +91,54 @@ vec2 complexMultiply(vec2 a, vec2 b) {
 vec2 complexPower(vec2 z) {
   vec2 squared = complexMultiply(z, z);
 
-  if (uPower == 2) return squared;
-  if (uPower == 3) return complexMultiply(squared, z);
+  if(uPower == 2)
+    return squared;
+  if(uPower == 3)
+    return complexMultiply(squared, z);
 
   return complexMultiply(squared, squared);
 }
 
 vec2 iterate(vec2 z, vec2 previous, vec2 c) {
-  if (uFractalType == BURNING_SHIP) return complexPower(abs(z)) + c;
-  if (uFractalType == TRICORN) return complexPower(vec2(z.x, -z.y)) + c;
+  if(uFractalType == BURNING_SHIP)
+    return complexPower(abs(z)) + c;
+  if(uFractalType == TRICORN)
+    return complexPower(vec2(z.x, -z.y)) + c;
 
   vec2 power = complexPower(z);
 
-  if (uFractalType == CELTIC) return vec2(abs(power.x), power.y) + c;
-  if (uFractalType == PHOENIX) return power + c + PHOENIX_FACTOR * previous;
-  if (uFractalType == LAMBDA) return complexMultiply(c, z - power);
+  if(uFractalType == CELTIC)
+    return vec2(abs(power.x), power.y) + c;
+  if(uFractalType == PHOENIX)
+    return power + c + PHOENIX_FACTOR * previous;
+  if(uFractalType == LAMBDA)
+    return complexMultiply(c, z - power);
 
   return power + c;
 }
 
-float fractal(vec2 c, vec2 z) {
+// Distance to the axes, which traps orbits into cross-shaped filaments
+float trapDistance(vec2 z) {
+  return min(abs(z.x), abs(z.y));
+}
+
+// x: iteration count, y: closest distance the orbit came to the trap
+vec2 fractal(vec2 c, vec2 z) {
   float j, zz;
   float bailout = getBailout();
+  float trap = 1e20;
   vec2 previous = vec2(0.);
 
-  for (int i = 0; i < 256; i++) {
+  for(int i = 0; i < 256; i++) {
     j = float(i);
     zz = dot(z, z);
 
-    if (zz > bailout) break;
+    if(zz > bailout)
+      break;
+
+    // The starting point is the pixel itself, which would draw the axes
+    if(i > 0)
+      trap = min(trap, trapDistance(z));
 
     vec2 next = iterate(z, previous, c);
 
@@ -124,13 +146,13 @@ float fractal(vec2 c, vec2 z) {
     z = next;
   }
 
-  return getIterations(j, zz);
+  return vec2(getIterations(j, zz), trap);
 }
 
 float getHue() {
   float hue = uHueBase * uHueRange;
 
-  if (uTimeUpdateHue == 1) {
+  if(uTimeUpdateHue == 1) {
     hue += uTime * .000213;
   }
 
@@ -147,20 +169,16 @@ float getLightness() {
 
 void main() {
   vec2 aspect = uResolution.xy / uResolution.y;
-  vec2 z = vPos * aspect;
+  vec2 z = (vPos * aspect + uPan) / uViewZoom * -vZoom;
 
-  if (uScaleEnabled == 1) {
-    z *= -vScale;
+  if(uRotateScene == 1) {
+    z = rot(z, uTime * 0.00025);
   }
 
-  z = vec2(
-    z.x * uSceneRotation.x - z.y * uSceneRotation.y,
-    z.x * uSceneRotation.y + z.y * uSceneRotation.x
-  );
+  vec2 c = rot(uC, sin(uCRotation * 0.025) * PI * 2.);
 
-  vec2 c = uCRotated;
-
-  float f = fractal(c, z);
+  vec2 result = fractal(c, z);
+  float f = result.x;
 
   float h = fract(getHue() + (f * uHueRange * uHueMultiplier));
   float s = getSaturation();
@@ -168,17 +186,19 @@ void main() {
 
   vec3 color = hsl2rgb(h, s, l);
 
-  color = mix(
-    uBaseColor,
-    color,
-    clamp(sin(f * .016), 0., 1.)
-  );
+  color = mix(uBaseColor, color, clamp(sin(f * .016), 0., 1.));
 
   float n = sin(f * uGlowIntensity * .0192);
+
+  // Trap filaments only show where they're brighter than the band glow
+  if(uOrbitTrap == 1) {
+    n = max(n, exp(-result.y / uTrapWidth) * uGlowIntensity);
+  }
+
   float baseLuma = dot(uBaseColor, vec3(.2126, .7152, .0722));
 
   // Glow lightens a dark base and darkens a light one
-  if (baseLuma < .5) {
+  if(baseLuma < .5) {
     color += hsl2rgb(h, s, n);
   } else {
     color *= hsl2rgb(h, s, 1. - max(n, 0.));
