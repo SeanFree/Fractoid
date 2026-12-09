@@ -2,7 +2,11 @@
   "recommendations": [
     "Vue.volar",
     "Vue.vscode-typescript-vue-plugin",
+    "oxc.oxc-vscode",
+    "dbaeumer.vscode-eslint",
+    "esbenp.prettier-vscode",
     "bradlc.vscode-tailwindcss",
-    "raczzalan.webgl-glsl-editor"
+    "raczzalan.webgl-glsl-editor",
+    "vitest.explorer"
   ]
 }
