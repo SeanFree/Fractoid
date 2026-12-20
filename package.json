@@ -10,12 +10,13 @@
     "preview": "vite preview",
     "test:unit": "vitest --environment jsdom",
     "build-only": "vite build",
-    "type-check": "vue-tsc --build",
+    "type-check": "cf workers types && vue-tsc --build",
     "lint": "run-s lint:*",
     "lint:oxlint": "oxlint . --fix",
     "lint:eslint": "eslint . --fix",
     "format": "prettier --write --experimental-cli src/ worker/",
-    "worker:types": "wrangler types worker/configuration.d.ts"
+    "worker:types": "cf workers types",
+    "deploy": "pnpm build && cf deploy --prebuilt"
   },
   "dependencies": {
     "@fontsource-variable/lexend": "^5.3.0",
@@ -31,7 +32,7 @@
     "vue": "^3.5.46"
   },
   "devDependencies": {
-    "@cloudflare/vite-plugin": "^1.70.2",
+    "@cloudflare/vite-plugin": "^2.2.0",
     "@iconify-json/ph": "^1.2.2",
     "@tsconfig/node24": "^24.0.6",
     "@types/jsdom": "^28.0.3",
@@ -42,6 +43,7 @@
     "@vue/eslint-config-typescript": "^14.9.0",
     "@vue/test-utils": "^2.6.0",
     "@vue/tsconfig": "^0.9.1",
+    "cf": "^1.2.0",
     "eslint": "^10.16.0",
     "eslint-config-prettier": "^10.1.9",
     "eslint-plugin-oxlint": "~1.50.0",

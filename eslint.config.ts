@@ -18,7 +18,7 @@ export default defineConfigWithVueTs(
     '**/dist/**',
     '**/dist-ssr/**',
     '**/coverage/**',
-    './worker/configuration.d.ts',
+    '**/.cloudflare/**',
   ]),
 
   ...pluginVue.configs['flat/essential'],

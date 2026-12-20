@@ -36,3 +36,8 @@ coverage
 
 # claude skill evals
 .claude/**/evals/
+
+.dev.vars*
+!.dev.vars.example
+!.env.example
+.cloudflare/
