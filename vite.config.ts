@@ -1,28 +1,23 @@
-import { fileURLToPath, URL } from 'node:url'
-
-import { defineConfig } from 'vite'
-import vue from '@vitejs/plugin-vue'
-import vueDevTools from 'vite-plugin-vue-devtools'
 import { cloudflare } from '@cloudflare/vite-plugin'
-import icons from 'unplugin-icons/vite'
-import { FileSystemIconLoader } from 'unplugin-icons/loaders'
 import tailwindcss from '@tailwindcss/vite'
+import vue from '@vitejs/plugin-vue'
+import { fileURLToPath, URL } from 'node:url'
+import { FileSystemIconLoader } from 'unplugin-icons/loaders'
+import icons from 'unplugin-icons/vite'
+import { defineConfig } from 'vite'
+import vueDevTools from 'vite-plugin-vue-devtools'
 
 // https://vitejs.dev/config/
 export default defineConfig({
-  server: {
-    port: 8080,
-    strictPort: true,
-  },
   plugins: [
     vue(),
     tailwindcss(),
     icons({
       compiler: 'vue3',
-      scale: 1,
       customCollections: {
         app: FileSystemIconLoader('./src/assets/icons'),
       },
+      scale: 1,
     }),
     vueDevTools(),
     !process.env.VITEST && cloudflare(),
@@ -31,5 +26,9 @@ export default defineConfig({
     alias: {
       '@': fileURLToPath(new URL('./src', import.meta.url)),
     },
+  },
+  server: {
+    port: 8080,
+    strictPort: true,
   },
 })

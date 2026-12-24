@@ -1,17 +1,18 @@
 <script lang="ts" setup>
 import { TooltipProvider } from 'reka-ui'
 import { computed, onMounted, useTemplateRef } from 'vue'
+
+import AppControls from '@/components/AppControls.vue'
+import AppInfoModal from '@/components/AppInfoModal.vue'
+import FileDropOverlay from '@/components/FileDropOverlay.vue'
+import ShaderBackdrop from '@/components/ShaderBackdrop.vue'
+import ThemeSelector from '@/components/ThemeSelector.vue'
+import UiButton from '@/components/ui/button/UiButton.vue'
+import UiTooltip from '@/components/ui/tooltip/UiTooltip.vue'
+import { TRACK_LIST_URL } from '@/consts/audio.ts'
 import { useAudioStore } from '@/stores/audio.ts'
 import { useShadersStore } from '@/stores/shaders.ts'
 import { getUniqueId } from '@/utils'
-import { TRACK_LIST_URL } from '@/consts/audio.ts'
-import ThemeSelector from '@/components/ThemeSelector.vue'
-import AppControls from '@/components/AppControls.vue'
-import ShaderBackdrop from '@/components/ShaderBackdrop.vue'
-import AppInfoModal from '@/components/AppInfoModal.vue'
-import FileDropOverlay from '@/components/FileDropOverlay.vue'
-import UiButton from '@/components/ui/button/UiButton.vue'
-import UiTooltip from '@/components/ui/tooltip/UiTooltip.vue'
 
 const audioId = `audio-${getUniqueId()}`
 const audioEl = useTemplateRef<HTMLAudioElement>('audioEl')
@@ -20,7 +21,7 @@ const shaders = useShadersStore()
 
 const hasDefaultZoomAndPan = computed(
   () =>
-    shaders.hasDefaultUniform('uViewZoom') && shaders.hasDefaultUniform('uPan')
+    shaders.hasDefaultUniform('uViewZoom') && shaders.hasDefaultUniform('uPan'),
 )
 
 const resetZoomAndPan = () => {
@@ -35,17 +36,18 @@ onMounted(async () => {
 </script>
 
 <template>
-  <audio ref="audioEl" :id="audioId" />
+  <audio :id="audioId" ref="audioEl" />
 
   <TooltipProvider :delay-duration="100" ignore-non-keyboard-focus>
     <header
-      class="fixed top-0 left-0 z-50 flex items-baseline justify-between w-screen p-4"
+      class="fixed top-0 left-0 z-50 flex w-screen items-baseline
+        justify-between p-4"
     >
       <h1 class="sr-only">Fractoid</h1>
 
       <AppInfoModal />
 
-      <div class="flex flex-col gap-2 items-end">
+      <div class="flex flex-col items-end gap-2">
         <ThemeSelector />
 
         <UiTooltip
@@ -55,8 +57,8 @@ onMounted(async () => {
         >
           <UiButton
             aria-label="Reset zoom and pan"
-            start-icon="recenter"
             rounded
+            start-icon="recenter"
             variant="ghost"
             @click="resetZoomAndPan"
           />

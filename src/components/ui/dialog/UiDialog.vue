@@ -1,5 +1,6 @@
 <script setup lang="ts">
-import { computed } from 'vue'
+import type { Slot } from 'vue'
+
 import {
   DialogClose,
   DialogContent,
@@ -10,28 +11,28 @@ import {
   DialogTitle,
   DialogTrigger,
 } from 'reka-ui'
+import { computed } from 'vue'
+
+import UiButton from '../button/UiButton.vue'
 import { dialogStyles } from './dialog.styles'
 
-import type { Slot } from 'vue'
-import UiButton from '../button/UiButton.vue'
-
 const { glass, persistent } = defineProps<{
-  title?: string
   description?: string
   glass?: boolean
   persistent?: boolean
+  title?: string
 }>()
 
 defineSlots<{
   default?: Slot
-  trigger?: Slot
-  title?: Slot
   footer?: Slot
+  title?: Slot
+  trigger?: Slot
 }>()
 
 defineEmits<{
-  openAutoFocus: [event: Event]
   closeAutoFocus: [event: Event]
+  openAutoFocus: [event: Event]
 }>()
 
 const open = defineModel<boolean>('open', { default: false })
@@ -53,9 +54,9 @@ const preventIfPersistent = (e: Event) => {
       <DialogContent
         as="div"
         :class="styles.content()"
-        @open-auto-focus="$emit('openAutoFocus', $event)"
         @close-auto-focus="$emit('closeAutoFocus', $event)"
         @escape-key-down="preventIfPersistent"
+        @open-auto-focus="$emit('openAutoFocus', $event)"
         @pointer-down-outside="preventIfPersistent"
       >
         <div :class="styles.header()">
@@ -66,10 +67,10 @@ const preventIfPersistent = (e: Event) => {
           <DialogClose v-if="!persistent" as-child>
             <UiButton
               color="primary"
-              variant="ghost"
-              start-icon="close"
-              size="sm"
               rounded
+              size="sm"
+              start-icon="close"
+              variant="ghost"
             />
           </DialogClose>
         </div>

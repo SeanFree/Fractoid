@@ -1,16 +1,17 @@
-import { getTrackKey } from './tracks'
-
 import type { Context } from 'hono'
+
 import type { AppEnv } from './types'
 
+import { getTrackKey } from './tracks'
+
 interface RangeFields {
-  offset?: number
   length?: number
+  offset?: number
   suffix?: number
 }
 
 const getContentRange = (range: R2Range, size: number): string => {
-  const { offset, length, suffix } = range as RangeFields
+  const { length, offset, suffix } = range as RangeFields
   const start = offset ?? (suffix !== undefined ? size - suffix : 0)
   const end = start + (length ?? suffix ?? size - start) - 1
 
@@ -24,8 +25,8 @@ export const handleAudio = async (c: Context<AppEnv>): Promise<Response> => {
 
   const requestHeaders = c.req.raw.headers
   const object = await c.env.FRACTOID.get(key, {
-    range: requestHeaders,
     onlyIf: requestHeaders,
+    range: requestHeaders,
   })
 
   if (!object) return c.notFound()
@@ -41,13 +42,13 @@ export const handleAudio = async (c: Context<AppEnv>): Promise<Response> => {
   if (!('body' in object)) {
     const status = requestHeaders.has('If-None-Match') ? 304 : 412
 
-    return new Response(null, { status, headers })
+    return new Response(null, { headers, status })
   }
 
   if (object.range && requestHeaders.has('Range')) {
     headers.set('content-range', getContentRange(object.range, object.size))
 
-    return new Response(object.body, { status: 206, headers })
+    return new Response(object.body, { headers, status: 206 })
   }
 
   return new Response(object.body, { headers })

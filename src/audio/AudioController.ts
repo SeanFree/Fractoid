@@ -1,19 +1,3 @@
-import {
-  AUDIO_CHANNELS,
-  AUDIO_CONTROLLER_EVENTS,
-  AUDIO_CORE_EVENTS,
-  GRAPHIC_EQ_PRESET_MAP,
-  VOLUME_DEFAULT,
-} from '@/consts'
-import {
-  AudioAnalyser,
-  GraphicEqualizer,
-  AudioTrack,
-  TrackClient,
-  TrackList,
-} from '@/audio'
-import { EventEmitter, noop } from '@/utils'
-
 import type {
   AudioControllerEvent,
   AudioCoreEvent,
@@ -25,6 +9,22 @@ import type {
   TrackMetadata,
 } from '@/types'
 import type { CustomEventHandler } from '@/utils'
+
+import {
+  AudioAnalyser,
+  GraphicEqualizer,
+  AudioTrack,
+  TrackClient,
+  TrackList,
+} from '@/audio'
+import {
+  AUDIO_CHANNELS,
+  AUDIO_CONTROLLER_EVENTS,
+  AUDIO_CORE_EVENTS,
+  GRAPHIC_EQ_PRESET_MAP,
+  VOLUME_DEFAULT,
+} from '@/consts'
+import { EventEmitter, noop } from '@/utils'
 
 export type RepeatType = 'all' | 'one' | 'off'
 
@@ -59,7 +59,7 @@ export class AudioController extends EventEmitter<AudioEvents> {
 
   constructor(
     root?: string | HTMLAudioElement,
-    analyserConfig?: Partial<AnalyserConfig>
+    analyserConfig?: Partial<AnalyserConfig>,
   ) {
     super()
 
@@ -68,7 +68,7 @@ export class AudioController extends EventEmitter<AudioEvents> {
     if (!root) {
       el = document.createElement('audio')
     } else if (typeof root === 'string') {
-      el = document.querySelector(root) as HTMLAudioElement
+      el = document.querySelector(root)
     } else if (typeof root === 'object' && root?.nodeName === 'AUDIO') {
       el = root
     }
@@ -100,13 +100,13 @@ export class AudioController extends EventEmitter<AudioEvents> {
       .connect(this.ctx.destination)
 
     this.audioChannels = {
-      [AUDIO_CHANNELS.SUB_BASS!]: () => this.analyser.subBass,
-      [AUDIO_CHANNELS.BASS!]: () => this.analyser.bass,
-      [AUDIO_CHANNELS.LOW_MID!]: () => this.analyser.lowMid,
-      [AUDIO_CHANNELS.MID!]: () => this.analyser.mid,
-      [AUDIO_CHANNELS.HIGH_MID!]: () => this.analyser.highMid,
-      [AUDIO_CHANNELS.PRESENCE!]: () => this.analyser.presence,
-      [AUDIO_CHANNELS.BRILLIANCE!]: () => this.analyser.brilliance,
+      [AUDIO_CHANNELS.BASS]: () => this.analyser.bass,
+      [AUDIO_CHANNELS.BRILLIANCE]: () => this.analyser.brilliance,
+      [AUDIO_CHANNELS.HIGH_MID]: () => this.analyser.highMid,
+      [AUDIO_CHANNELS.LOW_MID]: () => this.analyser.lowMid,
+      [AUDIO_CHANNELS.MID]: () => this.analyser.mid,
+      [AUDIO_CHANNELS.PRESENCE]: () => this.analyser.presence,
+      [AUDIO_CHANNELS.SUB_BASS]: () => this.analyser.subBass,
     }
 
     this.trackClient = new TrackClient()
@@ -127,7 +127,7 @@ export class AudioController extends EventEmitter<AudioEvents> {
       }),
       this.on('playthroughChange', (event) => {
         this.repeat = (event as CustomEvent<RepeatType>).detail
-      })
+      }),
     )
   }
 
@@ -152,7 +152,7 @@ export class AudioController extends EventEmitter<AudioEvents> {
   set eqPresetName(name: GraphicEqPresetName | string) {
     this._eqPresetName = name
 
-    if ((name as string) in GRAPHIC_EQ_PRESET_MAP) {
+    if (name in GRAPHIC_EQ_PRESET_MAP) {
       this.eqPreset = GRAPHIC_EQ_PRESET_MAP[name as GraphicEqPresetName]
     }
 
@@ -230,7 +230,7 @@ export class AudioController extends EventEmitter<AudioEvents> {
   async addOne(
     item: File | AudioTrackParams,
     autoSave = true,
-    dispatchEvent = true
+    dispatchEvent = true,
   ): Promise<AudioTrack | null> {
     if (dispatchEvent) {
       this.emit(AUDIO_CONTROLLER_EVENTS.loading)
@@ -254,13 +254,13 @@ export class AudioController extends EventEmitter<AudioEvents> {
 
   async addAll(
     items: (File | AudioTrackParams)[],
-    autoplay = true
+    autoplay = true,
   ): Promise<(AudioTrack | null)[]> {
     this.emit(AUDIO_CONTROLLER_EVENTS.loading)
 
     const wasEmpty = this.trackCount === 0
     const tracks = await Promise.all(
-      items.map((item) => this.addOne(item, false, false).catch(() => null))
+      items.map((item) => this.addOne(item, false, false).catch(() => null)),
     )
 
     for (const track of tracks) {
@@ -290,7 +290,7 @@ export class AudioController extends EventEmitter<AudioEvents> {
     this.analyser.update()
   }
 
-  getChannelValue(channelId = AUDIO_CHANNELS.SUB_BASS!): number {
+  getChannelValue(channelId = AUDIO_CHANNELS.SUB_BASS): number {
     return this.audioChannels[channelId]!() / 255
   }
 
@@ -358,7 +358,7 @@ export class AudioController extends EventEmitter<AudioEvents> {
     await this.skip(
       this.trackList.currentIndex > 0
         ? this.trackList.currentIndex - 1
-        : this.trackList.count - 1
+        : this.trackList.count - 1,
     )
   }
 
@@ -367,7 +367,7 @@ export class AudioController extends EventEmitter<AudioEvents> {
       this.trackList.currentIndex < this.trackCount - 1
         ? this.trackList.currentIndex + 1
         : 0,
-      autoplay
+      autoplay,
     )
   }
 

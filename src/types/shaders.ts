@@ -56,10 +56,10 @@ export interface ShaderProgramCreateResult {
 }
 
 export interface ShaderProgramParams {
-  fragSource: string
-  vertSource: string
-  uniforms: ShaderProgramUniforms
   config: Partial<ShaderProgramConfig>
+  fragSource: string
+  uniforms: ShaderProgramUniforms
+  vertSource: string
 }
 
 export type AppUniformName = keyof typeof APP_UNIFORMS
@@ -67,30 +67,30 @@ export type AppUniformName = keyof typeof APP_UNIFORMS
 export type ShaderControlType = 'slider' | 'select' | 'switch'
 
 export interface ShaderControlBase {
+  label: string
   type: ShaderControlType
   uniformName: AppUniformName
-  label: string
 }
 
 export interface ShaderControlSlider extends ShaderControlBase {
-  type: 'slider'
-  min: number
-  max: number
-  step: number
-  range: number
-  index?: number
-  origin?: number
   channel?: AudioChannelID
   disableAttach?: boolean
+  index?: number
+  max: number
+  min: number
+  origin?: number
+  range: number
+  step: number
+  type: 'slider'
 }
 
 export interface ShaderControlSelect extends ShaderControlBase {
-  type: 'select'
   options: UiSelectOption<number>[]
   optionUniforms?: Record<
     number,
     Partial<Record<AppUniformName, ValueOf<ShaderProgramUniformType>>>
   >
+  type: 'select'
 }
 
 export interface ShaderControlSwitch extends ShaderControlBase {

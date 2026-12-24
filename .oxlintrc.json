@@ -13,13 +13,21 @@
     "browser": true
   },
   "categories": {
-    "correctness": "error"
+    "correctness": "error",
+    "suspicious": "warn"
   },
   "rules": {
     "typescript/consistent-type-imports": [
       "error",
       { "fixStyle": "separate-type-imports" }
     ],
-    "import/consistent-type-specifier-style": ["error", "prefer-top-level"]
-  }
+    "import/consistent-type-specifier-style": ["error", "prefer-top-level"],
+    "import/no-unassigned-import": ["warn", { "allow": ["**/*.css"] }]
+  },
+  "overrides": [
+    {
+      "files": ["**/*.worker.ts"],
+      "rules": { "no-new": "off" }
+    }
+  ]
 }

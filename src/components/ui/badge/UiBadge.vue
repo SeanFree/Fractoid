@@ -1,8 +1,9 @@
 <script setup lang="ts">
 import { computed } from 'vue'
-import { badgeStyles } from './badge.styles'
 
 import type { BadgeVariantProps } from './badge.styles'
+
+import { badgeStyles } from './badge.styles'
 
 const { color } = defineProps<{ color?: BadgeVariantProps['color'] }>()
 

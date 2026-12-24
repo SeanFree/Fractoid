@@ -1,9 +1,15 @@
-import { tv } from 'tailwind-variants'
 import type { VariantProps } from 'tailwind-variants'
 
+import { tv } from 'tailwind-variants'
+
 export const switchStyles = tv({
+  defaultVariants: {
+    color: 'primary',
+    labelPosition: 'before',
+  },
   slots: {
     base: 'flex items-center gap-2',
+    label: 'text-sm',
     root: [
       'h-6 w-10',
       'rounded-full border border-neutral',
@@ -18,30 +24,25 @@ export const switchStyles = tv({
       'data-[state=checked]:translate-x-4',
       'transition-[translate] duration-150',
     ],
-    label: 'text-sm',
   },
   variants: {
     color: {
+      error: '[--switch-accent:var(--theme-color-error)]',
+      info: '[--switch-accent:var(--theme-color-info)]',
+      neutral: '[--switch-accent:var(--theme-color-neutral)]',
       primary: '[--switch-accent:var(--theme-color-primary)]',
       secondary: '[--switch-accent:var(--theme-color-secondary)]',
-      neutral: '[--switch-accent:var(--theme-color-neutral)]',
-      error: '[--switch-accent:var(--theme-color-error)]',
-      warning: '[--switch-accent:var(--theme-color-warning)]',
       success: '[--switch-accent:var(--theme-color-success)]',
-      info: '[--switch-accent:var(--theme-color-info)]',
+      warning: '[--switch-accent:var(--theme-color-warning)]',
     },
     labelPosition: {
-      before: {
-        label: 'order-first',
-      },
       after: {
         label: 'order-last',
       },
+      before: {
+        label: 'order-first',
+      },
     },
-  },
-  defaultVariants: {
-    color: 'primary',
-    labelPosition: 'before',
   },
 })
 

@@ -1,8 +1,9 @@
 <script lang="ts" setup>
-import { useShadersStore } from '@/stores/shaders'
-import ShaderInput from './ShaderInput.vue'
 import UiCollapsible from '@/components/ui/collapsible/UiCollapsible.vue'
 import UiIcon from '@/components/ui/icon/UiIcon.vue'
+import { useShadersStore } from '@/stores/shaders'
+
+import ShaderInput from './ShaderInput.vue'
 
 const shaders = useShadersStore()
 </script>
@@ -11,7 +12,7 @@ const shaders = useShadersStore()
   <UiCollapsible title="Fractal Controls">
     <template #title>
       <h3 class="flex items-center gap-2">
-        <UiIcon name="fractal" class="text-primary-strong" />
+        <UiIcon class="text-primary-strong" name="fractal" />
         Fractal Controls
       </h3>
     </template>

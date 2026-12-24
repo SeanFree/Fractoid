@@ -10,13 +10,13 @@ import type {
 } from '@/types'
 
 export const AUDIO_CHANNELS: Record<AudioBand, AudioChannelID> = {
-  SUB_BASS: 0,
   BASS: 1,
+  BRILLIANCE: 6,
+  HIGH_MID: 4,
   LOW_MID: 2,
   MID: 3,
-  HIGH_MID: 4,
   PRESENCE: 5,
-  BRILLIANCE: 6,
+  SUB_BASS: 0,
 }
 
 export const AUDIO_SPECTRUM_RANGE: Record<AudioChannelID, [number, number]> = {
@@ -59,14 +59,14 @@ export const AUDIO_CONTROLLER_EVENTS: Record<
   AudioControllerEvent
 > = {
   eqPresetChange: 'eqPresetChange',
-  loading: 'loading',
   loaded: 'loaded',
-  skip: 'skip',
+  loading: 'loading',
+  playthroughChange: 'playthroughChange',
   shuffle: 'shuffle',
-  unshuffle: 'unshuffle',
+  skip: 'skip',
   trackChange: 'trackChange',
   trackMetaUpdated: 'trackMetaUpdated',
-  playthroughChange: 'playthroughChange',
+  unshuffle: 'unshuffle',
 }
 
 export const PLAYTHROUGH_OPTIONS: PlaythroughType[] = [

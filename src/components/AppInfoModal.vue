@@ -1,13 +1,14 @@
 <script lang="ts" setup>
 import { ref, useTemplateRef } from 'vue'
+
 import { useAudioStore } from '@/stores/audio.ts'
 
 import AppLogo from './AppLogo.vue'
-import UiDialog from './ui/dialog/UiDialog.vue'
-import UiTooltip from './ui/tooltip/UiTooltip.vue'
 import UiBadge from './ui/badge/UiBadge.vue'
 import UiButton from './ui/button/UiButton.vue'
+import UiDialog from './ui/dialog/UiDialog.vue'
 import UiIcon from './ui/icon/UiIcon.vue'
+import UiTooltip from './ui/tooltip/UiTooltip.vue'
 
 defineEmits<{
   acknowledged: []
@@ -57,11 +58,11 @@ const skipFirstFocusReturn = (event: Event) => {
 
 <template>
   <UiDialog
+    v-model:open="open"
     glass
     :persistent="!userAcknowledged"
-    v-model:open="open"
-    @open-auto-focus="focusStartButton"
     @close-auto-focus="skipFirstFocusReturn"
+    @open-auto-focus="focusStartButton"
   >
     <template #trigger>
       <UiTooltip content="App Info">
@@ -69,8 +70,8 @@ const skipFirstFocusReturn = (event: Event) => {
           aria-label="App Info"
           class="p-2!"
           color="primary"
-          variant="ghost"
           rounded
+          variant="ghost"
         >
           <AppLogo class="size-8" />
         </UiButton>
@@ -79,7 +80,7 @@ const skipFirstFocusReturn = (event: Event) => {
 
     <template #title>
       <span
-        class="flex items-center gap-2 text-primary-strong text-5xl md:text-6xl"
+        class="flex items-center gap-2 text-5xl text-primary-strong md:text-6xl"
       >
         <AppLogo class="size-16 md:size-20" />
         Fractoid
@@ -93,9 +94,10 @@ const skipFirstFocusReturn = (event: Event) => {
       </p>
 
       <p
-        class="flex align-center gap-4 border p-4 border-warning bg-warning-soft rounded-md text-warning-stronger text-sm"
+        class="align-center flex gap-4 rounded-md border border-warning
+          bg-warning-soft p-4 text-sm text-warning-stronger"
       >
-        <UiIcon name="warning" class="text-warning-strong" size="lg" />
+        <UiIcon class="text-warning-strong" name="warning" size="lg" />
 
         <span>
           This application may potentially trigger seizures for people with
@@ -106,24 +108,25 @@ const skipFirstFocusReturn = (event: Event) => {
       <section>
         <h3>Built with</h3>
         <p
-          class="flex items-center p-4 gap-2 border border-primary rounded-md flex-wrap"
+          class="flex flex-wrap items-center gap-2 rounded-md border
+            border-primary p-4"
         >
           <UiBadge v-for="item in stack" :key="item">{{ item }}</UiBadge>
         </p>
       </section>
 
-      <p class="flex flex-wrap items-center gap-1 text-sm justify-center">
+      <p class="flex flex-wrap items-center justify-center gap-1 text-sm">
         <span class="whitespace-nowrap">Pre-loaded songs from</span>
         <UiButton
-          href="https://studio.youtube.com/"
-          rel="noopener noreferrer"
           class="whitespace-nowrap"
           color="info"
+          href="https://studio.youtube.com/"
+          rel="noopener noreferrer"
           rounded
-          target="_blank"
-          variant="link"
           size="sm"
           start-icon="externalLink"
+          target="_blank"
+          variant="link"
         >
           YouTube Audio Library
         </UiButton>
@@ -131,17 +134,17 @@ const skipFirstFocusReturn = (event: Event) => {
     </div>
 
     <template #footer>
-      <div class="flex flex-wrap items-center gap-2 justify-between">
+      <div class="flex flex-wrap items-center justify-between gap-2">
         <div class="flex items-center gap-2">
           <UiTooltip content="View on GitHub" side="top">
             <UiButton
               aria-label="View on GitHub"
               href="https://github.com/SeanFree/Fractoid"
-              start-icon="github"
-              variant="ghost"
-              rounded
-              target="_blank"
               rel="noopener noreferrer"
+              rounded
+              start-icon="github"
+              target="_blank"
+              variant="ghost"
             />
           </UiTooltip>
 
@@ -149,11 +152,11 @@ const skipFirstFocusReturn = (event: Event) => {
             <UiButton
               aria-label="Support me on Ko-fi"
               href="https://ko-fi.com/seanfree"
-              start-icon="kofi"
-              variant="ghost"
-              rounded
-              target="_blank"
               rel="noopener noreferrer"
+              rounded
+              start-icon="kofi"
+              target="_blank"
+              variant="ghost"
             />
           </UiTooltip>
         </div>
@@ -161,8 +164,8 @@ const skipFirstFocusReturn = (event: Event) => {
         <UiButton
           ref="startButton"
           :end-icon="userAcknowledged ? undefined : 'play'"
-          variant="outline"
           rounded
+          variant="outline"
           @click="handleClose"
         >
           {{ userAcknowledged ? 'Close' : 'Start' }}

@@ -1,14 +1,15 @@
 <script setup lang="ts">
+import type { Slot } from 'vue'
+
 import {
   CollapsibleContent,
   CollapsibleRoot,
   CollapsibleTrigger,
 } from 'reka-ui'
 import { computed } from 'vue'
-import { collapsibleStyles } from './collapsible.styles'
-import UiIcon from '../icon/UiIcon.vue'
 
-import type { Slot } from 'vue'
+import UiIcon from '../icon/UiIcon.vue'
+import { collapsibleStyles } from './collapsible.styles'
 
 defineProps<{
   title: string
@@ -26,7 +27,7 @@ const styles = computed(() => collapsibleStyles())
   <CollapsibleRoot>
     <CollapsibleTrigger :class="styles.trigger()">
       <slot name="title">{{ title }}</slot>
-      <UiIcon name="caretDown" :class="styles.icon()" />
+      <UiIcon :class="styles.icon()" name="caretDown" />
     </CollapsibleTrigger>
     <CollapsibleContent :class="styles.content()">
       <slot />

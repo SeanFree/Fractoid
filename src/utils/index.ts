@@ -12,7 +12,7 @@ export const swap = <T extends Array<unknown>>(
   a: T,
   i: number,
   b: T,
-  j: number
+  j: number,
 ) => {
   if (!a[i]) throw new Error(`Array A has no entry at index i: ${i}`)
   if (!b[i]) throw new Error(`Array B has no entry at index i: ${i}`)

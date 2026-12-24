@@ -1,6 +1,7 @@
 <script lang="ts" setup>
-import { computed, ref, watch } from 'vue'
 import { useLocalStorage } from '@vueuse/core'
+import { computed, ref, watch } from 'vue'
+
 import UiButton from './ui/button/UiButton.vue'
 import UiIcon from './ui/icon/UiIcon.vue'
 import UiTooltip from './ui/tooltip/UiTooltip.vue'
@@ -42,7 +43,7 @@ watch(
   () => {
     document.documentElement.setAttribute('data-theme', theme.value)
   },
-  { immediate: true }
+  { immediate: true },
 )
 </script>
 
@@ -50,13 +51,13 @@ watch(
   <div class="flex flex-row-reverse items-center gap-3">
     <UiTooltip content="Theme">
       <UiButton
-        variant="ghost"
         :aria-expanded="isOpen"
         aria-label="Theme options"
         data-keep-popovers
-        :start-icon="isOpen ? 'close' : 'color'"
-        size="md"
         rounded
+        size="md"
+        :start-icon="isOpen ? 'close' : 'color'"
+        variant="ghost"
         @click="isOpen = !isOpen"
       />
     </UiTooltip>
@@ -64,17 +65,17 @@ watch(
     <div class="inline-flex items-center gap-3">
       <UiButton
         :aria-label="`Switch to ${isDark ? 'light' : 'dark'} mode`"
-        data-keep-popovers
         class="transition-[translate,opacity] delay-75 duration-100"
         :class="{
           'pointer-events-none translate-x-4 opacity-0': !isOpen,
           'translate-x-0 opacity-100': isOpen,
         }"
-        variant="ghost"
-        :start-icon="isDark ? 'dark' : 'light'"
-        size="md"
+        data-keep-popovers
         rounded
+        size="md"
+        :start-icon="isDark ? 'dark' : 'light'"
         :tabindex="isOpen ? 0 : -1"
+        variant="ghost"
         @click="toggleDarkTheme"
       />
 
@@ -82,16 +83,16 @@ watch(
         <label
           v-for="(name, i) in themes"
           :key="name"
-          data-keep-popovers
           class="flex items-center transition-all"
           :class="{
             'pointer-events-none translate-x-4 opacity-0': !isOpen,
             'translate-x-0 opacity-100': isOpen,
           }"
+          data-keep-popovers
+          :for="`rdo-theme-${name}`"
           :style="{
             transitionDelay: `${25 * themes.length - (i + 1) * 25}ms`,
           }"
-          :for="`rdo-theme-${name}`"
         >
           <span class="sr-only">{{ name }}</span>
 
@@ -99,15 +100,17 @@ watch(
             :id="`rdo-theme-${name}`"
             v-model="themeName"
             class="peer sr-only"
-            type="radio"
             name="theme"
-            :value="name"
             :tabindex="isOpen ? 0 : -1"
+            type="radio"
+            :value="name"
           />
 
           <div
+            class="flex size-full cursor-pointer justify-center overflow-hidden
+              rounded-full p-1 transition-[translate,opacity]
+              peer-checked:*:opacity-100 peer-focus-visible:focus-ring"
             :class="themePreviewClasses[name]"
-            class="flex size-full cursor-pointer justify-center overflow-hidden rounded-full p-1 transition-[translate,opacity] peer-checked:*:opacity-100 peer-focus-visible:focus-ring"
           >
             <UiIcon
               class="text-neutral-stronger opacity-0"

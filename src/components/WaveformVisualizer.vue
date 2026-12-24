@@ -1,8 +1,9 @@
 <script lang="ts" setup>
-import { useAudioStore } from '@/stores/audio'
-import { onBeforeUnmount, onMounted, useTemplateRef } from 'vue'
-import WaveformWorker from '@/workers/WaveformVisualizer.worker?worker'
 import { useMutationObserver, useWebWorker } from '@vueuse/core'
+import { onBeforeUnmount, onMounted, useTemplateRef } from 'vue'
+
+import { useAudioStore } from '@/stores/audio'
+import WaveformWorker from '@/workers/WaveformVisualizer.worker?worker'
 
 const worker = useWebWorker(new WaveformWorker())
 const canvas = useTemplateRef('canvas')
@@ -14,19 +15,19 @@ const postTimeDomainUpdates = () => {
   timeDomainFrame = requestAnimationFrame(postTimeDomainUpdates)
 
   worker.post({
-    type: 'timedomainupdate',
     payload: {
       values: audio.controller?.analyser.timeDomain || new Uint8Array(),
     },
+    type: 'timedomainupdate',
   })
 }
 
 const postColor = () => {
   worker.post({
-    type: 'colorupdate',
     payload: {
       color: getComputedStyle(canvas.value!).color,
     },
+    type: 'colorupdate',
   })
 }
 
@@ -44,14 +45,14 @@ onMounted(() => {
 
   worker.post(
     {
-      type: 'create',
       payload: {
         canvas: offscreenCanvas,
       },
+      type: 'create',
     },
     {
       transfer: [offscreenCanvas],
-    }
+    },
   )
   postColor()
   worker.post({ type: 'start' })

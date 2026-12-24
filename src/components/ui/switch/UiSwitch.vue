@@ -1,16 +1,17 @@
 <script setup lang="ts">
 import { SwitchRoot, SwitchThumb } from 'reka-ui'
-import { switchStyles } from './switch.styles'
-
-import type { SwitchVariantProps } from './switch.styles'
 import { computed } from 'vue'
 
+import type { SwitchVariantProps } from './switch.styles'
+
+import { switchStyles } from './switch.styles'
+
 const { color, labelPosition } = defineProps<{
-  id: string
-  name?: string
   color?: SwitchVariantProps['color']
+  id: string
   label: string
   labelPosition?: SwitchVariantProps['labelPosition']
+  name?: string
 }>()
 
 const checked = defineModel<boolean>({ default: false })
@@ -20,8 +21,8 @@ const styles = computed(() => switchStyles({ color, labelPosition }))
 
 <template>
   <div :class="styles.base()">
-    <label :for="id" :class="styles.label()">{{ label }}</label>
-    <SwitchRoot v-model="checked" :class="styles.root()" :id :name>
+    <label :class="styles.label()" :for="id">{{ label }}</label>
+    <SwitchRoot :id v-model="checked" :class="styles.root()" :name>
       <SwitchThumb :class="styles.thumb()" />
     </SwitchRoot>
   </div>

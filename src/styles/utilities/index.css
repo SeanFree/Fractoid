@@ -11,30 +11,14 @@
   --state-layer-active-opacity: 40%;
 
   @apply relative isolate;
-
-  @apply before:bg-(--state-layer-color)
-    before:rounded-[inherit]
-    before:content-[""]
-    before:block
-    before:inset-0
-    before:opacity-0
-    before:pointer-events-none
-    before:absolute
-    before:transition-opacity
-    before:duration-150
-    before:z-[-1];
-
+  @apply before:pointer-events-none before:absolute before:inset-0 before:z-[-1] before:block before:rounded-[inherit] before:bg-(--state-layer-color) before:opacity-0 before:transition-opacity before:duration-150 before:content-[""];
   @apply hover:before:opacity-(--state-layer-hover-opacity);
-
   @apply data-highlighted:before:opacity-(--state-layer-hover-opacity);
-
   @apply active:before:opacity-(--state-layer-active-opacity);
 }
 
 @utility focus-ring {
-  @apply outline-info-strong
-    outline-2
-    outline-offset-2;
+  @apply outline-2 outline-offset-2 outline-info-strong;
 }
 
 @utility scroll-area {

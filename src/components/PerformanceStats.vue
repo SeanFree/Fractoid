@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import { onBeforeMount, onBeforeUnmount, ref } from 'vue'
+
 import { useShadersStore } from '@/stores/shaders'
 
 const shaders = useShadersStore()
@@ -43,7 +44,7 @@ onBeforeUnmount(() => {
 </script>
 
 <template>
-  <div class="text-primary-strong text-sm pointer-events-none">
+  <div class="pointer-events-none text-sm text-primary-strong">
     {{ fps }} FPS | {{ renderTime.toFixed(2) }} ms
   </div>
 </template>

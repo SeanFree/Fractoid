@@ -1,12 +1,16 @@
 <script setup lang="ts">
-import { computed, ref } from 'vue'
 import type { Slot } from 'vue'
+
 import { SliderRange, SliderRoot, SliderThumb, SliderTrack } from 'reka-ui'
-import { sliderStyles } from './slider.styles'
+import { computed, ref } from 'vue'
 
 import type { UiColor } from '@/types'
-import type { SliderVariantProps } from './slider.styles'
+
 import { clamp, MAX, MIN } from '@/utils'
+
+import type { SliderVariantProps } from './slider.styles'
+
+import { sliderStyles } from './slider.styles'
 
 const {
   allowScroll = false,
@@ -32,21 +36,21 @@ const {
   lazy?: boolean
   max?: number
   min?: number
-  origin?: number
   orientation?: SliderVariantProps['orientation']
+  origin?: number
   showRangeLabels?: boolean
   showThumbLabel?: boolean
   step?: number
 }>()
 
 defineSlots<{
-  minLabel?: Slot<{ value: number }>
   maxLabel?: Slot<{ value: number }>
+  minLabel?: Slot<{ value: number }>
   thumbLabel?: Slot<{ value: number }>
 }>()
 
 const styles = computed(() =>
-  sliderStyles({ color, labelPosition, orientation })
+  sliderStyles({ color, labelPosition, orientation }),
 )
 
 const isDragging = ref(false)
@@ -92,9 +96,9 @@ const onWheel = (event: WheelEvent) => {
   event.preventDefault()
 
   const direction = event.deltaY < 0 ? 1 : -1
-  const value = (model.value ?? 0) + step * direction
+  const delta = (model.value ?? 0) + step * direction
 
-  model.value = clamp(Number(value.toFixed(10)), min, max)
+  model.value = clamp(Number(delta.toFixed(10)), min, max)
 }
 </script>
 
@@ -106,11 +110,11 @@ const onWheel = (event: WheelEvent) => {
       :disabled
       :max
       :min
+      :model-value="[value]"
       :orientation
       :step
-      :model-value="[value]"
-      @pointerdown.capture="isDragging = true"
       @lostpointercapture="onDragEnd"
+      @pointerdown.capture="isDragging = true"
       @update:model-value="onUpdate"
       @wheel="onWheel"
     >
@@ -118,15 +122,15 @@ const onWheel = (event: WheelEvent) => {
         <SliderRange :class="styles.range()" :style="rangeStyle" />
       </SliderTrack>
       <SliderThumb
+        :id
         :aria-label="ariaLabel"
         :aria-labelledby="ariaLabelledby"
         as="button"
-        type="button"
-        :id
-        :disabled
         :class="styles.thumb()"
+        :disabled
+        type="button"
       >
-        <span :class="styles.labelThumb()" v-if="showThumbLabel">
+        <span v-if="showThumbLabel" :class="styles.labelThumb()">
           <slot name="thumbLabel" :value>{{ value }}</slot>
         </span>
       </SliderThumb>

@@ -4,6 +4,7 @@
     opacity: 0;
   }
 }
+
 @utility animate-fade-out-* {
   animation: fade-out calc(--value(integer, --default(150)) * 1ms) ease-in
     forwards;
@@ -15,6 +16,7 @@
     opacity: 0;
   }
 }
+
 @utility animate-fade-in-* {
   animation: fade-in calc(--value(integer, --default(150)) * 1ms) ease-out;
 }
@@ -26,6 +28,7 @@
     scale: 0.9;
   }
 }
+
 @utility animate-fade-scale-in-* {
   animation: fade-scale-in calc(--value(integer, --default(150)) * 1ms) ease-out;
 }
@@ -37,6 +40,7 @@
     scale: 0.9;
   }
 }
+
 @utility animate-fade-scale-out-* {
   animation: fade-scale-out calc(--value(integer, --default(150)) * 1ms) ease-in
     forwards;
@@ -49,6 +53,7 @@
     translate: var(--slide-x, 0) var(--slide-y, 0);
   }
 }
+
 @utility animate-fade-slide-in-* {
   animation: fade-slide-in calc(--value(integer, --default(150)) * 1ms) ease-out;
 }
@@ -60,6 +65,7 @@
     translate: var(--slide-x, 0) var(--slide-y, 0);
   }
 }
+
 @utility animate-fade-slide-out-* {
   animation: fade-slide-out calc(--value(integer, --default(150)) * 1ms) ease-in
     forwards;
@@ -76,6 +82,7 @@
     overflow: hidden;
   }
 }
+
 @utility animate-collapsible-open-* {
   animation: collapsible-open calc(--value(integer, --default(150)) * 1ms)
     ease-out;
@@ -92,6 +99,7 @@
     overflow: hidden;
   }
 }
+
 @utility animate-collapsible-close-* {
   animation: collapsible-close calc(--value(integer, --default(150)) * 1ms)
     ease-in forwards;

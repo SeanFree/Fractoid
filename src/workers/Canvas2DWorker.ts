@@ -14,16 +14,16 @@ export type CanvasPauseMessage = WorkerMessage<'pause'>
 export type FillColor = CanvasFillStrokeStyles['fillStyle']
 
 export type DrawSegmentsArgs = {
-  lineWidth: number
   color: CanvasFillStrokeStyles['strokeStyle']
+  lineWidth: number
   points: [number, number][]
 }
 
 export type FillArgs = {
   color: FillColor
   x1: number
-  y1: number
   x2: number
+  y1: number
   y2: number
 }
 
@@ -112,12 +112,12 @@ export abstract class Canvas2DWorker {
           y1,
           y2,
         },
-        true
+        true,
       )
     }
   }
 
-  fill({ color, x1, y1, x2, y2 }: FillArgs, preserveContext = false) {
+  fill({ color, x1, x2, y1, y2 }: FillArgs, preserveContext = false) {
     if (!this.ctx)
       throw new Error('Canvas2DWorker: ctx has not been initialized')
 
@@ -130,8 +130,8 @@ export abstract class Canvas2DWorker {
   }
 
   drawSegments(
-    { lineWidth, color, points }: DrawSegmentsArgs,
-    preserveContext = false
+    { color, lineWidth, points }: DrawSegmentsArgs,
+    preserveContext = false,
   ) {
     if (!this.ctx)
       throw new Error('Canvas2DWorker: ctx has not been initialized')

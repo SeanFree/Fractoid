@@ -26,17 +26,9 @@ export const SHADER_PROGRAM_EVENTS = {
 }
 
 export const APP_UNIFORMS = {
-  uResolution: {
-    type: '2fv',
-    value: [SHADER_CONFIG_DEFAULT.width, SHADER_CONFIG_DEFAULT.height],
-  },
-  uTime: {
-    type: '1f',
-    value: 0,
-  },
-  uRotateScene: {
-    type: '1i',
-    value: 1,
+  uBaseColor: {
+    type: '3fv',
+    value: [0, 0, 0],
   },
   uC: {
     type: '2fv',
@@ -46,37 +38,13 @@ export const APP_UNIFORMS = {
     type: '1f',
     value: 0.756,
   },
-  uPan: {
-    type: '2fv',
-    value: [0, 0],
-  },
-  uViewZoom: {
-    type: '1f',
-    value: 1,
-  },
-  uZMax: {
-    type: '1f',
-    value: 1,
-  },
   uFractalType: {
     type: '1i',
     value: 0,
   },
-  uPower: {
-    type: '1i',
-    value: 3,
-  },
-  uZoom: {
+  uGlowIntensity: {
     type: '1f',
-    value: 0.38,
-  },
-  uZoomRange: {
-    type: '1f',
-    value: 0.62,
-  },
-  uTimeUpdateHue: {
-    type: '1i',
-    value: 1,
+    value: 0.391,
   },
   uHueBase: {
     type: '1f',
@@ -90,14 +58,6 @@ export const APP_UNIFORMS = {
     type: '1f',
     value: 0.217,
   },
-  uSaturationBase: {
-    type: '1f',
-    value: 0.45,
-  },
-  uSaturationRange: {
-    type: '1f',
-    value: 0.68,
-  },
   uLightnessBase: {
     type: '1f',
     value: 0.15,
@@ -106,24 +66,64 @@ export const APP_UNIFORMS = {
     type: '1f',
     value: 0.61,
   },
-  uGlowIntensity: {
-    type: '1f',
-    value: 0.391,
+  uOrbitTrap: {
+    type: '1i',
+    value: 0,
   },
-  uBaseColor: {
-    type: '3fv',
-    value: [0, 0, 0],
+  uPan: {
+    type: '2fv',
+    value: [0, 0],
+  },
+  uPower: {
+    type: '1i',
+    value: 3,
+  },
+  uResolution: {
+    type: '2fv',
+    value: [SHADER_CONFIG_DEFAULT.width, SHADER_CONFIG_DEFAULT.height],
+  },
+  uRotateScene: {
+    type: '1i',
+    value: 1,
+  },
+  uSaturationBase: {
+    type: '1f',
+    value: 0.45,
+  },
+  uSaturationRange: {
+    type: '1f',
+    value: 0.68,
   },
   uShadingType: {
     type: '1i',
     value: 1,
   },
-  uOrbitTrap: {
-    type: '1i',
+  uTime: {
+    type: '1f',
     value: 0,
+  },
+  uTimeUpdateHue: {
+    type: '1i',
+    value: 1,
   },
   uTrapWidth: {
     type: '1f',
     value: 0.03,
+  },
+  uViewZoom: {
+    type: '1f',
+    value: 1,
+  },
+  uZMax: {
+    type: '1f',
+    value: 1,
+  },
+  uZoom: {
+    type: '1f',
+    value: 0.38,
+  },
+  uZoomRange: {
+    type: '1f',
+    value: 0.62,
   },
 } satisfies ShaderProgramUniforms

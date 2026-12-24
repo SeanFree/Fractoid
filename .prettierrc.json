@@ -1,17 +1,21 @@
 {
-  "trailingComma": "es5",
-  "tabWidth": 2,
+  "$schema": "https://json.schemastore.org/prettierrc",
+  "plugins": [
+    "prettier-plugin-glsl",
+    "prettier-plugin-tailwindcss",
+    "prettier-plugin-classnames",
+    "prettier-plugin-merge"
+  ],
   "semi": false,
   "singleQuote": true,
-  "endOfLine": "auto",
-  "bracketSpacing": true,
-  "htmlWhitespaceSensitivity": "ignore",
-  "insertPragma": false,
-  "jsxBracketSameLine": false,
-  "jsxSingleQuote": false,
+  "bracketSameLine": false,
   "printWidth": 80,
-  "proseWrap": "preserve",
-  "quoteProps": "as-needed",
-  "requirePragma": false,
-  "useTabs": false
+  "htmlWhitespaceSensitivity": "ignore",
+  "tailwindStylesheet": "./src/styles/main.css",
+  "tailwindFunctions": [
+    "tv"
+  ],
+  "customFunctions": [
+    "tv"
+  ]
 }

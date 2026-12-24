@@ -1,32 +1,33 @@
 <script setup lang="ts">
 import { computed } from 'vue'
-import { useShadersStore } from '@/stores/shaders.ts'
-import UiSelect from '@/components/ui/select/UiSelect.vue'
 
 import type { AppUniformName, ShaderControlSelect } from '@/types/shaders.ts'
 
+import UiSelect from '@/components/ui/select/UiSelect.vue'
+import { useShadersStore } from '@/stores/shaders.ts'
+
 const { control } = defineProps<{
-  id: string
   control: ShaderControlSelect
+  id: string
 }>()
 
 const shaders = useShadersStore()
 
 const value = computed({
   get: () => shaders.getUniform(control.uniformName) as number,
-  set: (value: number) => {
-    shaders.setUniform(control.uniformName, value)
+  set: (next: number) => {
+    shaders.setUniform(control.uniformName, next)
 
     if (control.optionUniforms) {
-      for (const uniformName in control.optionUniforms[value]) {
+      for (const uniformName in control.optionUniforms[next]) {
         const optionUniformValue =
-          control.optionUniforms[value][uniformName as AppUniformName]
+          control.optionUniforms[next][uniformName as AppUniformName]
 
         shaders.setUniform(
           uniformName as AppUniformName,
           Array.isArray(optionUniformValue)
             ? [...optionUniformValue]
-            : optionUniformValue
+            : optionUniformValue,
         )
       }
     }

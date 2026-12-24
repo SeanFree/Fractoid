@@ -1,6 +1,7 @@
+import KoFiSymbol from '~icons/app/kofi_symbol'
 import PhArrowCounterClockwise from '~icons/ph/arrow-counter-clockwise'
-import PhArrowsInCardinal from '~icons/ph/arrows-in-cardinal'
 import PhArrowSquareOut from '~icons/ph/arrow-square-out'
+import PhArrowsInCardinal from '~icons/ph/arrows-in-cardinal'
 import PhCaretDown from '~icons/ph/caret-down'
 import PhCaretLeft from '~icons/ph/caret-left'
 import PhCaretRight from '~icons/ph/caret-right'
@@ -53,7 +54,6 @@ import PhWarning from '~icons/ph/warning'
 import PhWaves from '~icons/ph/waves'
 import PhX from '~icons/ph/x'
 import PhXCircle from '~icons/ph/x-circle'
-import KoFiSymbol from '~icons/app/kofi_symbol'
 
 export const icons = {
   addFile: PhFileAudio,

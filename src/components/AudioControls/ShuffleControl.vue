@@ -1,6 +1,6 @@
 <script setup lang="ts">
-import { useAudioStore } from '@/stores/audio'
 import UiButton from '@/components/ui/button/UiButton.vue'
+import { useAudioStore } from '@/stores/audio'
 
 const audio = useAudioStore()
 </script>
@@ -11,9 +11,9 @@ const audio = useAudioStore()
     :aria-pressed="audio.isShuffled"
     :class="audio.isShuffled ? 'text-primary-strong' : ''"
     data-keep-popovers
-    variant="ghost"
     rounded
     start-icon="shuffle"
+    variant="ghost"
     @click="audio.toggleShuffle()"
   />
 </template>

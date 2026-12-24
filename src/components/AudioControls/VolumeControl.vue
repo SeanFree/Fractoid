@@ -1,10 +1,11 @@
 <script setup lang="ts">
 import { computed, ref } from 'vue'
-import { useAudioStore } from '@/stores/audio'
-import { VOLUME_TYPES } from '@/consts'
-import { CEIL } from '@/utils'
+
 import UiButton from '@/components/ui/button/UiButton.vue'
 import UiSlider from '@/components/ui/slider/UiSlider.vue'
+import { VOLUME_TYPES } from '@/consts'
+import { useAudioStore } from '@/stores/audio'
+import { CEIL } from '@/utils'
 
 const audio = useAudioStore()
 
@@ -27,7 +28,7 @@ const setVolume = (value: number | undefined) => {
 }
 
 const volumeIcon = computed(
-  () => VOLUME_TYPES[CEIL(audio.volume * (VOLUME_TYPES.length - 1)) | 0]
+  () => VOLUME_TYPES[CEIL(audio.volume * (VOLUME_TYPES.length - 1)) | 0],
 )
 </script>
 
@@ -37,21 +38,21 @@ const volumeIcon = computed(
       :aria-label="audio.volume === 0 ? 'Unmute' : 'Mute'"
       :class="{ 'text-primary-strong': audio.volume > 0 }"
       data-keep-popovers
-      variant="ghost"
       rounded
       :start-icon="volumeIcon"
+      variant="ghost"
       @click="toggleMute"
     />
     <UiSlider
-      aria-label="Volume"
-      data-keep-popovers
       id="volume-slider"
       allow-scroll
-      :min="0"
+      aria-label="Volume"
+      data-keep-popovers
       :max="1"
-      :step="0.05"
+      :min="0"
       :model-value="audio.volume"
       show-thumb-label
+      :step="0.05"
       @update:model-value="setVolume($event)"
     >
       <template #thumbLabel="{ value }">

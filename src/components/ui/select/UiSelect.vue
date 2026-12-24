@@ -1,5 +1,4 @@
 <script setup lang="ts" generic="T extends string | number | null">
-import { computed } from 'vue'
 import {
   SelectContent,
   SelectItem,
@@ -11,24 +10,27 @@ import {
   SelectValue,
   SelectViewport,
 } from 'reka-ui'
-import UiIcon from '../icon/UiIcon.vue'
-import { selectStyles } from './select.styles'
+import { computed } from 'vue'
+
+import type { UiSelectOption } from '@/types/ui.ts'
 
 import type { IconName } from '../icon/icons.ts'
 import type { SelectVariantProps } from './select.styles'
-import type { UiSelectOption } from '@/types/ui.ts'
+
+import UiIcon from '../icon/UiIcon.vue'
+import { selectStyles } from './select.styles'
 
 const {
   color,
   options,
-  triggerIcon = 'caretDown',
   selectedIcon = 'check',
+  triggerIcon = 'caretDown',
 } = defineProps<{
   color?: SelectVariantProps['color']
   options: T[] | UiSelectOption<T>[]
   placeholder?: string
-  triggerIcon?: IconName
   selectedIcon?: IconName
+  triggerIcon?: IconName
 }>()
 
 defineOptions({ inheritAttrs: false })
@@ -41,8 +43,8 @@ const items = computed(() =>
   options.map((option) =>
     typeof option === 'object' && option !== null
       ? option
-      : { label: String(option), value: option }
-  )
+      : { label: String(option), value: option },
+  ),
 )
 </script>
 

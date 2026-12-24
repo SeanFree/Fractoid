@@ -1,9 +1,10 @@
-import { enableAutoUnmount, mount } from '@vue/test-utils'
-import { nextTick } from 'vue'
-import { afterEach, describe, expect, it } from 'vitest'
-import UiSwitch from '@/components/ui/switch/UiSwitch.vue'
-
 import type { VueWrapper } from '@vue/test-utils'
+
+import { enableAutoUnmount, mount } from '@vue/test-utils'
+import { afterEach, describe, expect, it } from 'vitest'
+import { nextTick } from 'vue'
+
+import UiSwitch from '@/components/ui/switch/UiSwitch.vue'
 
 enableAutoUnmount(afterEach)
 
@@ -73,9 +74,9 @@ describe('UiSwitch', () => {
         toggle: () => {
           getSwitch().element.dispatchEvent(
             new KeyboardEvent('keydown', {
-              key: 'Enter',
               bubbles: true,
               cancelable: true,
+              key: 'Enter',
             })
           )
         },
@@ -97,11 +98,11 @@ describe('UiSwitch', () => {
 
   describe('in a form', () => {
     it.each([
-      { modelValue: true, expected: ['on'] },
-      { modelValue: false, expected: [] },
+      { expected: ['on'], modelValue: true },
+      { expected: [], modelValue: false },
     ])(
       'should submit $expected when its value is $modelValue',
-      async ({ modelValue, expected }) => {
+      async ({ expected, modelValue }) => {
         const form = mount(
           {
             components: { UiSwitch },

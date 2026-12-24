@@ -1,9 +1,10 @@
 // @vitest-environment node
 import { describe, expect, it, vi } from 'vitest'
-import app from '../../worker'
-import { createBucket, createMp3, executionCtx, sameOrigin } from './fixtures'
 
 import type { TrackListResponse } from '../../src/types/audio'
+
+import app from '../../worker'
+import { createBucket, createMp3, executionCtx, sameOrigin } from './fixtures'
 
 describe('worker', () => {
   let bucket: R2Bucket
@@ -42,11 +43,11 @@ describe('worker', () => {
           data: createMp3({
             frames: 1000,
             tags: {
-              title: 'Stars',
-              artist: 'JVNA',
               album: 'YouTube Audio Library',
-              year: '2019',
+              artist: 'JVNA',
               artwork,
+              title: 'Stars',
+              year: '2019',
             },
           }),
         },
@@ -59,12 +60,12 @@ describe('worker', () => {
         {
           fileUrl: '/api/audio/Stars_JVNA',
           metadata: {
-            title: 'Stars',
-            artist: 'JVNA',
             album: 'YouTube Audio Library',
-            year: '2019',
-            duration: expect.closeTo(26.122, 3),
+            artist: 'JVNA',
             artwork: '/api/artwork/Stars_JVNA',
+            duration: expect.closeTo(26.122, 3),
+            title: 'Stars',
+            year: '2019',
           },
         },
       ])
@@ -160,7 +161,7 @@ describe('worker', () => {
     it('should return the whole file without a Range header', async () => {
       const data = createMp3()
 
-      setup({ 'audio/a.mp3': { data, contentType: 'audio/mpeg' } })
+      setup({ 'audio/a.mp3': { contentType: 'audio/mpeg', data } })
 
       const response = await request('/api/audio/a')
 
@@ -172,19 +173,19 @@ describe('worker', () => {
     })
 
     it.each([
-      { range: 'bytes=0-', start: 0, end: -1 },
-      { range: 'bytes=0-99', start: 0, end: 99 },
-      { range: 'bytes=100-', start: 100, end: -1 },
-      { range: 'bytes=-100', start: -100, end: -1 },
+      { end: -1, range: 'bytes=0-', start: 0 },
+      { end: 99, range: 'bytes=0-99', start: 0 },
+      { end: -1, range: 'bytes=100-', start: 100 },
+      { end: -1, range: 'bytes=-100', start: -100 },
     ])(
       'should return 206 with the requested part for $range',
-      async ({ range, start, end }) => {
+      async ({ end, range, start }) => {
         const data = createMp3()
 
         setup({ 'audio/a.mp3': { data } })
 
         const response = await request('/api/audio/a', {
-          headers: { 'Sec-Fetch-Site': 'same-origin', Range: range },
+          headers: { Range: range, 'Sec-Fetch-Site': 'same-origin' },
         })
 
         const size = data.length
@@ -205,8 +206,8 @@ describe('worker', () => {
       setup({ 'audio/a.mp3': { data: createMp3() } })
 
       const response = await request('/api/audio/a', {
-        method: 'PUT',
         headers: { 'Sec-Fetch-Site': 'same-origin' },
+        method: 'PUT',
       })
 
       expect(response.status).toBe(404)

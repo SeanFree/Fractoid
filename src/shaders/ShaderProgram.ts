@@ -1,10 +1,3 @@
-import {
-  RENDER_HOOK_TYPES,
-  SHADER_CONFIG_DEFAULT,
-  SHADER_PROGRAM_EVENTS,
-} from '@/consts'
-import { EventEmitter } from '@/utils'
-
 import type {
   ShaderProgramAttributes,
   ShaderProgramConfig,
@@ -14,6 +7,13 @@ import type {
   ShaderProgramUniforms,
   ValueOf,
 } from '@/types'
+
+import {
+  RENDER_HOOK_TYPES,
+  SHADER_CONFIG_DEFAULT,
+  SHADER_PROGRAM_EVENTS,
+} from '@/consts'
+import { EventEmitter } from '@/utils'
 
 type EventType = ValueOf<typeof SHADER_PROGRAM_EVENTS>
 
@@ -33,10 +33,10 @@ export class ShaderProgram extends EventEmitter<ShaderEvents> {
   readonly uniforms: ShaderProgramUniforms
 
   constructor({
-    fragSource,
-    vertSource,
-    uniforms = {},
     config = {},
+    fragSource,
+    uniforms = {},
+    vertSource,
   }: ShaderProgramParams) {
     super()
 
@@ -70,7 +70,7 @@ export class ShaderProgram extends EventEmitter<ShaderEvents> {
     const { program } = this.createProgram(
       this.gl,
       vertSource,
-      fragSource
+      fragSource,
     ) as ShaderProgramCreateResult
 
     this.program = program
@@ -99,7 +99,7 @@ export class ShaderProgram extends EventEmitter<ShaderEvents> {
     type:
       | WebGL2RenderingContext['FRAGMENT_SHADER']
       | WebGL2RenderingContext['VERTEX_SHADER'],
-    source: string
+    source: string,
   ): WebGLShader | null {
     const shader = gl.createShader(type) as WebGLShader
 
@@ -109,7 +109,7 @@ export class ShaderProgram extends EventEmitter<ShaderEvents> {
     if (!gl.getShaderParameter(shader, gl.COMPILE_STATUS)) {
       console.error(
         'An error occurred compiling the shader:',
-        gl.getShaderInfoLog(shader)
+        gl.getShaderInfoLog(shader),
       )
       gl.deleteShader(shader)
 
@@ -122,9 +122,9 @@ export class ShaderProgram extends EventEmitter<ShaderEvents> {
   createProgram(
     gl: WebGL2RenderingContext,
     vs: string,
-    fs: string
+    fs: string,
   ): ShaderProgramCreateResult | null {
-    const program = this.gl.createProgram() as WebGLProgram
+    const program = this.gl.createProgram()
     const vert = this.createShader(gl, gl.VERTEX_SHADER, vs) as WebGLShader
     const frag = this.createShader(gl, gl.FRAGMENT_SHADER, fs) as WebGLShader
 
@@ -135,7 +135,7 @@ export class ShaderProgram extends EventEmitter<ShaderEvents> {
     if (!gl.getProgramParameter(program, gl.LINK_STATUS)) {
       console.error(
         'Unable to initialize the shader program',
-        gl.getProgramInfoLog(program)
+        gl.getProgramInfoLog(program),
       )
 
       return null
@@ -144,15 +144,15 @@ export class ShaderProgram extends EventEmitter<ShaderEvents> {
     gl.useProgram(program)
 
     return {
+      frag,
       program,
       vert,
-      frag,
     }
   }
 
   initPosition(): void {
     const location = this.gl.getAttribLocation(this.program, 'aPosition')
-    const buffer = this.gl.createBuffer() as WebGLBuffer
+    const buffer = this.gl.createBuffer()
     const vertexSize = 2
     const positions = new Float32Array([1, 1, -1, 1, 1, -1, -1, -1])
 
@@ -160,7 +160,7 @@ export class ShaderProgram extends EventEmitter<ShaderEvents> {
     this.gl.bufferData(
       this.gl.ARRAY_BUFFER,
       new Float32Array(positions),
-      this.gl.STATIC_DRAW
+      this.gl.STATIC_DRAW,
     )
     this.gl.enableVertexAttribArray(location)
     this.gl.vertexAttribPointer(
@@ -169,7 +169,7 @@ export class ShaderProgram extends EventEmitter<ShaderEvents> {
       this.gl.FLOAT,
       false,
       0,
-      0
+      0,
     )
 
     this.attributes.aPosition = {
@@ -181,11 +181,11 @@ export class ShaderProgram extends EventEmitter<ShaderEvents> {
   addUniform(
     name: string,
     type: ShaderProgramUniform['type'],
-    value?: ShaderProgramUniform['value']
+    value?: ShaderProgramUniform['value'],
   ): void {
     const location = this.gl.getUniformLocation(
       this.program,
-      name
+      name,
     ) as WebGLUniformLocation
 
     this.uniforms[name] = {
@@ -249,56 +249,56 @@ export class ShaderProgram extends EventEmitter<ShaderEvents> {
 
   uniform3f(
     location: WebGLUniformLocation,
-    value: [number, number, number]
+    value: [number, number, number],
   ): void {
     this.gl.uniform3f(location, ...value)
   }
 
   uniform3fv(
     location: WebGLUniformLocation,
-    value: [number, number, number]
+    value: [number, number, number],
   ): void {
     this.gl.uniform3fv(location, value)
   }
 
   uniform3i(
     location: WebGLUniformLocation,
-    value: [number, number, number]
+    value: [number, number, number],
   ): void {
     this.gl.uniform3i(location, ...value)
   }
 
   uniform3iv(
     location: WebGLUniformLocation,
-    value: [number, number, number]
+    value: [number, number, number],
   ): void {
     this.gl.uniform3iv(location, value)
   }
 
   uniform4f(
     location: WebGLUniformLocation,
-    value: [number, number, number, number]
+    value: [number, number, number, number],
   ): void {
     this.gl.uniform4f(location, ...value)
   }
 
   uniform4fv(
     location: WebGLUniformLocation,
-    value: [number, number, number, number]
+    value: [number, number, number, number],
   ): void {
     this.gl.uniform4fv(location, value)
   }
 
   uniform4i(
     location: WebGLUniformLocation,
-    value: [number, number, number, number]
+    value: [number, number, number, number],
   ): void {
     this.gl.uniform4i(location, ...value)
   }
 
   uniform4iv(
     location: WebGLUniformLocation,
-    value: [number, number, number, number]
+    value: [number, number, number, number],
   ): void {
     this.gl.uniform4iv(location, value)
   }

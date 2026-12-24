@@ -11,14 +11,14 @@ export const BITRATE = 128000
 
 interface Mp3Options {
   frames?: number
-  xing?: boolean
   tags?: {
-    title?: string
-    artist?: string
     album?: string
-    year?: string
+    artist?: string
     artwork?: number[]
+    title?: string
+    year?: string
   }
+  xing?: boolean
 }
 
 const writeUint32 = (bytes: Uint8Array, offset: number, value: number) => {
@@ -28,8 +28,8 @@ const writeUint32 = (bytes: Uint8Array, offset: number, value: number) => {
 /** A minimal MP3: an optional ID3v2.3 tag, then `frames` audio frames */
 export const createMp3 = ({
   frames = 10,
-  xing = true,
   tags,
+  xing = true,
 }: Mp3Options = {}): Uint8Array<ArrayBuffer> => {
   const audio = new Uint8Array(FRAME_SIZE * frames)
 
@@ -53,13 +53,13 @@ export const createMp3 = ({
   // mp3tag.js rejects frames set to undefined, so only include those given
   const tagFrames = Object.fromEntries(
     Object.entries({
+      APIC: tags.artwork && [
+        { data: tags.artwork, description: '', format: 'image/jpeg', type: 3 },
+      ],
+      TALB: tags.album,
       TIT2: tags.title,
       TPE1: tags.artist,
-      TALB: tags.album,
       TYER: tags.year,
-      APIC: tags.artwork && [
-        { format: 'image/jpeg', type: 3, description: '', data: tags.artwork },
-      ],
     }).filter(([, value]) => value !== undefined)
   )
 
@@ -72,8 +72,8 @@ export const createMp3 = ({
 }
 
 interface StoredObject {
-  data: Uint8Array
   contentType?: string
+  data: Uint8Array
 }
 
 const parseRangeHeader = (value: string, size: number): R2Range => {
@@ -84,8 +84,8 @@ const parseRangeHeader = (value: string, size: number): R2Range => {
   const offset = Number(start)
 
   return {
-    offset,
     length: (end ? Number(end) : size - 1) - offset + 1,
+    offset,
   }
 }
 
@@ -126,18 +126,18 @@ export const createBucket = (
       const body = sliceRange(object.data, range)
 
       return {
+        arrayBuffer: async () => body.slice().buffer,
+        body: new Response(body).body,
+        httpEtag: '"etag"',
         key,
-        size,
         // Remote R2 bindings include every field, with unused ones undefined
         range: range && {
-          offset: undefined,
           length: undefined,
+          offset: undefined,
           suffix: undefined,
           ...range,
         },
-        httpEtag: '"etag"',
-        body: new Response(body).body,
-        arrayBuffer: async () => body.slice().buffer,
+        size,
         writeHttpMetadata: (headers: Headers) => {
           if (object.contentType) {
             headers.set('content-type', object.contentType)
@@ -156,8 +156,8 @@ export const createBucket = (
   }) as unknown as R2Bucket
 
 export const executionCtx = {
-  waitUntil: () => {},
   passThroughOnException: () => {},
+  waitUntil: () => {},
 } as unknown as ExecutionContext
 
 export const sameOrigin = { headers: { 'Sec-Fetch-Site': 'same-origin' } }

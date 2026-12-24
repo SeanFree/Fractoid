@@ -1,7 +1,5 @@
-import { reactive, shallowRef, toRaw } from 'vue'
 import { defineStore } from 'pinia'
-import { APP_UNIFORMS, RENDER_HOOK_TYPES } from '@/consts'
-import { ShaderProgram } from '@/shaders'
+import { reactive, shallowRef, toRaw } from 'vue'
 
 import type {
   AppUniformName,
@@ -11,29 +9,37 @@ import type {
   ShaderProgramUniform,
   ShaderProgramUniforms,
 } from '@/types'
+
+import { APP_UNIFORMS, RENDER_HOOK_TYPES } from '@/consts'
 import {
   AUDIO_CHANNEL_OPTIONS,
   COLOR_CONTROLS,
   FRACTAL_CONTROLS,
   SCENE_CONTROLS,
 } from '@/consts/shader-controls'
+import { ShaderProgram } from '@/shaders'
 import { FLOOR, nearestMultiple, rand, randIn, ROUND } from '@/utils'
 
 type GetChannelValue = (id: AudioChannelID) => number
 
 const DEFAULT_CONTROLS = {
-  scene: SCENE_CONTROLS,
   color: COLOR_CONTROLS,
   fractal: FRACTAL_CONTROLS,
+  scene: SCENE_CONTROLS,
 }
 
 const ALL_CONTROLS = Object.values(DEFAULT_CONTROLS).flat()
+
+const setControlChannel = (
+  control: ShaderControlSlider,
+  channel?: AudioChannelID,
+) => (control.channel = channel)
 
 export const useShadersStore = defineStore('shaders', () => {
   const program = shallowRef<ShaderProgram>()
 
   const uniforms = reactive<ShaderProgramUniforms>(
-    structuredClone(APP_UNIFORMS)
+    structuredClone(APP_UNIFORMS),
   )
 
   const controls = reactive(structuredClone(DEFAULT_CONTROLS))
@@ -64,21 +70,13 @@ export const useShadersStore = defineStore('shaders', () => {
     }
   }
 
-  const setControlChannel = (
-    control: ShaderControlSlider,
-    channel?: AudioChannelID
-  ) => (control.channel = channel)
-
   const create = (
     fragSource: string,
     vertSource: string,
-    parent?: HTMLElement
+    parent?: HTMLElement,
   ): void => {
     if (!program.value) {
       program.value = new ShaderProgram({
-        fragSource,
-        vertSource,
-        uniforms,
         config: {
           animate: true,
           attachTo: parent,
@@ -86,6 +84,9 @@ export const useShadersStore = defineStore('shaders', () => {
           height: window.innerHeight,
           width: window.innerWidth,
         },
+        fragSource,
+        uniforms,
+        vertSource,
       })
     }
   }
@@ -94,7 +95,7 @@ export const useShadersStore = defineStore('shaders', () => {
     for (const control of allControls) {
       if (control.type !== 'slider' || control.channel === undefined) continue
 
-      const value = getChannelValue((control as ShaderControlSlider).channel!)
+      const value = getChannelValue(control.channel)
 
       setControlValue(control, control.min + value * control.range)
     }
@@ -106,9 +107,9 @@ export const useShadersStore = defineStore('shaders', () => {
 
   const setUniform = (
     name: AppUniformName,
-    value: ShaderProgramUniform['value']
+    value: ShaderProgramUniform['value'],
   ) => {
-    program.value!.setUniform(name as string, value)
+    program.value!.setUniform(name, value)
     uniforms[name]!.value = value
   }
 
@@ -119,7 +120,7 @@ export const useShadersStore = defineStore('shaders', () => {
     if (defaultUniform && currentUniform)
       return Array.isArray(defaultUniform.value)
         ? defaultUniform.value.every(
-            (v, i) => v === (currentUniform.value! as number[])[i]
+            (v, i) => v === (currentUniform.value! as number[])[i],
           )
         : defaultUniform.value === currentUniform.value
     else return false
@@ -136,7 +137,7 @@ export const useShadersStore = defineStore('shaders', () => {
   const resetControl = (control: ShaderControl) => {
     const uniformDefaults = APP_UNIFORMS[control.uniformName]
     const controlDefaults = ALL_CONTROLS.find(
-      ({ label }) => label === control.label
+      ({ label }) => label === control.label,
     )
 
     let defaultValue: number = uniformDefaults.value as number
@@ -148,7 +149,7 @@ export const useShadersStore = defineStore('shaders', () => {
 
       setControlChannel(
         control,
-        (controlDefaults as ShaderControlSlider)?.channel
+        (controlDefaults as ShaderControlSlider)?.channel,
       )
     }
 
@@ -172,7 +173,7 @@ export const useShadersStore = defineStore('shaders', () => {
       case 'select':
         setControlValue(
           control,
-          control.options[FLOOR(rand(control.options.length))]!.value
+          control.options[FLOOR(rand(control.options.length))]!.value,
         )
         break
       case 'slider':
@@ -187,7 +188,7 @@ export const useShadersStore = defineStore('shaders', () => {
         if (control.channel === undefined) {
           setControlValue(
             control,
-            nearestMultiple(randIn(control.min, control.max), control.step)
+            nearestMultiple(randIn(control.min, control.max), control.step),
           )
         }
         break
@@ -210,27 +211,27 @@ export const useShadersStore = defineStore('shaders', () => {
 
   return {
     controls,
-    getControlValue,
-    setControlValue,
-    setControlChannel,
-    resetControl,
-    resetAllControls,
-    updateControls,
-    randomizeControl,
-    randomizeAllControls,
-    hasDefaultUniform,
     create,
     destroy,
-    program,
-    uniforms,
+    getControlValue,
     getUniform,
-    setUniform,
-    resetUniform,
+    hasDefaultUniform,
     on(
       when = RENDER_HOOK_TYPES.beforeRender,
-      fn: (...args: unknown[]) => unknown
+      fn: (...args: unknown[]) => unknown,
     ) {
       return program.value!.on(when, fn)
     },
+    program,
+    randomizeAllControls,
+    randomizeControl,
+    resetAllControls,
+    resetControl,
+    resetUniform,
+    setControlChannel,
+    setControlValue,
+    setUniform,
+    uniforms,
+    updateControls,
   }
 })

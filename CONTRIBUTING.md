@@ -37,13 +37,13 @@ When writing tests:
 Run all of these and make sure they pass:
 
 ```bash
-pnpm format       # Prettier, src/ only
-pnpm lint         # oxlint, then ESLint, both with --fix
+pnpm format       # Prettier, src/ and worker/ only
+pnpm lint         # oxlint, ESLint, then Stylelint, all with --fix
 pnpm type-check   # vue-tsc, including the tests
 pnpm test:unit run
 ```
 
-`pnpm format` only covers `src/`. Format anything else you touched, such as tests, with `pnpm exec prettier --write <files>`.
+`pnpm format` only covers `src/` and `worker/`. Format anything else you touched, such as tests, with `pnpm exec prettier --write <files>`.
 
 If `pnpm type-check` passes but you expected an error, its incremental cache may be stale. Run `pnpm type-check --force`.
 

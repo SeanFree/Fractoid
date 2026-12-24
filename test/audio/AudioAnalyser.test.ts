@@ -1,8 +1,9 @@
-import { AudioAnalyser } from '@/audio'
-import { ANALYSER_CONFIG_DEFAULT } from '@/consts'
 import { describe, expect, it, vi } from 'vitest'
 
 import type { AnalyserConfig, AudioBand } from '@/types'
+
+import { AudioAnalyser } from '@/audio'
+import { ANALYSER_CONFIG_DEFAULT } from '@/consts'
 
 describe('AudioAnalyser', () => {
   let ctx: AudioContext
@@ -11,7 +12,7 @@ describe('AudioAnalyser', () => {
 
   const setup = (
     analyserConfig?: Partial<AnalyserConfig>,
-    contextOptions?: AudioContextOptions
+    contextOptions?: AudioContextOptions,
   ) => {
     ctx = new AudioContext(contextOptions)
     config = { ...analyserConfig }
@@ -23,32 +24,32 @@ describe('AudioAnalyser', () => {
       setup(ANALYSER_CONFIG_DEFAULT)
       expect(audioAnalyser.analyser).toBeInstanceOf(AnalyserNode)
       expect(audioAnalyser.analyser.fftSize).toBe(
-        ANALYSER_CONFIG_DEFAULT.fftSize
+        ANALYSER_CONFIG_DEFAULT.fftSize,
       )
       expect(audioAnalyser.analyser.maxDecibels).toBe(
-        ANALYSER_CONFIG_DEFAULT.maxDecibels
+        ANALYSER_CONFIG_DEFAULT.maxDecibels,
       )
       expect(audioAnalyser.analyser.minDecibels).toBe(
-        ANALYSER_CONFIG_DEFAULT.minDecibels
+        ANALYSER_CONFIG_DEFAULT.minDecibels,
       )
       expect(audioAnalyser.analyser.smoothingTimeConstant).toBe(
-        ANALYSER_CONFIG_DEFAULT.smoothingTimeConstant
+        ANALYSER_CONFIG_DEFAULT.smoothingTimeConstant,
       )
     })
 
     it('should apply default config values when no config is provided', () => {
       setup()
       expect(audioAnalyser.analyser.fftSize).toBe(
-        ANALYSER_CONFIG_DEFAULT.fftSize
+        ANALYSER_CONFIG_DEFAULT.fftSize,
       )
       expect(audioAnalyser.analyser.maxDecibels).toBe(
-        ANALYSER_CONFIG_DEFAULT.maxDecibels
+        ANALYSER_CONFIG_DEFAULT.maxDecibels,
       )
       expect(audioAnalyser.analyser.minDecibels).toBe(
-        ANALYSER_CONFIG_DEFAULT.minDecibels
+        ANALYSER_CONFIG_DEFAULT.minDecibels,
       )
       expect(audioAnalyser.analyser.smoothingTimeConstant).toBe(
-        ANALYSER_CONFIG_DEFAULT.smoothingTimeConstant
+        ANALYSER_CONFIG_DEFAULT.smoothingTimeConstant,
       )
     })
 
@@ -58,10 +59,10 @@ describe('AudioAnalyser', () => {
     })
 
     it('should size freqDomain and timeDomain to binCount (fftSize / 2)', () => {
-      const config: Partial<AnalyserConfig> = { fftSize: 512 }
-      const binCount = 0.5 * config.fftSize!
+      const testConfig: Partial<AnalyserConfig> = { fftSize: 512 }
+      const binCount = 0.5 * testConfig.fftSize!
 
-      setup(config)
+      setup(testConfig)
       expect(audioAnalyser.freqDomain.length).toBe(binCount)
       expect(audioAnalyser.timeDomain.length).toBe(binCount)
     })
@@ -79,35 +80,35 @@ describe('AudioAnalyser', () => {
     ] as const
 
     const bandKeys: Record<(typeof bands)[number], AudioBand> = {
-      subBass: 'SUB_BASS',
       bass: 'BASS',
+      brilliance: 'BRILLIANCE',
+      highMid: 'HIGH_MID',
       lowMid: 'LOW_MID',
       mid: 'MID',
-      highMid: 'HIGH_MID',
       presence: 'PRESENCE',
-      brilliance: 'BRILLIANCE',
+      subBass: 'SUB_BASS',
     }
 
     const cases = [32, 64, 128, 256, 512, 1024, 2048].flatMap((fftSize) =>
-      bands.map((band) => ({ fftSize, band }))
+      bands.map((band) => ({ band, fftSize })),
     )
 
     it.each(cases)(
       '$band should average its bins at fftSize $fftSize',
-      ({ fftSize, band }) => {
+      ({ band, fftSize }) => {
         setup({ fftSize })
         audioAnalyser.freqDomain.fill(200)
         expect(audioAnalyser[band]).toBe(200)
-      }
+      },
     )
 
     const isolationCases = [44100, 48000].flatMap((sampleRate) =>
-      bands.map((band) => ({ sampleRate, band }))
+      bands.map((band) => ({ band, sampleRate })),
     )
 
     it.each(isolationCases)(
       '$band should be the only band to respond to its own bins at $sampleRate Hz',
-      ({ sampleRate, band }) => {
+      ({ band, sampleRate }) => {
         setup(undefined, { sampleRate })
 
         const [start, end] = audioAnalyser.bandRanges[bandKeys[band]]
@@ -118,7 +119,7 @@ describe('AudioAnalyser', () => {
         for (const other of bands) {
           expect(audioAnalyser[other]).toBe(other === band ? 200 : 0)
         }
-      }
+      },
     )
   })
 

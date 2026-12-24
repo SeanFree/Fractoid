@@ -2,6 +2,8 @@ import { tv } from 'tailwind-variants'
 
 export const popoverStyles = tv({
   slots: {
+    arrow: 'fill-neutral-soft stroke-neutral-soft',
+    close: 'absolute top-2 right-2',
     content: [
       'relative z-50 rounded-md p-4',
       'text-base text-neutral-strongest',
@@ -13,17 +15,15 @@ export const popoverStyles = tv({
       'motion-safe:animate-fade-slide-in',
       'motion-safe:data-[state=closed]:animate-fade-slide-out',
     ],
-    close: 'absolute top-2 right-2',
-    arrow: 'fill-neutral-soft stroke-neutral-soft',
   },
   variants: {
     glass: {
-      true: {
-        content: 'glass',
-        arrow: 'fill-neutral-soft/10 stroke-none',
-      },
       false: {
         content: 'bg-neutral-soft',
+      },
+      true: {
+        arrow: 'fill-neutral-soft/10 stroke-none',
+        content: 'glass',
       },
     },
   },

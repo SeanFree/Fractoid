@@ -12,9 +12,11 @@ New code in this repo should look like it was written by the same person as the 
 Don't fight these, and don't hand-format to them. Write the code and let `pnpm format` (Prettier) settle it.
 
 - No semicolons, single quotes, 2-space indent, no tabs
-- `printWidth` 80, trailing commas `es5` (objects/arrays yes, function params no)
+- `printWidth` 80, trailing commas everywhere, including function params
 - LF line endings, final newline, no trailing whitespace
-- `.vert` and `.frag` files aren't covered by Prettier. The editor formats them on save with the WebGL GLSL Editor extension (`raczzalan.webgl-glsl-editor`).
+- `.vert` and `.frag` files, through `prettier-plugin-glsl`
+- Tailwind class order and wrapping, in templates and `tv` calls
+- Alphabetical imports, object keys, interface members and template attributes, through ESLint
 
 One consequence of no semicolons: a line starting with `[` or `(` needs a leading `;`, as in `;[a[i], b[j]] = [b[j], a[i]]` in `src/utils/index.ts`.
 
@@ -109,27 +111,30 @@ Names are spelled out (`frequencyBinCount`, `smoothingTimeConstant`). The except
 - Types are imported in their own top-level `import type` statement, never with an inline `type` specifier. When a module provides both values and types, import it twice:
 
   ```ts
-  import { AudioController } from '@/audio'
-
   import type { RepeatType } from '@/audio'
+  
+  import { AudioController } from '@/audio'
   ```
 
   oxlint enforces this (`import/consistent-type-specifier-style` and `typescript/consistent-type-imports`), and `pnpm lint` fixes it.
 
-- Value imports come first, then a blank line, then all type imports. Within each block the order is framework (`vue`, `pinia`, `reka-ui`), then other packages, then `@/` imports, then relative imports:
+- Imports are grouped as packages, then `@/`, then relative. In each group the type imports come first, and a blank line separates every block. Within a block they're alphabetical:
 
   ```ts
-  import { computed } from 'vue'
+  import type { Slot } from 'vue'
+  
   import { TooltipProvider } from 'reka-ui'
+  import { computed } from 'vue'
+  
+  import type { AudioTrack } from '@/audio'
+  
   import { useAudioStore } from '@/stores/audio'
   import { hhmmss } from '@/utils'
+  
   import UiButton from './ui/button/UiButton.vue'
-
-  import type { Slot } from 'vue'
-  import type { AudioTrack } from '@/audio'
   ```
 
-  No tool enforces this order, so check it yourself. When you edit a file whose imports don't follow it yet, put its type imports in this order as part of the change.
+  `perfectionist/sort-imports` enforces this order, and `pnpm lint` fixes it.
 
 - Named exports everywhere, besides Vue components and `.d.ts` shims.
 
@@ -168,7 +173,7 @@ Event-emitting classes extend `EventEmitter<Events>` from `@/utils`. Their `on()
 - Two-way values use `defineModel`. Slots are typed with `defineSlots` and Vue's `Slot` type: `default?: Slot`.
 - Components are imported explicitly and used in **PascalCase** (`<UiButton>`, `<PlaylistItem>`). Attributes and events are **kebab-case** (`start-icon`, `@update:model-value`). Use the same-name shorthand where it applies (`:id`, `:track`).
 - Components import components in their own folder or below with `./`, and everything else (other component folders, stores, utils, consts, types) through `@/`.
-- Attribute order in templates is loose. `@event` handlers come last.
+- Attribute order in templates follows `vue/attributes-order`, alphabetical within each group. `pnpm lint` fixes it.
 - Leave a blank line between sibling elements that are blocks in their own right (sections, buttons, list items).
 - Stores are named after their domain, without `Store`: `const audio = useAudioStore()`, `const shaders = useShadersStore()`.
 
@@ -190,7 +195,7 @@ Generic components live in `src/components/ui/<name>/` as `Ui<Name>.vue` with a 
   export const tooltipStyles = tv({
     slots: {
       content: [
-        'rounded-md bg-neutral-soft px-4 py-3 shadow-lg z-50',
+        'z-50 rounded-md bg-neutral-soft px-4 py-3 shadow-lg',
         'text-sm leading-none select-none',
         'motion-safe:animate-fade-slide-in',
       ],
@@ -257,4 +262,4 @@ Conventional Commits, lowercase, imperative, no trailing period, with an optiona
 
 When you move, rename or remove anything (a uniform, a control, a field, an export), follow it through every writer, reader, definition, type and import, including the GLSL. Nothing should be left set but never read, declared but unused, or living in a layer it no longer belongs to.
 
-Format what you touched with Prettier. `pnpm format` only covers `src/`, so for files elsewhere (such as `test/`) run `pnpm exec prettier --write <files>`. Then run `pnpm type-check` and `pnpm lint`, which runs oxlint and then ESLint, both with `--fix`. Read your diff once against the blank-line, naming and import-order rules above. Those are the parts no tool checks.
+Format what you touched with Prettier. `pnpm format` only covers `src/` and `worker/`, so for files elsewhere (such as `test/`) run `pnpm exec prettier --write <files>`. Then run `pnpm type-check` and `pnpm lint`, which runs oxlint, ESLint and then Stylelint, all with `--fix`. Read your diff once against the blank-line and naming rules above. Those are the parts no tool checks.

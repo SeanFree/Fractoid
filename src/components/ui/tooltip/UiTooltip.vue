@@ -1,4 +1,7 @@
 <script setup lang="ts">
+import type { TooltipContentProps } from 'reka-ui'
+import type { Slot } from 'vue'
+
 import {
   TooltipArrow,
   TooltipContent,
@@ -7,22 +10,19 @@ import {
   TooltipTrigger,
 } from 'reka-ui'
 import { computed } from 'vue'
+
 import { tooltipStyles } from './tooltip.styles'
 
-import type { TooltipContentProps } from 'reka-ui'
-
-import type { Slot } from 'vue'
-
 const { side = 'bottom' } = defineProps<{
-  side?: TooltipContentProps['side']
   content?: string
+  side?: TooltipContentProps['side']
 }>()
 
 defineOptions({ inheritAttrs: false })
 
 defineSlots<{
-  default: Slot
   content: Slot
+  default: Slot
 }>()
 
 const styles = computed(() => tooltipStyles())

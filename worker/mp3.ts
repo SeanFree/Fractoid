@@ -10,9 +10,9 @@ const BITRATES_MPEG2 = [
 
 // Sample rates in Hz, by the header's version bits (3 = MPEG1, 2 = MPEG2, 0 = MPEG2.5)
 const SAMPLE_RATES: Record<number, number[]> = {
-  3: [44100, 48000, 32000],
-  2: [22050, 24000, 16000],
   0: [11025, 12000, 8000],
+  2: [22050, 24000, 16000],
+  3: [44100, 48000, 32000],
 }
 
 const readSyncsafe = (bytes: Uint8Array, offset: number): number =>
@@ -56,7 +56,7 @@ export const getTagSize = (bytes: Uint8Array): number => {
 export const getDuration = (
   bytes: Uint8Array,
   offset: number,
-  fileSize: number
+  fileSize: number,
 ): number | undefined => {
   for (let i = offset; i + 4 <= bytes.length; i++) {
     if (bytes[i] !== 0xff || (bytes[i + 1]! & 0xe0) !== 0xe0) continue

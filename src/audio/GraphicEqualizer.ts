@@ -1,4 +1,5 @@
 import type { GraphicEqFrequency, GraphicEqPreset } from '@/types/audio'
+
 import { GRAPHIC_EQ_FLAT, GRAPHIC_EQ_FREQUENCIES } from '@/consts'
 
 export class GraphicEqualizer {
@@ -43,7 +44,7 @@ export class GraphicEqualizer {
 
     for (const frequency in this.filters) {
       preset[Number(frequency) as GraphicEqFrequency] = this.getGain(
-        Number(frequency) as GraphicEqFrequency
+        Number(frequency) as GraphicEqFrequency,
       )
     }
 

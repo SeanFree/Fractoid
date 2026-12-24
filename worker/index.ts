@@ -1,11 +1,12 @@
 import { Hono } from 'hono'
 import { cache } from 'hono/cache'
 import { secureHeaders } from 'hono/secure-headers'
+
+import type { AppEnv } from './types'
+
 import { handleAudio } from './audio'
 import { sameOriginOnly } from './middleware'
 import { handleArtwork, handleTrackList } from './tracks'
-
-import type { AppEnv } from './types'
 
 const app = new Hono<AppEnv>()
 

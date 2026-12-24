@@ -7,7 +7,7 @@ export class AudioTrack {
   metadata?: TrackMetadata
   objectUrl?: string
 
-  constructor({ id, file, fileUrl, objectUrl, metadata }: AudioTrackParams) {
+  constructor({ file, fileUrl, id, metadata, objectUrl }: AudioTrackParams) {
     this.id = id || crypto.randomUUID()
     this.file = file
     this.fileUrl = fileUrl

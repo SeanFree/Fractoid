@@ -1,17 +1,19 @@
 <script lang="ts" setup>
-import { computed } from 'vue'
-import { buttonStyles } from './button.styles'
-import UiIcon from '../icon/UiIcon.vue'
-
 import type { Slot } from 'vue'
-import type { ButtonVariantProps } from './button.styles'
+
+import { computed } from 'vue'
+
 import type { IconName } from '../icon/icons.ts'
+import type { ButtonVariantProps } from './button.styles'
+
+import UiIcon from '../icon/UiIcon.vue'
+import { buttonStyles } from './button.styles'
 
 const {
   color,
   endIcon,
-  href,
   glass,
+  href,
   rounded,
   size,
   startIcon,
@@ -19,9 +21,9 @@ const {
   variant,
 } = defineProps<{
   color?: ButtonVariantProps['color']
-  href?: string
   endIcon?: IconName
   glass?: boolean
+  href?: string
   rounded?: boolean
   size?: ButtonVariantProps['size']
   startIcon?: IconName
@@ -46,12 +48,12 @@ const styles = computed(() =>
     size,
     startIcon: !!startIcon || iconOnly.value,
     variant,
-  })
+  }),
 )
 </script>
 
 <template>
-  <component :is="tag" :type="href ? undefined : type" :class="styles" :href>
+  <component :is="tag" :class="styles" :href :type="href ? undefined : type">
     <UiIcon v-if="startIcon" :name="startIcon" :size="size" />
     <slot />
     <UiIcon v-if="endIcon" :name="endIcon" :size="size" />

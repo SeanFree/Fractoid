@@ -1,6 +1,8 @@
 import type { TrackMetadata } from '@/types'
-import type { AudioTrack } from './AudioTrack'
+
 import { FLOOR, rand, swap } from '@/utils'
+
+import type { AudioTrack } from './AudioTrack'
 
 export class TrackList {
   private ids: string[] = []
@@ -10,7 +12,7 @@ export class TrackList {
   currentIndex: number = 0
 
   get currentTrack(): AudioTrack | undefined {
-    return this.tracks.get(this.ids[this.currentIndex]!) as AudioTrack
+    return this.tracks.get(this.ids[this.currentIndex]!)
   }
 
   get count() {

@@ -13,7 +13,7 @@ export class EventEmitter<Events = Record<string, unknown>> {
 
   on<K extends keyof Events>(
     event: K,
-    handler: CustomEventHandler<Events[K]>
+    handler: CustomEventHandler<Events[K]>,
   ): () => void {
     this.eventTarget.addEventListener(event as string, handler)
 

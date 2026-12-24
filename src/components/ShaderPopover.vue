@@ -1,11 +1,12 @@
 <script lang="ts" setup>
-import { useShadersStore } from '@/stores/shaders.ts'
 import UiButton from '@/components/ui/button/UiButton.vue'
 import UiPopover from '@/components/ui/popover/UiPopover.vue'
 import UiTooltip from '@/components/ui/tooltip/UiTooltip.vue'
-import SceneControls from './ShaderControls/SceneControls.vue'
+import { useShadersStore } from '@/stores/shaders.ts'
+
 import ColorControls from './ShaderControls/ColorControls.vue'
 import FractalControls from './ShaderControls/FractalControls.vue'
+import SceneControls from './ShaderControls/SceneControls.vue'
 
 const { reference } = defineProps<{
   reference?: HTMLElement | null
@@ -16,10 +17,11 @@ const shaders = useShadersStore()
 
 <template>
   <UiPopover
-    aria-label="Shader Controls"
-    class="flex flex-col h-(--reka-popover-content-available-height) w-120 max-w-[calc(100vw-1.5rem)]"
     align="start"
     :align-offset="12"
+    aria-label="Shader Controls"
+    class="flex h-(--reka-popover-content-available-height) w-120
+      max-w-[calc(100vw-1.5rem)] flex-col"
     :collision-padding="12"
     glass
     :reference="reference"
@@ -32,23 +34,23 @@ const shaders = useShadersStore()
           aria-label="Shader Controls"
           class="aria-expanded:text-primary-strong"
           color="primary"
-          variant="ghost"
-          start-icon="controls"
           rounded
+          start-icon="controls"
+          variant="ghost"
         />
       </UiTooltip>
     </template>
 
-    <div class="flex gap-2 items-center">
-      <h2 class="text-lg px-2 py-1 mb-2 mr-auto">Shader Controls</h2>
+    <div class="flex items-center gap-2">
+      <h2 class="mr-auto mb-2 px-2 py-1 text-lg">Shader Controls</h2>
 
       <UiTooltip content="Randomize" side="bottom">
         <UiButton
           aria-label="Randomize visualizer settings"
           color="primary"
-          variant="ghost"
-          start-icon="randomize"
           rounded
+          start-icon="randomize"
+          variant="ghost"
           @click="shaders.randomizeAllControls()"
         />
       </UiTooltip>
@@ -57,15 +59,15 @@ const shaders = useShadersStore()
         <UiButton
           aria-label="Restore default visualizer settings"
           color="primary"
-          variant="ghost"
-          start-icon="reset"
           rounded
+          start-icon="reset"
+          variant="ghost"
           @click="shaders.resetAllControls()"
         />
       </UiTooltip>
     </div>
 
-    <div class="scroll-area flex grow flex-col gap-2 p-1">
+    <div class="flex scroll-area grow flex-col gap-2 p-1">
       <SceneControls />
       <ColorControls />
       <FractalControls />

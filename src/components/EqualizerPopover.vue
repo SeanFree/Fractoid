@@ -11,15 +11,16 @@ const { reference } = defineProps<{
 
 <template>
   <UiPopover
-    aria-label="Equalizer"
-    :reference="reference"
-    class="max-md:w-(--reka-popover-content-available-width) flex flex-col max-h-(--reka-popover-content-available-height)"
-    glass
-    side="top"
     align="start"
-    :collision-padding="12"
-    :side-offset="12"
     :align-offset="12"
+    aria-label="Equalizer"
+    class="flex max-h-(--reka-popover-content-available-height) flex-col
+      max-md:w-(--reka-popover-content-available-width)"
+    :collision-padding="12"
+    glass
+    :reference="reference"
+    side="top"
+    :side-offset="12"
   >
     <template #trigger>
       <UiTooltip content="Equalizer" side="top">
@@ -27,9 +28,9 @@ const { reference } = defineProps<{
           aria-label="Equalizer"
           class="aria-expanded:text-primary-strong"
           color="primary"
-          variant="ghost"
-          start-icon="equalizer"
           rounded
+          start-icon="equalizer"
+          variant="ghost"
         />
       </UiTooltip>
     </template>

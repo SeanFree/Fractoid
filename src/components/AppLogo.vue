@@ -1,9 +1,9 @@
 <template>
   <svg
-    xmlns="http://www.w3.org/2000/svg"
-    xml:space="preserve"
     style="enable-background: new 0 0 500 500"
     viewBox="0 0 500 500"
+    xml:space="preserve"
+    xmlns="http://www.w3.org/2000/svg"
   >
     <path class="fill-primary-strong" d="M472.7 27.6H80.3l-53 91.9h392.4z" />
     <path

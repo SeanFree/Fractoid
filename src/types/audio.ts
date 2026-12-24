@@ -9,18 +9,18 @@ export interface TrackMetadata {
   album?: string
   artist?: string
   artwork?: string
-  genre?: string
   duration?: number
+  genre?: string
   title?: string
   year?: number | string
 }
 
 export interface AudioTrackParams {
-  id?: string
   file?: File
   fileUrl?: string
-  objectUrl?: string
+  id?: string
   metadata?: TrackMetadata
+  objectUrl?: string
 }
 
 // Shared with the Worker, which serves the default tracks from R2

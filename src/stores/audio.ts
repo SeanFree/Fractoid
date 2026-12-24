@@ -1,10 +1,11 @@
-import { computed, ref, toRaw } from 'vue'
+import { useLocalStorage } from '@vueuse/core'
 import { defineStore } from 'pinia'
-import { AudioController } from '@/audio'
+import { computed, ref, toRaw } from 'vue'
 
 import type { RepeatType, AudioEvent, AudioTrack } from '@/audio'
 import type { AudioChannelID, AudioTrackParams } from '@/types'
-import { useLocalStorage } from '@vueuse/core'
+
+import { AudioController } from '@/audio'
 import { GRAPHIC_EQ_FLAT } from '@/consts'
 
 export const useAudioStore = defineStore('audio', () => {
@@ -37,7 +38,7 @@ export const useAudioStore = defineStore('audio', () => {
   const currentTime = ref(0)
   const setCurrentTime = (value?: number) => {
     if (value !== undefined) {
-      controller.value!.currentTime = value as number
+      controller.value!.currentTime = value
     }
 
     currentTime.value = controller.value?.currentTime as number
@@ -148,31 +149,31 @@ export const useAudioStore = defineStore('audio', () => {
     (controller.value!.shuffleTracks = !controller.value?.shuffleTracks)
 
   return {
-    controller,
-    loading,
-    playing,
-    isShuffled,
-    toggleShuffle,
-    currentTime,
-    setCurrentTime,
-    currentTrack,
-    setCurrentTrack,
-    trackId,
-    tracks,
-    create,
-    updateAnalyser,
-    getChannelValue,
-    volume,
-    setVolume,
     addAll,
     addTrackList,
+    controller,
+    create,
+    currentTime,
+    currentTrack,
     disconnect,
-    togglePlayback,
-    repeat,
-    play,
+    getChannelValue,
+    isShuffled,
+    loading,
     pause,
+    play,
+    playing,
+    repeat,
+    setCurrentTime,
+    setCurrentTrack,
+    setVolume,
     skipNext,
     skipPrevious,
+    togglePlayback,
     toggleRepeat,
+    toggleShuffle,
+    trackId,
+    tracks,
+    updateAnalyser,
+    volume,
   }
 })

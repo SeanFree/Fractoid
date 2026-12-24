@@ -9,5 +9,7 @@
       ':(exclude).prettierrc.json' \
       ':(exclude).oxlintrc.json' \
       ':(exclude)eslint.config.ts' \
+      ':(exclude)stylelint.config.mjs' \
+      ':(exclude).gitattributes' \
       ':(exclude)vitest.config.ts'
   """

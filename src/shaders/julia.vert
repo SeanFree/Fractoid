@@ -14,10 +14,10 @@ float norm(float n, float min, float max) {
 }
 
 float getZoom() {
-  return 1.5 - (uZoom + norm(uZoomRange, uZoom, 2.));
+  return 1.5 - (uZoom + norm(uZoomRange, uZoom, 2.0));
 }
 
 void main() {
   vZoom = getZoom();
-  vPos = (gl_Position = vec4(aPosition, 1.)).xy;
+  vPos = (gl_Position = vec4(aPosition, 1.0)).xy;
 }

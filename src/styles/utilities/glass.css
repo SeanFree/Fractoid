@@ -39,7 +39,7 @@
       calc(--value(integer, --default(25)) * 1%)
   );
 
-  @apply backdrop-blur-lg inset-shadow-glass;
+  @apply inset-shadow-glass backdrop-blur-lg;
 }
 
 @utility glass-edge-t {

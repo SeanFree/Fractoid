@@ -1,7 +1,8 @@
 /// <reference lib="webworker" />
 
-import { Canvas2DWorker } from './Canvas2DWorker'
 import type { CanvasMessage } from './Canvas2DWorker'
+
+import { Canvas2DWorker } from './Canvas2DWorker'
 
 type TimeDomainUpdateMessage = Required<
   WorkerMessage<
@@ -39,12 +40,12 @@ class WaveformVisualizer extends Canvas2DWorker {
         if (data.type === 'timedomainupdate')
           this.timeDomain = data.payload.values
         if (data.type === 'colorupdate') this.color = data.payload.color
-      }
+      },
     )
   }
 
   draw() {
-    const { width, height } = this.ctx!.canvas
+    const { height, width } = this.ctx!.canvas
     const sliceWidth = width / this.timeDomain.length
     const centerY = 0.5 * height
 
@@ -58,8 +59,8 @@ class WaveformVisualizer extends Canvas2DWorker {
 
     this.clear(0, 0, width, height)
     this.drawSegments({
-      lineWidth: 2,
       color: this.color,
+      lineWidth: 2,
       points,
     })
   }

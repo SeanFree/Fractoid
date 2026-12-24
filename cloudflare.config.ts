@@ -2,21 +2,21 @@ import { bindings, defineConfig } from 'cf/config'
 
 export default defineConfig({
   worker: {
-    name: 'fractoid',
-    compatibilityDate: '2026-11-26',
-    entrypoint: 'worker/index.ts',
-    workersDev: false,
     assets: {
       runWorkerFirst: ['/api/*'],
     },
+    compatibilityDate: '2026-11-26',
+    entrypoint: 'worker/index.ts',
     env: {
+      ASSETS: bindings.assets(),
       FRACTOID: bindings.r2({
-        name: 'fractoid',
         dev: {
           remote: true,
         },
+        name: 'fractoid',
       }),
-      ASSETS: bindings.assets(),
     },
+    name: 'fractoid',
+    workersDev: false,
   },
 })

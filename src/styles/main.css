@@ -2,7 +2,6 @@
 @import './themes/index.css';
 @import './utilities/index.css';
 @import './typography.css';
-
 @import './reset.css' layer(base);
 
 @custom-variant dark (&:where([data-theme$='dark'], [data-theme$='dark'] *));
@@ -15,11 +14,7 @@
   body {
     font-size: 16px;
 
-    @apply font-sans
-      bg-(--theme-color-app-bg)
-      text-neutral-strongest
-      font-light
-      tracking-wide;
+    @apply bg-(--theme-color-app-bg) font-sans font-light tracking-wide text-neutral-strongest;
   }
 
   h1,

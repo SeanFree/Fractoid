@@ -1,8 +1,9 @@
 import { mount } from '@vue/test-utils'
 import { describe, expect, it, vi } from 'vitest'
-import UiButton from '@/components/ui/button/UiButton.vue'
 
 import type { IconName } from '@/components/ui/icon/icons'
+
+import UiButton from '@/components/ui/button/UiButton.vue'
 
 describe('UiButton', () => {
   describe('content', () => {
@@ -14,8 +15,8 @@ describe('UiButton', () => {
 
     it('should be named by aria-label when it only has an icon', () => {
       const wrapper = mount(UiButton, {
-        props: { startIcon: 'close' },
         attrs: { 'aria-label': 'Close' },
+        props: { startIcon: 'close' },
       })
 
       expect(wrapper.text()).toBe('')
@@ -26,27 +27,27 @@ describe('UiButton', () => {
 
   describe('icons', () => {
     it.each<{
-      title: string
-      props: { startIcon?: IconName; endIcon?: IconName }
       expected: string[]
+      props: { endIcon?: IconName; startIcon?: IconName; }
+      title: string
     }>([
-      { title: 'no icons by default', props: {}, expected: ['span'] },
+      { expected: ['span'], props: {}, title: 'no icons by default' },
       {
-        title: 'startIcon before the content',
-        props: { startIcon: 'play' },
         expected: ['svg', 'span'],
+        props: { startIcon: 'play' },
+        title: 'startIcon before the content',
       },
       {
-        title: 'endIcon after the content',
-        props: { endIcon: 'caretDown' },
         expected: ['span', 'svg'],
+        props: { endIcon: 'caretDown' },
+        title: 'endIcon after the content',
       },
       {
-        title: 'both icons around the content',
-        props: { startIcon: 'play', endIcon: 'caretDown' },
         expected: ['svg', 'span', 'svg'],
+        props: { endIcon: 'caretDown', startIcon: 'play' },
+        title: 'both icons around the content',
       },
-    ])('should render $title', ({ props, expected }) => {
+    ])('should render $title', ({ expected, props }) => {
       const wrapper = mount(UiButton, {
         props,
         slots: { default: '<span>Play</span>' },
@@ -59,7 +60,7 @@ describe('UiButton', () => {
 
     it('should hide icons from assistive technology', () => {
       const wrapper = mount(UiButton, {
-        props: { startIcon: 'play', endIcon: 'caretDown' },
+        props: { endIcon: 'caretDown', startIcon: 'play' },
       })
 
       const hidden = wrapper

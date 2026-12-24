@@ -1,8 +1,9 @@
 import MP3Tag from 'mp3tag.js'
-import { AudioTrack } from '@/audio'
-import { bufferToObjectURL } from '@/utils/buffer'
 
 import type { TrackListItem, TrackListResponse, TrackMetadata } from '@/types'
+
+import { AudioTrack } from '@/audio'
+import { bufferToObjectURL } from '@/utils/buffer'
 
 export class TrackClient {
   private el: HTMLAudioElement
@@ -54,12 +55,12 @@ export class TrackClient {
   }
 
   async wrap({
-    id,
     file,
+    id,
     objectUrl,
   }: {
-    id?: string
     file?: File
+    id?: string
     objectUrl?: string
   }): Promise<AudioTrack> {
     const $id: string = id || crypto.randomUUID()
@@ -67,10 +68,10 @@ export class TrackClient {
       file && objectUrl ? await this.getMetadata(file, objectUrl) : undefined
 
     return new AudioTrack({
-      id: $id,
       file,
-      objectUrl,
+      id: $id,
       metadata,
+      objectUrl,
     })
   }
 
@@ -115,10 +116,10 @@ export class TrackClient {
     const tags = await MP3Tag.readBlob(file)
 
     const {
-      artist = 'Unknown Artist',
       album = 'Unknown Album',
-      title = 'Unknown Title',
+      artist = 'Unknown Artist',
       genre = 'Unknown Genre',
+      title = 'Unknown Title',
       year = 'Unknown Year',
     } = tags.v1 ?? {}
 
@@ -127,12 +128,12 @@ export class TrackClient {
     const artwork = APIC?.length ? bufferToObjectURL(APIC[0]!.data) : undefined
 
     return {
-      artist,
       album,
-      title,
-      genre,
-      year,
+      artist,
       artwork,
+      genre,
+      title,
+      year,
     }
   }
 }

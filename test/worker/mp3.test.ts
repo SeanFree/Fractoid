@@ -1,5 +1,6 @@
 // @vitest-environment node
 import { describe, expect, it } from 'vitest'
+
 import { getDuration, getTagSize } from '../../worker/mp3'
 import { BITRATE, SAMPLE_RATE, SAMPLES_PER_FRAME, createMp3 } from './fixtures'
 

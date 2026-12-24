@@ -1,4 +1,5 @@
 import type { MiddlewareHandler } from 'hono'
+
 import type { AppEnv } from './types'
 
 export const sameOriginOnly: MiddlewareHandler<AppEnv> = async (c, next) => {

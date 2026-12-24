@@ -1,17 +1,18 @@
 <script lang="ts" setup>
-import { ref, onMounted, onBeforeUnmount, useTemplateRef } from 'vue'
 import { useMutationObserver } from '@vueuse/core'
-import { useShadersStore } from '@/stores/shaders'
-import { useAudioStore } from '@/stores/audio'
+import { ref, onMounted, onBeforeUnmount, useTemplateRef } from 'vue'
+
 import {
   RENDER_HOOK_TYPES,
   VIEW_ZOOM_MAX,
   VIEW_ZOOM_MIN,
   WHEEL_ZOOM_SPEED,
 } from '@/consts'
-import { EXP, HYPOT, clamp } from '@/utils'
 import fragSource from '@/shaders/julia.frag?raw'
 import vertSource from '@/shaders/julia.vert?raw'
+import { useAudioStore } from '@/stores/audio'
+import { useShadersStore } from '@/stores/shaders'
+import { EXP, HYPOT, clamp } from '@/utils'
 
 const shaders = useShadersStore()
 const audio = useAudioStore()
@@ -31,7 +32,7 @@ const updateBaseColor = () => {
   const ctx = new OffscreenCanvas(1, 1).getContext('2d')!
 
   ctx.fillStyle = getComputedStyle(document.documentElement).getPropertyValue(
-    '--theme-color-app-bg'
+    '--theme-color-app-bg',
   )
   ctx.fillRect(0, 0, 1, 1)
 
@@ -60,7 +61,7 @@ const zoomAt = (clientX: number, clientY: number, factor: number) => {
   const viewZoom = shaders.getUniform('uViewZoom') as number
   const nextZoom = clamp(viewZoom * factor, VIEW_ZOOM_MIN, VIEW_ZOOM_MAX)
 
-  const { clientWidth: width, clientHeight: height } = root.value!
+  const { clientHeight: height, clientWidth: width } = root.value!
 
   const [x, y] = toScreenUnits(clientX - width / 2, clientY - height / 2)
   const ratio = nextZoom / viewZoom
@@ -141,7 +142,7 @@ onMounted(() => {
 
   unsubscribeHandler.value = shaders.program?.on(
     RENDER_HOOK_TYPES.beforeRender,
-    beforeRender
+    beforeRender,
   )
 })
 
@@ -156,10 +157,10 @@ onBeforeUnmount(() => {
     ref="root"
     class="size-screen fixed inset-0 touch-none"
     :class="isDragging ? 'cursor-grabbing' : 'cursor-grab'"
+    @pointercancel="handlePointerUp"
     @pointerdown="handlePointerDown"
     @pointermove="handlePointerMove"
     @pointerup="handlePointerUp"
-    @pointercancel="handlePointerUp"
     @wheel.prevent="handleWheel"
   />
 </template>

@@ -1,4 +1,5 @@
 import type { AnalyserConfig, AudioBinRange, AudioBandRanges } from '@/types'
+
 import { ANALYSER_CONFIG_DEFAULT } from '@/consts'
 import { getBinRanges } from '@/utils'
 
@@ -31,7 +32,7 @@ export class AudioAnalyser {
 
     this.bandRanges = getBinRanges(
       this.nyquist,
-      this.analyser.frequencyBinCount
+      this.analyser.frequencyBinCount,
     )
   }
 

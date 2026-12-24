@@ -3,7 +3,7 @@ import { FLOOR } from '@/utils'
 export const pad = (
   v: string | number,
   n: number | string,
-  c: number | string
+  c: number | string,
 ): string => `${c.toString().repeat(+n)}${v}`.slice(-n)
 
 export const hhmmss = (s: number | string): string => {

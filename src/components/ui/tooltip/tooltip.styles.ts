@@ -2,8 +2,9 @@ import { tv } from 'tailwind-variants'
 
 export const tooltipStyles = tv({
   slots: {
+    arrow: 'fill-neutral-soft stroke-neutral-soft',
     content: [
-      'rounded-md bg-neutral-soft px-4 py-3 shadow-lg z-50',
+      'z-50 rounded-md bg-neutral-soft px-4 py-3 shadow-lg',
       'text-sm leading-none select-none',
       'data-[side=top]:[--slide-y:0.25rem]',
       'data-[side=right]:[--slide-x:-0.25rem]',
@@ -12,6 +13,5 @@ export const tooltipStyles = tv({
       'motion-safe:animate-fade-slide-in',
       'motion-safe:data-[state=closed]:animate-fade-slide-out',
     ],
-    arrow: 'fill-neutral-soft stroke-neutral-soft',
   },
 })
