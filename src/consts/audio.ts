@@ -2,7 +2,6 @@ import type { IconName } from '@/components/ui/icon/icons'
 import type {
   AnalyserConfig,
   GraphicEqFrequency,
-  PlaythroughType,
   AudioChannelID,
   AudioCoreEvent,
   AudioControllerEvent,
@@ -68,12 +67,6 @@ export const AUDIO_CONTROLLER_EVENTS: Record<
   trackMetaUpdated: 'trackMetaUpdated',
   unshuffle: 'unshuffle',
 }
-
-export const PLAYTHROUGH_OPTIONS: PlaythroughType[] = [
-  'repeat',
-  'repeat_one',
-  'shuffle',
-]
 
 export const TRACK_LIST_URL = '/api/tracks'
 

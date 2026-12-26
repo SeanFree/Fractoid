@@ -35,8 +35,6 @@ export interface TrackListResponse {
 
 export type AudioEventHandler = (e: Event) => unknown
 
-export type PlaythroughType = 'repeat' | 'repeat_one' | 'shuffle'
-
 export type AudioChannelID = 0 | 1 | 2 | 3 | 4 | 5 | 6
 export type AudioBand =
   | 'SUB_BASS'
