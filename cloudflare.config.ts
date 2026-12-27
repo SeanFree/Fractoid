@@ -6,6 +6,7 @@ export default defineConfig({
       runWorkerFirst: ['/api/*'],
     },
     compatibilityDate: '2026-11-26',
+    domains: ['fractoid.dev'],
     entrypoint: 'worker/index.ts',
     env: {
       ASSETS: bindings.assets(),
