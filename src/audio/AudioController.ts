@@ -31,13 +31,13 @@ export type RepeatType = 'all' | 'one' | 'off'
 export type AudioEvent = AudioControllerEvent | AudioCoreEvent
 export type AudioEvents = Omit<
   Record<AudioEvent, undefined>,
-  'eqPresetChange' | 'playthroughChange'
+  'eqPresetChange' | 'repeatChange'
 > & {
   eqPresetChange: {
     name: string
     values: GraphicEqPreset
   }
-  playthroughChange: RepeatType
+  repeatChange: RepeatType
 }
 
 export class AudioController extends EventEmitter<AudioEvents> {
@@ -125,7 +125,7 @@ export class AudioController extends EventEmitter<AudioEvents> {
           this.skipNext(autoplay)
         }
       }),
-      this.on('playthroughChange', (event) => {
+      this.on('repeatChange', (event) => {
         this.repeat = (event as CustomEvent<RepeatType>).detail
       }),
     )

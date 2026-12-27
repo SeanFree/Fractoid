@@ -76,7 +76,7 @@ export type AudioControllerEvent =
   | 'unshuffle'
   | 'trackChange'
   | 'trackMetaUpdated'
-  | 'playthroughChange'
+  | 'repeatChange'
 
 export type GraphicEqFrequency =
   | 32

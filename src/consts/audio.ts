@@ -60,7 +60,7 @@ export const AUDIO_CONTROLLER_EVENTS: Record<
   eqPresetChange: 'eqPresetChange',
   loaded: 'loaded',
   loading: 'loading',
-  playthroughChange: 'playthroughChange',
+  repeatChange: 'repeatChange',
   shuffle: 'shuffle',
   skip: 'skip',
   trackChange: 'trackChange',

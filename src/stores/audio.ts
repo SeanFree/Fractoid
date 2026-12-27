@@ -142,7 +142,7 @@ export const useAudioStore = defineStore('audio', () => {
       type = 'all'
     }
 
-    controller.value!.emit('playthroughChange', type)
+    controller.value!.emit('repeatChange', type)
     repeat.value = type
   }
   const toggleShuffle = () =>
