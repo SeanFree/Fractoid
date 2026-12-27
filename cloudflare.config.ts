@@ -17,6 +17,10 @@ export default defineConfig({
       }),
     },
     name: 'fractoid',
+    observability: {
+      enabled: true,
+    },
+    previewUrls: false,
     workersDev: false,
   },
 })
